@@ -163,11 +163,12 @@ function isGoodPhotoUrl(u) {
 async function handleWikiSummary(title) {
   const data = await fetchJson(`https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
   const rawThumb = data.thumbnail?.source || "";
+  const validThumb = isGoodPhotoUrl(rawThumb) ? rawThumb : "";
   return {
     ok: true,
     title: data.title || title,
     extract: data.extract || "",
-    thumbnail: rawThumb ? `/api/wiki/image?url=${encodeURIComponent(rawThumb)}` : "",
+    thumbnail: validThumb ? `/api/wiki/image?url=${encodeURIComponent(validThumb)}` : "",
     pageUrl: data.content_urls?.desktop?.page || `https://zh.wikipedia.org/wiki/${encodeURIComponent(title)}`,
     source: "中文维基百科（边缘加速）",
   };
@@ -534,9 +535,18 @@ export async function onRequest(context) {
       if (!targetUrl.startsWith("https://upload.wikimedia.org/")) {
         return new Response("Only upload.wikimedia.org images are allowed", { status: 400 });
       }
-      const upstream = await fetch(targetUrl, { headers: { "User-Agent": USER_AGENT } });
+      const upstream = await fetch(targetUrl, {
+        headers: {
+          "User-Agent": USER_AGENT,
+          Accept: "image/webp,image/jpeg,image/png,image/*;q=0.8",
+        },
+        cf: { cacheEverything: true, cacheTtl: 604800 },
+      });
+      if (!upstream.ok) {
+        return new Response("Upstream image unavailable", { status: 502 });
+      }
       return new Response(upstream.body, {
-        status: upstream.status,
+        status: 200,
         headers: {
           "Content-Type": upstream.headers.get("Content-Type") || "image/jpeg",
           "Cache-Control": "public, max-age=604800",

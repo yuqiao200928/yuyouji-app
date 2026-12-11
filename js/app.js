@@ -1186,7 +1186,7 @@
               <div class="weather-main">
                 <span class="weather-icon-lg">${esc(w.current.icon)}</span>
                 <div>
-                  <div class="weather-temp-lg">${esc(w.current.temp)}°C</div>
+                  <div class="weather-temp-lg">${esc(w.current.temp)}<small style="font-family:var(--font-sans);font-size:20px;font-weight:600;margin-left:2px;">°C</small></div>
                   <div class="weather-sub">${esc(w.current.label)} · 体感 ${esc(w.current.feelsLike)}°C · 湿度 ${esc(w.current.humidity ?? "-")}% · 风速 ${esc(w.current.windKmh ?? "-")} km/h</div>
                   ${
                     w.airQuality
@@ -1285,10 +1285,12 @@
       } else {
         const wiki = await window.TravelApiConnectors.fetchWikiSummary(guide.wikiQueries?.cityTitle || guide.name);
         if (wiki && document.getElementById("wikiLiveBody")) {
+          const localFb = safeUrl(guide.landmarks?.items?.[0]?.image || guide.hero?.image);
+          const thumbSrc = safeUrl(wiki.thumbnail) || localFb;
           document.getElementById("wikiLiveBody").innerHTML = `
             ${
-              wiki.thumbnail
-                ? `<img class="wiki-live-thumb lightbox-trigger" src="${esc(safeUrl(wiki.thumbnail))}" alt="${esc(wiki.title)}" data-caption="${esc(wiki.title)}（来源：中文维基百科）" />`
+              thumbSrc
+                ? `<img class="wiki-live-thumb lightbox-trigger" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(thumbSrc)}" data-fb="${esc(localFb)}" alt="${esc(wiki.title)}" data-caption="${esc(wiki.title)}（来源：中文维基百科 / 实景档案）" onerror="if(this.dataset.fb && this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}" />`
                 : ""
             }
             <div>${esc(wiki.extract.slice(0, 200))}${wiki.extract.length > 200 ? "…" : ""}</div>
@@ -1361,7 +1363,7 @@
               const srcUrl = safeUrl(p.sourceUrl);
               return `
                 <div class="gallery-tile">
-                  <img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(imgUrl)}" alt="${esc(p.label)}" data-full="${esc(safeUrl(p.fullUrl) || imgUrl)}" data-caption="${esc(p.label)} · ${esc(p.credit)}" loading="lazy" onerror="this.closest('.gallery-tile').remove()" />
+                  <img class="lightbox-trigger" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(imgUrl)}" alt="${esc(p.label)}" data-full="${esc(safeUrl(p.fullUrl) || imgUrl)}" data-caption="${esc(p.label)} · ${esc(p.credit)}" onerror="this.closest('.gallery-tile').remove()" />
                   <div class="gallery-tile-meta">
                     <div class="gallery-tile-title">${esc(p.label)}</div>
                     <div class="gallery-tile-source">
