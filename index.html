@@ -81,10 +81,14 @@
           <div class="breadcrumb" id="breadcrumb">山海行纪</div>
         </div>
 
-        <div class="topbar-center">
-          <button class="view-pill active" data-view="guide" id="navGuideBtn">当前攻略</button>
-          <button class="view-pill" data-view="overview" id="navOverviewBtn">全国路线图 &amp; 日志</button>
-          <button class="view-pill" data-view="bookmarks" id="navBookmarksBtn">我的收藏与笔记</button>
+        <div class="topbar-center" id="ecosystemNav">
+          <button class="view-pill active" data-view="guide" data-subdomain="yuyouji.app" id="navGuideBtn">📖 攻略</button>
+          <button class="view-pill" data-view="map" data-subdomain="map.yuyouji.app" id="navMapBtn">🗺️ 地图</button>
+          <button class="view-pill" data-view="food" data-subdomain="food.yuyouji.app" id="navFoodBtn">🍜 寻味</button>
+          <button class="view-pill" data-view="plan" data-subdomain="plan.yuyouji.app" id="navPlanBtn">📅 行程</button>
+          <button class="view-pill" data-view="overview" data-subdomain="yuyouji.app#overview" id="navOverviewBtn">🧭 总览</button>
+          <button class="view-pill" data-view="api" data-subdomain="api.yuyouji.app" id="navApiPortalBtn">⚡ API</button>
+          <button class="view-pill" data-view="bookmarks" id="navBookmarksBtn">★ 收藏</button>
         </div>
 
         <div class="topbar-right">
@@ -117,21 +121,21 @@
       <span class="tabbar-icon">📖</span>
       <span>攻略</span>
     </button>
+    <button class="tabbar-btn" data-tab="map">
+      <span class="tabbar-icon">🗺️</span>
+      <span>地图</span>
+    </button>
+    <button class="tabbar-btn" data-tab="food">
+      <span class="tabbar-icon">🍜</span>
+      <span>寻味</span>
+    </button>
+    <button class="tabbar-btn" data-tab="plan">
+      <span class="tabbar-icon">📅</span>
+      <span>行程</span>
+    </button>
     <button class="tabbar-btn" data-tab="directory">
       <span class="tabbar-icon">🧭</span>
-      <span>选城市</span>
-    </button>
-    <button class="tabbar-btn" data-tab="overview">
-      <span class="tabbar-icon">🗺️</span>
-      <span>路线图</span>
-    </button>
-    <button class="tabbar-btn" data-tab="bookmarks">
-      <span class="tabbar-icon">★</span>
-      <span>收藏</span>
-    </button>
-    <button class="tabbar-btn" data-tab="install">
-      <span class="tabbar-icon">📲</span>
-      <span>装App</span>
+      <span>目录</span>
     </button>
   </nav>
 
@@ -350,6 +354,7 @@
   <!-- Compiled static bundle (compatible with both file:// and http://) -->
   <script src="data/bundle.js"></script>
   <script src="js/api-connectors.js"></script>
+  <script src="js/subapps.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

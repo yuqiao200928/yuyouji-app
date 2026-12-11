@@ -16,6 +16,10 @@ function jsonResp(payload, status = 200, maxAge = 0) {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": maxAge > 0 ? `public, max-age=${maxAge}` : "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers":
+      "Content-Type, X-Amap-Key, X-Google-Places-Key, X-Tripadvisor-Key, X-Unsplash-Key, X-Pexels-Key",
   };
   return new Response(JSON.stringify(payload), { status, headers });
 }
@@ -299,6 +303,17 @@ async function handleTripadvisorReviews(query, key) {
 
 export async function onRequest(context) {
   const { request, env } = context;
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers":
+          "Content-Type, X-Amap-Key, X-Google-Places-Key, X-Tripadvisor-Key, X-Unsplash-Key, X-Pexels-Key",
+      },
+    });
+  }
   if (request.method !== "GET") {
     return jsonResp({ ok: false, message: "Cloud proxy only supports GET" }, 405);
   }
@@ -307,12 +322,31 @@ export async function onRequest(context) {
   const subPath = url.pathname.replace(/^\/api\/?/, "");
   const q = url.searchParams;
 
+  async function readStaticJson(assetPath) {
+    if (!env?.ASSETS?.fetch) return null;
+    const assetUrl = new URL(assetPath, url.origin);
+    const res = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+    if (!res.ok) return null;
+    return await res.json();
+  }
+
   try {
     if (subPath === "status") {
       return jsonResp({
         ok: true,
         mode: "cloud-serverless",
         server: "Cloudflare Pages Functions",
+        domain: url.hostname,
+        endpoints: [
+          "/api/status",
+          "/api/guides",
+          "/api/guides/{cityId}",
+          "/api/foods",
+          "/api/landmarks",
+          "/api/weather?lat=22.3193&lng=114.1694",
+          "/api/fx?base=HKD&target=CNY",
+          "/api/ping?provider=open-meteo",
+        ],
         configuredOnServer: {
           amapKey: Boolean(env?.AMAP_API_KEY),
           googlePlacesKey: Boolean(env?.GOOGLE_PLACES_API_KEY),
@@ -321,6 +355,40 @@ export async function onRequest(context) {
           pexelsKey: Boolean(env?.PEXELS_API_KEY),
         },
       });
+    }
+
+    if (subPath === "guides") {
+      const manifest = await readStaticJson("/data/manifest.json");
+      if (!manifest) return jsonResp({ ok: false, message: "Manifest unavailable" }, 500);
+      return jsonResp({ ok: true, ...manifest }, 200, 300);
+    }
+
+    if (subPath.startsWith("guides/")) {
+      const cityId = subPath.slice("guides/".length).replace(/[^a-z0-9-]/gi, "");
+      if (!cityId) return jsonResp({ ok: false, message: "Invalid city id" }, 400);
+      const guide = await readStaticJson(`/data/guides/${cityId}.json`);
+      if (!guide) return jsonResp({ ok: false, message: `Guide not found: ${cityId}` }, 404);
+      return jsonResp({ ok: true, guide }, 200, 300);
+    }
+
+    if (subPath === "foods") {
+      const payload = await readStaticJson("/data/foods.json");
+      if (!payload) return jsonResp({ ok: false, message: "Foods index unavailable" }, 500);
+      const cityFilter = (q.get("city") || "").trim().toLowerCase();
+      const items = cityFilter
+        ? (payload.items || []).filter((x) => x.cityId === cityFilter || x.cityName === cityFilter)
+        : payload.items || [];
+      return jsonResp({ ok: true, count: items.length, builtAt: payload.builtAt, items }, 200, 300);
+    }
+
+    if (subPath === "landmarks") {
+      const payload = await readStaticJson("/data/landmarks.json");
+      if (!payload) return jsonResp({ ok: false, message: "Landmarks index unavailable" }, 500);
+      const cityFilter = (q.get("city") || "").trim().toLowerCase();
+      const items = cityFilter
+        ? (payload.items || []).filter((x) => x.cityId === cityFilter || x.cityName === cityFilter)
+        : payload.items || [];
+      return jsonResp({ ok: true, count: items.length, builtAt: payload.builtAt, items }, 200, 300);
     }
 
     if (subPath === "weather") {

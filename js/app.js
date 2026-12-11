@@ -23,9 +23,59 @@
   const manifest = DATA.manifest;
   const guides = DATA.guides || {};
 
+  const CITY_SUBDOMAIN_MAP = {
+    hk: "hong-kong",
+    hongkong: "hong-kong",
+    xian: "xian",
+    macau: "macau",
+    chengdu: "chengdu",
+    beijing: "beijing",
+    shanghai: "shanghai",
+    hangzhou: "hangzhou",
+    guangzhou: "guangzhou",
+    chongqing: "chongqing",
+    dali: "dali",
+    lhasa: "lhasa",
+  };
+
+  function detectInitialRoute() {
+    const host = window.location.hostname.toLowerCase();
+    const sub = host.endsWith(".yuyouji.app") ? host.slice(0, -".yuyouji.app".length) : "";
+    const path = window.location.pathname.replace(/\/+$/, "");
+    const params = new URLSearchParams(window.location.search);
+    const siteParam = (params.get("site") || "").toLowerCase();
+    const hash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+
+    if (sub === "map" || path === "/map" || siteParam === "map" || hash === "map") {
+      return { view: "map", cityId: null, citySubdomain: null };
+    }
+    if (sub === "food" || path === "/food" || siteParam === "food" || hash === "food") {
+      return { view: "food", cityId: null, citySubdomain: null };
+    }
+    if (sub === "plan" || path === "/plan" || siteParam === "plan" || hash === "plan") {
+      return { view: "plan", cityId: null, citySubdomain: null };
+    }
+    if (sub === "api" || path === "/api-docs" || siteParam === "api" || hash === "api") {
+      return { view: "api", cityId: null, citySubdomain: null };
+    }
+    if (sub && CITY_SUBDOMAIN_MAP[sub]) {
+      return { view: "guide", cityId: CITY_SUBDOMAIN_MAP[sub], citySubdomain: `${sub}.yuyouji.app` };
+    }
+    const pathSlug = path.replace(/^\/+/, "").toLowerCase();
+    if (pathSlug && CITY_SUBDOMAIN_MAP[pathSlug]) {
+      return { view: "guide", cityId: CITY_SUBDOMAIN_MAP[pathSlug], citySubdomain: null };
+    }
+    if (hash === "overview") return { view: "overview", cityId: null, citySubdomain: null };
+    if (hash === "bookmarks") return { view: "bookmarks", cityId: null, citySubdomain: null };
+    return { view: "guide", cityId: null, citySubdomain: null };
+  }
+
+  const initialRoute = detectInitialRoute();
+
   const state = {
-    view: pickInitialView(), // "guide" | "overview" | "bookmarks"
-    selectedId: pickInitialDestination(),
+    view: initialRoute.view, // "guide" | "map" | "food" | "plan" | "api" | "overview" | "bookmarks"
+    selectedId: initialRoute.cityId || pickInitialDestination(),
+    citySubdomain: initialRoute.citySubdomain,
     regionFilter: "全部",
     statusFilter: "all", // "all" | "unlocked" | "planned"
     searchQuery: "",
@@ -37,11 +87,35 @@
     deferredInstallPrompt: null,
   };
 
-  function pickInitialView() {
-    const hash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-    if (hash === "overview") return "overview";
-    if (hash === "bookmarks") return "bookmarks";
-    return "guide";
+  function isProdApexOrSubdomain() {
+    const h = window.location.hostname.toLowerCase();
+    return h === "yuyouji.app" || h.endsWith(".yuyouji.app");
+  }
+
+  function navigateToSubsite(viewName) {
+    if (isProdApexOrSubdomain()) {
+      const targetMap = {
+        guide: "https://yuyouji.app/",
+        map: "https://map.yuyouji.app/",
+        food: "https://food.yuyouji.app/",
+        plan: "https://plan.yuyouji.app/",
+        api: "https://api.yuyouji.app/",
+        overview: "https://yuyouji.app/#overview",
+      };
+      const curHost = window.location.hostname.toLowerCase();
+      if (targetMap[viewName]) {
+        const destUrl = new URL(targetMap[viewName]);
+        if (destUrl.hostname !== curHost) {
+          window.location.href = targetMap[viewName];
+          return;
+        }
+      }
+    }
+    state.view = viewName;
+    if (history.replaceState && ["map", "food", "plan", "api", "overview", "bookmarks"].includes(viewName)) {
+      history.replaceState(null, "", `#${viewName}`);
+    }
+    renderCurrentView();
   }
 
   function pickInitialDestination() {
@@ -286,15 +360,30 @@
 
     const bc = document.getElementById("breadcrumb");
     if (state.view === "overview") {
-      bc.innerHTML = `山海行纪 / <strong>全国路线图与更新日志</strong>`;
+      bc.innerHTML = `瑜游记 / <strong>全国路线图与更新日志</strong>`;
+      document.title = "瑜游记 · 全国路线图与更新日志";
     } else if (state.view === "bookmarks") {
-      bc.innerHTML = `山海行纪 / <strong>我的收藏与旅行笔记</strong>`;
+      bc.innerHTML = `瑜游记 / <strong>我的收藏与旅行笔记</strong>`;
+      document.title = "瑜游记 · 我的收藏与笔记";
+    } else if (state.view === "map") {
+      bc.innerHTML = `map.yuyouji.app / <strong>互动旅行地图与足迹</strong>`;
+      document.title = "瑜游记地图 · map.yuyouji.app";
+    } else if (state.view === "food") {
+      bc.innerHTML = `food.yuyouji.app / <strong>寻味美食图鉴</strong>`;
+      document.title = "瑜游记寻味 · food.yuyouji.app";
+    } else if (state.view === "plan") {
+      bc.innerHTML = `plan.yuyouji.app / <strong>行程排期与预算</strong>`;
+      document.title = "瑜游记行程规划 · plan.yuyouji.app";
+    } else if (state.view === "api") {
+      bc.innerHTML = `api.yuyouji.app / <strong>开放数据 API 网关</strong>`;
+      document.title = "瑜游记开放 API · api.yuyouji.app";
     } else {
       const dest = manifest.destinations.find((d) => d.id === state.selectedId);
       if (dest) {
-        bc.innerHTML = `山海行纪 / ${esc(dest.region)} / <strong>${esc(dest.name)}</strong>`;
+        bc.innerHTML = `${state.citySubdomain ? esc(state.citySubdomain) : "瑜游记"} / ${esc(dest.region)} / <strong>${esc(dest.name)}</strong>`;
+        document.title = `${dest.name}旅游攻略 · 瑜游记 (yuyouji.app)`;
       } else {
-        bc.textContent = "山海行纪";
+        bc.textContent = "瑜游记";
       }
     }
   }
@@ -447,6 +536,14 @@
 
     main.innerHTML = `
       <article class="guide-article">
+        ${
+          state.citySubdomain
+            ? `<div class="city-subdomain-banner">
+                <span>🌐 你正在访问热门城市直达域名 <strong>https://${esc(state.citySubdomain)}</strong></span>
+                <a class="wiki-link" style="margin:0;" href="https://yuyouji.app/" target="_self">浏览「瑜游记」全部 32 城 →</a>
+              </div>`
+            : ""
+        }
         <!-- Hero -->
         <section class="guide-hero">
           ${
@@ -1254,6 +1351,47 @@
       <section class="guide-section">
         <div class="section-header">
           <div>
+            <div class="section-kicker">YUYOUJI.APP ECOSYSTEM</div>
+            <h2>瑜游记 · 多级域名功能矩阵</h2>
+          </div>
+        </div>
+        <div class="subdomain-matrix">
+          <button class="subdomain-tile" data-nav-sub="map">
+            <span class="subdomain-host">map.yuyouji.app</span>
+            <strong>🗺️ 互动旅行地图 &amp; 足迹</strong>
+            <span>全屏中国+港澳地图与足迹点亮统计</span>
+          </button>
+          <button class="subdomain-tile" data-nav-sub="food">
+            <span class="subdomain-host">food.yuyouji.app</span>
+            <strong>🍜 寻味美食图鉴</strong>
+            <span>跨城老字号筛选与「想吃/已吃」打卡</span>
+          </button>
+          <button class="subdomain-tile" data-nav-sub="plan">
+            <span class="subdomain-host">plan.yuyouji.app</span>
+            <strong>📅 行程排期与预算台</strong>
+            <span>多日排期、打包清单与多币种汇率预算</span>
+          </button>
+          <button class="subdomain-tile" data-nav-sub="api">
+            <span class="subdomain-host">api.yuyouji.app</span>
+            <strong>⚡ 开放数据 API 网关</strong>
+            <span>攻略/美食/天气/汇率实时 JSON 与在线试调</span>
+          </button>
+          <button class="subdomain-tile" data-jump-city="hong-kong">
+            <span class="subdomain-host">hk.yuyouji.app</span>
+            <strong>🇭🇰 香港直达专题</strong>
+            <span>3/3 完结篇：人文历史、9 机位与 10 老店</span>
+          </button>
+          <button class="subdomain-tile" data-jump-city="xian">
+            <span class="subdomain-host">xian.yuyouji.app</span>
+            <strong>🏯 西安直达专题</strong>
+            <span>十三朝古都连载专题，每日自动迭代</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="section-header">
+          <div>
             <div class="section-kicker">DAILY CHANGELOG</div>
             <h2>每日自动更新日志</h2>
           </div>
@@ -1317,6 +1455,9 @@
 
     main.querySelectorAll("[data-jump-city]").forEach((btn) => {
       btn.addEventListener("click", () => selectDestination(btn.dataset.jumpCity));
+    });
+    main.querySelectorAll("[data-nav-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateToSubsite(btn.dataset.navSub));
     });
   }
 
@@ -1387,13 +1528,30 @@
     main.querySelectorAll("[data-jump-city]").forEach((btn) => {
       btn.addEventListener("click", () => selectDestination(btn.dataset.jumpCity));
     });
+    main.querySelectorAll("[data-nav-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateToSubsite(btn.dataset.navSub));
+    });
   }
 
   function renderCurrentView() {
     updateTopbarNav();
     renderDestinationList();
+    const main = document.getElementById("mainContent");
+    const subCtx = {
+      manifest,
+      guides,
+      onOpenGuide: (id) => selectDestination(id),
+      openApiModal,
+      showToast,
+      bindLightboxTriggers,
+    };
+
     if (state.view === "overview") renderOverviewView();
     else if (state.view === "bookmarks") renderBookmarksView();
+    else if (state.view === "map" && window.TravelSubapps) window.TravelSubapps.renderMapSubapp(main, subCtx);
+    else if (state.view === "food" && window.TravelSubapps) window.TravelSubapps.renderFoodSubapp(main, subCtx);
+    else if (state.view === "plan" && window.TravelSubapps) window.TravelSubapps.renderPlanSubapp(main, subCtx);
+    else if (state.view === "api" && window.TravelSubapps) window.TravelSubapps.renderApiSubapp(main, subCtx);
     else renderGuideView(state.selectedId);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -1609,15 +1767,13 @@
       closeMobileSidebar();
       renderCurrentView();
     });
-    document.getElementById("navGuideBtn").addEventListener("click", () => {
-      state.view = "guide";
-      renderCurrentView();
-    });
-    document.getElementById("navOverviewBtn").addEventListener("click", () => {
-      state.view = "overview";
-      renderCurrentView();
-    });
-    document.getElementById("navBookmarksBtn").addEventListener("click", () => {
+    document.getElementById("navGuideBtn")?.addEventListener("click", () => navigateToSubsite("guide"));
+    document.getElementById("navMapBtn")?.addEventListener("click", () => navigateToSubsite("map"));
+    document.getElementById("navFoodBtn")?.addEventListener("click", () => navigateToSubsite("food"));
+    document.getElementById("navPlanBtn")?.addEventListener("click", () => navigateToSubsite("plan"));
+    document.getElementById("navOverviewBtn")?.addEventListener("click", () => navigateToSubsite("overview"));
+    document.getElementById("navApiPortalBtn")?.addEventListener("click", () => navigateToSubsite("api"));
+    document.getElementById("navBookmarksBtn")?.addEventListener("click", () => {
       state.view = "bookmarks";
       renderCurrentView();
     });
@@ -1710,8 +1866,7 @@
       } else if (tab === "install") {
         openInstallModal();
       } else {
-        state.view = tab;
-        renderCurrentView();
+        navigateToSubsite(tab);
       }
     });
 

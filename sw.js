@@ -6,13 +6,14 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261211-1210";
+const CACHE_VERSION = "shanhai-v20261211-1230";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/styles.css",
   "./js/api-connectors.js",
+  "./js/subapps.js",
   "./js/app.js",
   "./data/bundle.js",
   "./assets/icons/icon-192.png",
@@ -57,6 +58,8 @@ self.addEventListener("fetch", (event) => {
   const isFreshData =
     url.pathname === "/" ||
     url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
     url.pathname.includes("/data/") ||
     url.pathname.endsWith(".webmanifest");
 

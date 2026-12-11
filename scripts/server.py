@@ -526,6 +526,16 @@ class TravelProxyHandler(SimpleHTTPRequestHandler):
                         "ok": True,
                         "mode": "local-proxy",
                         "server": "scripts/server.py",
+                        "endpoints": [
+                            "/api/status",
+                            "/api/guides",
+                            "/api/guides/{cityId}",
+                            "/api/foods",
+                            "/api/landmarks",
+                            "/api/weather?lat=22.3193&lng=114.1694",
+                            "/api/fx?base=HKD&target=CNY",
+                            "/api/ping?provider=open-meteo",
+                        ],
                         "configuredOnServer": {
                             "amapKey": bool(lk.get("amapKey")),
                             "googlePlacesKey": bool(lk.get("googlePlacesKey")),
@@ -535,6 +545,38 @@ class TravelProxyHandler(SimpleHTTPRequestHandler):
                         },
                     }
                 )
+                return
+
+            if path == "/api/guides":
+                mf = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
+                self._send_json({"ok": True, **mf})
+                return
+
+            if path.startswith("/api/guides/"):
+                city_id = "".join(ch for ch in path[len("/api/guides/"):] if ch.isalnum() or ch == "-")
+                gpath = ROOT / "data" / "guides" / f"{city_id}.json"
+                if not gpath.is_file():
+                    self._send_json({"ok": False, "message": f"Guide not found: {city_id}"}, status=404)
+                    return
+                self._send_json({"ok": True, "guide": json.loads(gpath.read_text(encoding="utf-8"))})
+                return
+
+            if path == "/api/foods":
+                payload = json.loads((ROOT / "data" / "foods.json").read_text(encoding="utf-8"))
+                city_filter = qs.get("city", [""])[0].strip().lower()
+                items = payload.get("items", [])
+                if city_filter:
+                    items = [x for x in items if x.get("cityId") == city_filter or x.get("cityName") == city_filter]
+                self._send_json({"ok": True, "count": len(items), "builtAt": payload.get("builtAt"), "items": items})
+                return
+
+            if path == "/api/landmarks":
+                payload = json.loads((ROOT / "data" / "landmarks.json").read_text(encoding="utf-8"))
+                city_filter = qs.get("city", [""])[0].strip().lower()
+                items = payload.get("items", [])
+                if city_filter:
+                    items = [x for x in items if x.get("cityId") == city_filter or x.get("cityName") == city_filter]
+                self._send_json({"ok": True, "count": len(items), "builtAt": payload.get("builtAt"), "items": items})
                 return
 
             if path == "/api/weather":
