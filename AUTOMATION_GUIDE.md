@@ -57,10 +57,11 @@
 ## 5. 更新日志与重新构建网站合集
 
 1. 在 `data/changelog.json` 数组**最前面**插入今日更新记录（含 `date`、`cityId`、`cityName`、`region`、`stage`、`mode`、`summary`、`addedSections`）。
-2. 在 `/Users/yuqiao/Desktop/旅游网站` 运行构建命令：
+2. 在 `/Users/yuqiao/Desktop/旅游网站` 运行一键构建并自动发布到公网 `https://yuyouji.app` 的脚本：
    ```bash
-   python3 scripts/build_site.py
+   python3 /Users/yuqiao/Desktop/旅游网站/scripts/publish_daily.py "Daily guide update: <城市与阶段>"
    ```
+   （该脚本会先运行 `build_site.py` 重新编译网站数据包、刷新 PWA 离线缓存版本与 Markdown 合集，再自动 `git commit && git push origin main`，约 1 分钟内触发 Cloudflare Pages 自动部署到 `https://yuyouji.app` 并推送给手机 App 热更新。）
 3. 确认脚本输出 `Build succeeded`，已同步刷新：
    - `data/roadmap.json`
    - `data/manifest.json`
