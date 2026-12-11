@@ -3,10 +3,12 @@
  *
  * 支持：
  * - www.yuyouji.app       -> 301 永久重定向至 https://yuyouji.app
- * - api.yuyouji.app       -> 裸路径 (/guides, /foods, /landmarks, /weather, /fx, /status, /ping 等) 直接代理到 /api/*
+ * - api.yuyouji.app       -> 裸路径 (/guides, /foods, /landmarks, /weather, /fx, /status, /ping 等) 直接调用 API 边缘处理器返回 JSON
  *                            浏览器访问根路径 / 时展示可视化开放 API 控制台页面
  * - map / food / plan / hk / xian 等子域名 -> 共享同一套静态资产与 /api/*，由前端按 hostname 自动渲染对应独立子站
  */
+
+import { onRequest as handleApiRequest } from "./api/[[path]].js";
 
 const API_SUBDOMAIN_PATHS = [
   "status",
@@ -34,7 +36,7 @@ export async function onRequest(context) {
     return Response.redirect(target, 301);
   }
 
-  // 2. api.yuyouji.app clean REST paths (/guides, /weather, /fx, /foods, /landmarks...) -> /api/*
+  // 2. api.yuyouji.app clean REST paths (/guides, /weather, /fx, /foods, /landmarks...) -> invoke API handler directly
   if (host === "api.yuyouji.app" && !url.pathname.startsWith("/api/")) {
     const trimmed = url.pathname.replace(/^\/+/, "");
     const matchesApi = API_SUBDOMAIN_PATHS.some(
@@ -43,11 +45,14 @@ export async function onRequest(context) {
     if (matchesApi) {
       const rewritten = new URL(request.url);
       rewritten.pathname = `/api/${trimmed}`;
-      return context.next(new Request(rewritten.toString(), request));
+      return handleApiRequest({
+        ...context,
+        request: new Request(rewritten.toString(), request),
+      });
     }
   }
 
-  // 3. Clean path aliases (/map, /food, /plan, /api-docs) -> serve index.html
+  // 3. Clean path aliases (/map, /food, /plan, /api-docs, /hk, /xian) -> serve index.html
   if (["/map", "/food", "/plan", "/api-docs", "/hk", "/xian"].includes(url.pathname)) {
     const rewritten = new URL(request.url);
     rewritten.pathname = "/index.html";
