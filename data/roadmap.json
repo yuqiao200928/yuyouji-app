@@ -61,10 +61,10 @@
       "province": "安徽省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "南湖月沼映粉墙黛瓦的水墨徽州古村",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-12",
       "geo": {
         "lat": 30.0028,
         "lng": 117.9889,

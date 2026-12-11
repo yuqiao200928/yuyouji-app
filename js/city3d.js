@@ -59,6 +59,17 @@
         ],
       };
     }
+    if (cityId === "hongcun") {
+      return {
+        title: "宏村 · 月沼南湖与粉墙黛瓦微缩馆",
+        subtitle: "半月形月沼倒影 · 阶梯马头墙徽派老宅 · 乐叙堂红灯笼 · 南湖画桥石拱与雷岗远山",
+        presets: [
+          { id: "overview", label: "水墨全村", theta: 0.54, phi: 1.0, dist: 14.8, target: [0, 1.1, 0.15] },
+          { id: "yuezhao", label: "月沼马头墙", theta: 0.08, phi: 1.08, dist: 9.2, target: [-0.2, 1.05, -0.75] },
+          { id: "bridge", label: "南湖画桥", theta: -0.52, phi: 1.12, dist: 8.8, target: [0.35, 0.65, 1.9] },
+        ],
+      };
+    }
     return {
       title: `${cityName || "山海"} · 东方山水亭台等高线微缩沙盘`,
       subtitle: "层叠山水地形浮雕 · 溪流水脉 · 八角重檐观景亭 · 石拱桥建筑白模",
@@ -584,7 +595,169 @@
   }
 
   // =========================================================================
-  // MODEL 3: UNIVERSAL ORIENTAL PAVILION & MOUNTAIN CONTOUR DIORAMA (FUTURE CITIES)
+  // MODEL 3: HONGCUN — YUEZHAO MOON POND, MAOTOUQIANG COURTYARDS & NANHU BRIDGE
+  // =========================================================================
+  function buildHongcunDiorama(root, THREE, matReg) {
+    const animators = [];
+    const labels = [];
+
+    const plinthMat = matReg.reg({
+      editorial: { color: 0x3b312a, roughness: 0.8 },
+      night: { color: 0x161922, roughness: 0.84 },
+      plaster: { color: 0xd8d1c5, roughness: 0.9 },
+    });
+    const stoneMat = matReg.reg({
+      editorial: { color: 0xd6cfc2, roughness: 0.88 },
+      night: { color: 0x2a2f3a, roughness: 0.88 },
+      plaster: { color: 0xeee8dc, roughness: 0.92 },
+    });
+    const wallMat = matReg.reg({
+      editorial: { color: 0xf7f4ec, roughness: 0.78 },
+      night: { color: 0x8f9ab0, roughness: 0.72 },
+      plaster: { color: 0xfaf7f0, roughness: 0.9 },
+    });
+    const roofMat = matReg.reg({
+      editorial: { color: 0x2d323a, roughness: 0.72 },
+      night: { color: 0x161b24, roughness: 0.68 },
+      plaster: { color: 0xcfc7ba, roughness: 0.9 },
+    });
+    const waterMat = matReg.reg({
+      editorial: { color: 0x2f6d6c, roughness: 0.14, metalness: 0.38, opacity: 0.92 },
+      night: { color: 0x0d2336, roughness: 0.12, metalness: 0.55, opacity: 0.95 },
+      plaster: { color: 0xd5dfe0, roughness: 0.3, opacity: 0.88 },
+      transparent: true,
+    });
+    const hillMat = matReg.reg({
+      editorial: { color: 0x5c7c6e, roughness: 0.88 },
+      night: { color: 0x1a3030, roughness: 0.9 },
+      plaster: { color: 0xe4ddd0, roughness: 0.92 },
+    });
+    const lanternMat = matReg.reg({
+      editorial: { color: 0xc83c2b, roughness: 0.38, emissive: 0xc83c2b, emissiveIntensity: 0.35 },
+      night: { color: 0xff5a36, roughness: 0.22, emissive: 0xff4820, emissiveIntensity: 2.2 },
+      plaster: { color: 0xe6dfd3, roughness: 0.9 },
+    });
+    const willowMat = matReg.reg({
+      editorial: { color: 0x597d56, roughness: 0.86 },
+      night: { color: 0x1d3428, roughness: 0.9 },
+      plaster: { color: 0xdfd8cb, roughness: 0.92 },
+    });
+
+    // Museum plinth + cobblestone village terrace
+    addBox(root, THREE, 10.6, 0.42, 7.6, plinthMat, 0, -0.21, 0, false);
+    addBox(root, THREE, 10.1, 0.16, 7.1, stoneMat, 0, 0.06, 0, false);
+
+    // Distant Leigang mountain ridges in the north
+    [
+      [-3.1, 0.85, -2.55, 2.0, 1.5],
+      [-0.4, 1.15, -2.85, 2.5, 2.0],
+      [2.6, 0.92, -2.6, 2.1, 1.6],
+    ].forEach(([x, h, z, rx, rz]) => {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(rx, h, 7), hillMat);
+      m.scale.set(1, 1, rz / rx);
+      m.position.set(x, 0.14 + h * 0.5, z);
+      m.receiveShadow = true;
+      root.add(m);
+    });
+
+    // Moon Pond (半月形月沼)
+    const moonPond = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.55, 0.06, 28, 1, false, -Math.PI / 2, Math.PI),
+      waterMat
+    );
+    moonPond.rotation.y = Math.PI / 2;
+    moonPond.position.set(0, 0.15, -0.25);
+    root.add(moonPond);
+
+    // South Lake (南湖) across southern foreground
+    const southLake = addBox(root, THREE, 9.8, 0.06, 2.15, waterMat, 0, 0.14, 2.25, false);
+
+    // Causeway & Nanhu Painted Arch Bridge (南湖画桥)
+    addBox(root, THREE, 0.34, 0.12, 0.65, stoneMat, 0.35, 0.18, 1.48);
+    addBox(root, THREE, 0.34, 0.12, 0.65, stoneMat, 0.35, 0.18, 2.98);
+    const archBridge = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.12, 8, 24, Math.PI), stoneMat);
+    archBridge.rotation.y = Math.PI / 2;
+    archBridge.position.set(0.35, 0.16, 2.23);
+    archBridge.castShadow = true;
+    root.add(archBridge);
+
+    // Helper: Huizhou house with iconic stepped Maotouqiang (马头墙) & hanging red lanterns
+    const lanterns = [];
+    function addHuizhouHouse(x, z, w, h, d, rotY = 0, withLanterns = false) {
+      const g = new THREE.Group();
+      g.position.set(x, 0.14, z);
+      g.rotation.y = rotY;
+      // White plaster body
+      const body = addBox(g, THREE, w, h, d, wallMat, 0, h / 2, 0);
+      addEdges(body, THREE, 0x8b8378, 0.18);
+      // Dark pitched roof (twin slabs)
+      const roofW = w + 0.08;
+      const r1 = addBox(g, THREE, roofW, 0.07, d * 0.6, roofMat, 0, h + 0.13, -d * 0.22);
+      r1.rotation.x = -0.34;
+      const r2 = addBox(g, THREE, roofW, 0.07, d * 0.6, roofMat, 0, h + 0.13, d * 0.22);
+      r2.rotation.x = 0.34;
+      // Stepped Maotouqiang fire walls on left & right gables
+      [-w / 2 - 0.04, w / 2 + 0.04].forEach((gx) => {
+        // Center high step
+        addBox(g, THREE, 0.09, h + 0.44, d * 0.44, wallMat, gx, (h + 0.44) / 2, 0);
+        addBox(g, THREE, 0.15, 0.06, d * 0.48, roofMat, gx, h + 0.46, 0);
+        // Side lower steps
+        addBox(g, THREE, 0.09, h + 0.26, d * 1.06, wallMat, gx, (h + 0.26) / 2, 0);
+        addBox(g, THREE, 0.15, 0.055, d * 0.3, roofMat, gx, h + 0.28, -d * 0.4);
+        addBox(g, THREE, 0.15, 0.055, d * 0.3, roofMat, gx, h + 0.28, d * 0.4);
+      });
+      if (withLanterns) {
+        [-w * 0.28, 0, w * 0.28].forEach((lx) => {
+          const lan = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), lanternMat);
+          lan.scale.set(1, 1.25, 1);
+          lan.position.set(lx, h * 0.72, d / 2 + 0.1);
+          g.add(lan);
+          lanterns.push({ mesh: lan, baseX: lx, phase: lx * 3 + x });
+        });
+      }
+      root.add(g);
+    }
+
+    // Ring of iconic Huizhou ancestral halls around Moon Pond & South Lake shore
+    addHuizhouHouse(0, -1.75, 2.25, 1.15, 1.1, 0, true);       // 乐叙堂 (北侧主祠堂)
+    addHuizhouHouse(-2.55, -1.25, 1.75, 0.98, 1.05, 0.22, true); // 西侧承志堂院落
+    addHuizhouHouse(2.55, -1.2, 1.8, 1.05, 1.05, -0.2, true);   // 东侧老宅群
+    addHuizhouHouse(-3.35, 0.45, 1.55, 0.85, 0.95, 0.05, false); // 南湖西岸书院
+    addHuizhouHouse(3.25, 0.45, 1.65, 0.88, 0.95, -0.05, false); // 南湖东岸民居
+    addHuizhouHouse(-1.45, 0.58, 1.35, 0.76, 0.82, 0, false);   // 南湖书院临水廊
+
+    // Lakeside willow trees
+    [
+      [-2.1, 1.12],
+      [1.85, 1.1],
+      [-4.1, 1.25],
+    ].forEach(([tx, tz]) => {
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.65, 6), plinthMat);
+      trunk.position.set(tx, 0.44, tz);
+      root.add(trunk);
+      const canopy = new THREE.Mesh(new THREE.DodecahedronGeometry(0.38, 1), willowMat);
+      canopy.scale.set(1.15, 0.85, 1.15);
+      canopy.position.set(tx, 0.86, tz);
+      canopy.castShadow = true;
+      root.add(canopy);
+    });
+
+    labels.push({ name: "月沼 · 乐叙堂红灯笼", pos: new THREE.Vector3(0, 2.05, -1.55), preset: "yuezhao" });
+    labels.push({ name: "承志堂 · 阶梯马头墙", pos: new THREE.Vector3(-2.55, 1.85, -1.2), preset: "yuezhao" });
+    labels.push({ name: "南湖画桥 · 水墨倒影", pos: new THREE.Vector3(0.35, 1.18, 2.23), preset: "bridge" });
+
+    animators.push((t) => {
+      southLake.position.y = 0.14 + Math.sin(t * 1.4) * 0.008;
+      for (const l of lanterns) {
+        l.mesh.position.x = l.baseX + Math.sin(t * 2.1 + l.phase) * 0.018;
+      }
+    });
+
+    return { animators, labels };
+  }
+
+  // =========================================================================
+  // MODEL 4: UNIVERSAL ORIENTAL PAVILION & MOUNTAIN CONTOUR DIORAMA (FUTURE CITIES)
   // =========================================================================
   function buildUniversalDiorama(root, THREE, matReg, cityName) {
     const animators = [];
@@ -795,6 +968,8 @@
         ? buildHongKongDiorama(dioramaRoot, THREE, matReg)
         : cityId === "xian"
         ? buildXianDiorama(dioramaRoot, THREE, matReg)
+        : cityId === "hongcun"
+        ? buildHongcunDiorama(dioramaRoot, THREE, matReg)
         : buildUniversalDiorama(dioramaRoot, THREE, matReg, cityName);
 
     // Create interactive floating 3D callout labels

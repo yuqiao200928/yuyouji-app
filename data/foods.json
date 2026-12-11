@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-12 01:07",
-  "count": 20,
+  "builtAt": "2026-12-12 06:54",
+  "count": 26,
   "items": [
     {
       "cityId": "hong-kong",
@@ -446,6 +446,141 @@
       "amapKeyword": "老马家烤肉 西安",
       "amapCity": "西安",
       "photoCredit": "实景摄影 · Kilroy238 (CC BY-SA 3.0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "添灯食堂（传承徽菜三十年老店）",
+      "type": "高口碑地道徽菜馆",
+      "district": "宏村中街（近月沼）",
+      "avgPrice": "¥70–95 / 人",
+      "mustOrder": [
+        "传统腌鲜臭鳜鱼",
+        "三鲜农家锅巴",
+        "板栗红烧土鸡",
+        "干锅笋衣"
+      ],
+      "description": "宏村景区内常年稳居大众点评与游客口碑前列的徽菜老店。招牌臭鳜鱼发酵火候恰到好处，闻着有微发酵咸鲜香、筷子一夹呈紧实弹牙的蒜瓣肉；现炸浇汁的三鲜农家锅巴酥脆入味，几乎桌桌必点。",
+      "localVerdict": "大众点评与马蜂窝实测认可其调味正宗、用料扎实；饭点等位较久，部分食客提醒毛豆腐偏油、徽菜整体口味偏重，点单可备注微咸少油。",
+      "tip": "建议 11:15 前或 17:15 错峰到店，点臭鳜鱼时可提前确认鱼身大小和按份/按斤计价。",
+      "image": "assets/images/real/hongcun-mandarin-fish.jpg",
+      "amapKeyword": "添灯食堂 宏村",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · Zheng Zhou (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "徽州老作坊煎毛豆腐（舌尖风味小吃）",
+      "type": "徽州非遗发酵小吃",
+      "district": "宏村主街与水圳老巷作坊",
+      "avgPrice": "¥15–25 / 份",
+      "mustOrder": [
+        "铁板现煎虎皮毛豆腐",
+        "徽州特制辣酱蘸料",
+        "农家米酒配食"
+      ],
+      "description": "因《舌尖上的中国》火遍全国的徽州代表小吃。优质豆腐经天然菌种发酵长出细密洁白绒毛后，入平底菜籽油锅慢煎至两面金黄起虎皮、内里细腻如乳酪，蘸一勺微辣蒜蓉辣椒酱热吃最香。",
+      "localVerdict": "小红书与大众点评公认“一定要趁滚烫吃一两块尝鲜”，放凉或油太重会显腻；建议选明厨现煎、翻台快的老作坊或正规徽菜馆，避开路边长时间冷置摊位。",
+      "tip": "两人合点一小份尝鲜体验最佳，怕油腻可配一杯清香黄山毛峰或爽口徽州米酒解腻。",
+      "image": "assets/images/real/hongcun-maodoufu.jpg",
+      "amapKeyword": "毛豆腐 宏村",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · EditQ (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "炭炉手工黄山烧饼（梅干菜扣肉蟹壳黄）",
+      "type": "现烤徽州酥饼",
+      "district": "宏村水圳巷口与南门街炭炉铺",
+      "avgPrice": "¥3–5 / 个（现场现烤）",
+      "mustOrder": [
+        "现烤梅干菜五花肉烧饼",
+        "微辣蟹壳黄酥饼",
+        "热食原味芝麻烧饼"
+      ],
+      "description": "徽州行商路上的经典干粮：老面发酥包裹晒得乌亮油润的徽州梅干菜与肥瘦肉丁，紧贴炭火炉壁烘烤至通体金黄如蟹壳，刚出炉咬下去酥皮簌簌掉渣、油香与梅干菜咸香直冲鼻腔。",
+      "localVerdict": "小红书与知乎一致提醒“现烤的惊艳，成袋真空的踩雷”——很多纪念品店十元一大袋的成品受潮发硬且肥肉渣多，认准现揉现贴炉壁冒热气的炭炉摊绝对不翻车。",
+      "tip": "趁烫嘴现吃 2 个最过瘾；若带回去当伴手礼，建议临走前买刚出炉晾凉的散装，回家空气炸锅复烤 3 分钟即可恢复酥脆。",
+      "image": "assets/images/real/hongcun-shaobing.jpg",
+      "amapKeyword": "黄山烧饼 宏村",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · Mx. Granger (CC0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "居善堂官邸私厨（百年古宅徽菜体验）",
+      "type": "百年老宅私厨徽菜",
+      "district": "宏村景区内古宅区",
+      "avgPrice": "¥85–120 / 人",
+      "mustOrder": [
+        "徽州刀板香（香樟木板蒸咸肉）",
+        "皖南山笋干烧五花肉",
+        "土鸡汤煲",
+        "炒石耳"
+      ],
+      "description": "开在宏村保存完好的清代徽派古宅之内，推门便是雕梁画栋的厅堂与四水归堂天井。招牌“徽州刀板香”把腌制咸五花肉铺在厚香樟木板上蒸熟，木香渗肉、油脂渗入木板而不腻；山笋干烧肉吸饱肉汁、爽脆下饭。",
+      "localVerdict": "游客普遍盛赞其“在百年古宅天井下吃饭的沉浸感值回票价”；人均略高于普通农家乐，且刀板香本身偏咸，非常适合配白米饭慢慢细品。",
+      "tip": "适合想要安静用餐拍照的家庭或情侣；点山珍（如石耳、土鸡、野河虾）前先看清菜单标注是按份还是按斤计费。",
+      "image": "assets/images/real/hongcun-daobanxiang.jpg",
+      "amapKeyword": "居善堂 宏村",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · N509FZ (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "宏村得月楼 & 临水黄山毛峰茶座",
+      "type": "月沼核心景观餐厅 / 徽茶慢饮",
+      "district": "宏村月沼湖畔",
+      "avgPrice": "正餐 ¥80–110 / 人 · 饮茶 ¥35–60 / 位",
+      "mustOrder": [
+        "明前黄山毛峰绿茶",
+        "祁门红茶",
+        "清炒时令山笋",
+        "臭鳜鱼（赏景位）"
+      ],
+      "description": "坐拥月沼第一排黄金机位的知名观景楼阁。不必强求在此吃大餐，午后或傍晚花几十元坐上二楼临窗木桌，泡一壶清香回甘的黄山毛峰或祁门红茶，静看楼下粉墙黛瓦与红灯笼一点点亮起，极其惬意。",
+      "localVerdict": "大众点评真实评价非常中肯：位置与视野几乎满分，正餐价格比深巷略贵、菜品中规中矩，更适合当作“买景坐窗边喝茶看夜景”的高氛围据点。",
+      "tip": "黄昏前 30 分钟提前占位二楼靠窗座，既能避开楼下拥挤拍月沼全景，又能顺便等待夜景亮灯。",
+      "image": "assets/images/real/hongcun-tea-cafe.jpg",
+      "amapKeyword": "得月楼 宏村月沼",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · Qirille (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "hongcun",
+      "cityName": "宏村",
+      "region": "华东",
+      "currencyCode": "CNY",
+      "name": "月沼书局 & 徽派老宅天井咖啡馆",
+      "type": "古宅书店与独立手冲咖啡",
+      "district": "月沼西侧与水圳东巷深处",
+      "avgPrice": "¥32–50 / 人",
+      "mustOrder": [
+        "徽茶特调拿铁 / 桂花美式",
+        "手冲单品咖啡",
+        "徽州文创明信片盖章"
+      ],
+      "description": "近年来一批年轻主理人将宏村斑驳的老宅改造成保留原木梁柱、四水归堂天井与马头墙窗景的独立书局与咖啡空间。月沼畔的月沼书局与背巷老宅咖啡馆，是午间躲避旅游团喧嚣的最佳避风港。",
+      "localVerdict": "小红书年轻游客极推崇这种“老徽州骨架 + 现代咖啡松弛感”的反差体验，点一杯咖啡就能坐在百年天井里听雨发呆一下午。",
+      "tip": "建议把 11:00–14:30 村内最喧闹的中午留给书局与天井咖啡馆休整，待 15:30 旅行团陆续撤离后再出门扫街拍照。",
+      "image": "assets/images/real/hongcun-qishu.jpg",
+      "amapKeyword": "月沼书局 宏村",
+      "amapCity": "黄山",
+      "photoCredit": "实景摄影 · HCCB3947 (CC BY-SA 4.0)"
     }
   ]
 }
