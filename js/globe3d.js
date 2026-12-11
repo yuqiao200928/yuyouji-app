@@ -83,33 +83,39 @@
       return {
         dark: true,
         bg: 0x161412,
-        sphere: 0x1f1c18,
-        graticule: 0x35302a,
-        coast: 0x70675c,
-        halo: 0xa63426,
+        sphere: 0x221e1a,
+        graticule: 0x453e36,
+        coast: 0x9b8f7e,
+        stipple: 0x7c7265,
+        halo: 0xb68a52,
+        ring: 0x6b5c47,
         completed: 0x5ab8a7,
         inProgress: 0xe05a47,
         visited: 0xdfb15b,
-        planned: 0x6f685f,
+        planned: 0x7a7369,
         arcActive: 0xe05a47,
+        arcSecondary: 0xc9964e,
         arcPlanned: 0x595147,
-        pulse: 0xf4d28c,
+        pulse: 0xffe4a8,
       };
     }
     return {
       dark: false,
       bg: 0xf1ede4,
-      sphere: 0xfaf7f0,
-      graticule: 0xdfd8ca,
-      coast: 0x9b9284,
-      halo: 0xc9b99e,
+      sphere: 0xfbf8f1,
+      graticule: 0xd4cbb8,
+      coast: 0x6c6358,
+      stipple: 0x968c7d,
+      halo: 0xbda988,
+      ring: 0xc9baa0,
       completed: 0x245b52,
-      inProgress: 0xa63426,
+      inProgress: 0xb43222,
       visited: 0xb07a28,
-      planned: 0xa79f93,
-      arcActive: 0xa63426,
-      arcPlanned: 0xcbc2b2,
-      pulse: 0xa63426,
+      planned: 0x9a9184,
+      arcActive: 0xb43222,
+      arcSecondary: 0xb07a28,
+      arcPlanned: 0xc7beae,
+      pulse: 0xd13a27,
     };
   }
 
@@ -142,8 +148,10 @@
     const pal = getThemePalette();
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0, 5.1);
+    const aspect = width / Math.max(height, 1);
+    const baseZoom = aspect < 0.95 ? 6.7 / Math.max(aspect, 0.62) : 6.75;
+    const camera = new THREE.PerspectiveCamera(36, aspect, 0.1, 100);
+    camera.position.set(0, 0, baseZoom + 0.85);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
@@ -159,13 +167,18 @@
     tooltip.hidden = true;
     containerEl.appendChild(tooltip);
 
-    // Subtle soft studio lighting
-    scene.add(new THREE.AmbientLight(0xffffff, pal.dark ? 0.72 : 0.92));
-    const dirLight = new THREE.DirectionalLight(0xfff8ec, pal.dark ? 0.9 : 0.55);
-    dirLight.position.set(5, 4, 6);
+    // Balanced museum-grade lighting calibrated for Three.js r160 PBR workflow
+    const hemiLight = new THREE.HemisphereLight(
+      pal.dark ? 0x7a6f61 : 0xfffdf8,
+      pal.dark ? 0x1a1714 : 0xd8cfc0,
+      pal.dark ? 1.85 : 2.45
+    );
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(pal.dark ? 0xffe8cc : 0xfffaf0, pal.dark ? 1.85 : 1.55);
+    dirLight.position.set(4, 5, 7);
     scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(pal.dark ? 0xe05a47 : 0xdccbb2, 0.35);
-    rimLight.position.set(-5, -3, -4);
+    const rimLight = new THREE.DirectionalLight(pal.dark ? 0xc94938 : 0xe5d7bf, pal.dark ? 0.9 : 0.8);
+    rimLight.position.set(-6, -2, -4);
     scene.add(rimLight);
 
     // Main rotating globe group
@@ -174,29 +187,39 @@
 
     const R = 1.65;
 
-    // 1. Matte archival sphere
+    // 1. Matte archival porcelain/stone sphere
     const sphereGeo = new THREE.SphereGeometry(R, 64, 64);
     const sphereMat = new THREE.MeshStandardMaterial({
       color: pal.sphere,
-      roughness: 0.92,
-      metalness: 0.04,
+      roughness: pal.dark ? 0.78 : 0.84,
+      metalness: pal.dark ? 0.08 : 0.02,
     });
     const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
     globeGroup.add(sphereMesh);
 
-    // Subtle outer atmosphere ring
-    const haloGeo = new THREE.RingGeometry(R * 1.035, R * 1.055, 96);
+    // Subtle outer atmosphere ring + sculptural tilted armillary meridian hairline
+    const haloGeo = new THREE.RingGeometry(R * 1.032, R * 1.046, 96);
     const haloMat = new THREE.MeshBasicMaterial({
       color: pal.halo,
       transparent: true,
-      opacity: pal.dark ? 0.25 : 0.32,
+      opacity: pal.dark ? 0.34 : 0.45,
       side: THREE.DoubleSide,
     });
     const haloMesh = new THREE.Mesh(haloGeo, haloMat);
     scene.add(haloMesh);
 
+    const armillaryGeo = new THREE.TorusGeometry(R * 1.11, 0.0045, 10, 120);
+    const armillaryMat = new THREE.MeshBasicMaterial({
+      color: pal.ring,
+      transparent: true,
+      opacity: pal.dark ? 0.36 : 0.48,
+    });
+    const armillaryRing = new THREE.Mesh(armillaryGeo, armillaryMat);
+    armillaryRing.rotation.set(Math.PI * 0.38, Math.PI * 0.12, 0);
+    scene.add(armillaryRing);
+
     // 2. Fine architectural latitude & longitude graticules
-    const gratMat = new THREE.LineBasicMaterial({ color: pal.graticule, transparent: true, opacity: 0.65 });
+    const gratMat = new THREE.LineBasicMaterial({ color: pal.graticule, transparent: true, opacity: pal.dark ? 0.6 : 0.78 });
     for (let lat = -60; lat <= 60; lat += 20) {
       const pts = [];
       for (let lng = -180; lng <= 180; lng += 6) {
@@ -236,10 +259,10 @@
     const stippleGeo = new THREE.BufferGeometry();
     stippleGeo.setAttribute("position", new THREE.Float32BufferAttribute(stipplePts, 3));
     const stippleMat = new THREE.PointsMaterial({
-      color: pal.coast,
-      size: 0.022,
+      color: pal.stipple,
+      size: 0.024,
       transparent: true,
-      opacity: 0.45,
+      opacity: pal.dark ? 0.52 : 0.42,
     });
     globeGroup.add(new THREE.Points(stippleGeo, stippleMat));
 
@@ -335,21 +358,21 @@
         .multiplyScalar(R + 0.12 + dist * 0.28);
 
       const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-      const pts = curve.getPoints(44);
       const isBothUnlocked = a.status !== "planned" && b.status !== "planned";
       const isOneUnlocked = a.status !== "planned" || b.status !== "planned";
 
-      const lineMat = new THREE.LineBasicMaterial({
-        color: isOneUnlocked ? pal.arcActive : pal.arcPlanned,
-        transparent: true,
-        opacity: isBothUnlocked ? 0.92 : isOneUnlocked ? 0.45 : 0.24,
-      });
-      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
-
-      // Traveling light bead along active or primary China corridors
       if (isOneUnlocked) {
+        // Sculptural 3D tube arc for active China & HK/Macau corridors
+        const tubeGeo = new THREE.TubeGeometry(curve, 40, isBothUnlocked ? 0.0115 : 0.0065, 8, false);
+        const tubeMat = new THREE.MeshBasicMaterial({
+          color: isBothUnlocked ? pal.arcActive : pal.arcSecondary,
+          transparent: true,
+          opacity: isBothUnlocked ? 0.92 : 0.52,
+        });
+        globeGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
         const dot = new THREE.Mesh(
-          new THREE.SphereGeometry(isBothUnlocked ? 0.022 : 0.014, 10, 10),
+          new THREE.SphereGeometry(isBothUnlocked ? 0.026 : 0.017, 12, 12),
           new THREE.MeshBasicMaterial({ color: pal.pulse })
         );
         globeGroup.add(dot);
@@ -359,6 +382,14 @@
           t: Math.random(),
           speed: isBothUnlocked ? 0.0042 : 0.0024,
         });
+      } else {
+        const pts = curve.getPoints(36);
+        const lineMat = new THREE.LineBasicMaterial({
+          color: pal.arcPlanned,
+          transparent: true,
+          opacity: 0.34,
+        });
+        globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
       }
     });
 
@@ -379,7 +410,7 @@
     let rotY = startRot.y;
     let targetRotX = startRot.x;
     let targetRotY = startRot.y;
-    let targetZoom = 4.25;
+    let targetZoom = baseZoom;
     let autoDrift = true;
     let isDragging = false;
     let dragMoved = false;
@@ -457,7 +488,7 @@
 
     function onWheel(e) {
       e.preventDefault();
-      targetZoom = Math.max(2.9, Math.min(6.4, targetZoom + e.deltaY * 0.0022));
+      targetZoom = Math.max(3.8, Math.min(9.2, targetZoom + e.deltaY * 0.0026));
     }
 
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
@@ -474,7 +505,7 @@
       // Keep shortest angular path
       const diff = ((t.y - targetRotY + Math.PI) % (Math.PI * 2)) - Math.PI;
       targetRotY += diff < -Math.PI ? diff + Math.PI * 2 : diff;
-      targetZoom = 3.55;
+      targetZoom = Math.max(4.9, baseZoom - 1.25);
     }
 
     function resetView() {
@@ -482,18 +513,23 @@
       const t = targetRotationForLatLng(31.5, 107.5);
       targetRotX = t.x;
       targetRotY = t.y;
-      targetZoom = 4.25;
+      targetZoom = baseZoom;
     }
 
     let rafId = 0;
+    let resizeRaf = 0;
     let alive = true;
     const resizeObs = new ResizeObserver(() => {
-      if (!alive) return;
-      const w = containerEl.clientWidth || 720;
-      const h = containerEl.clientHeight || 480;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      if (!alive || resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (!alive) return;
+        const w = containerEl.clientWidth || 720;
+        const h = containerEl.clientHeight || 480;
+        camera.aspect = w / Math.max(h, 1);
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
     });
     resizeObs.observe(containerEl);
 
@@ -508,6 +544,7 @@
       rotY += (targetRotY - rotY) * 0.08;
       globeGroup.rotation.x = rotX;
       globeGroup.rotation.y = rotY;
+      armillaryRing.rotation.z += 0.0009;
       camera.position.z += (targetZoom - camera.position.z) * 0.08;
       haloMesh.lookAt(camera.position);
 
@@ -532,6 +569,7 @@
       destroy() {
         alive = false;
         cancelAnimationFrame(rafId);
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
         resizeObs.disconnect();
         renderer.domElement.removeEventListener("pointerdown", onPointerDown);
         window.removeEventListener("pointermove", onPointerMove);

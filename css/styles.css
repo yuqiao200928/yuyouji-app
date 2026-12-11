@@ -2118,13 +2118,21 @@ select {
 
 .globe-overlay-hint {
   position: absolute;
-  left: 16px;
-  bottom: 14px;
+  left: 12px;
+  bottom: 10px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--ink-muted);
+  font-size: 10px;
+  color: var(--ink-soft);
+  background: rgba(245, 242, 235, 0.88);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
   pointer-events: none;
   letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="dark"] .globe-overlay-hint {
+  background: rgba(22, 20, 18, 0.84);
 }
 
 .globe-side-rail {
@@ -2266,6 +2274,7 @@ select {
 }
 
 .map-stage-box {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
   padding: 12px;
@@ -3453,7 +3462,9 @@ select {
   }
 
   .topbar-center,
-  .hide-sm {
+  .hide-sm,
+  #openInstallTopBtn,
+  #printGuideBtn {
     display: none;
   }
 
@@ -3473,11 +3484,31 @@ select {
   .quick-facts-grid,
   .stage-steps,
   .stat-cards-row,
-  .subapp-kpis,
   .budget-inputs-grid,
   .pros-cons-grid,
   .dual-input-grid {
     grid-template-columns: 1fr;
+  }
+
+  .subapp-kpis {
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .subapp-kpis .stat-kpi {
+    padding: 10px 8px;
+  }
+
+  .subapp-kpis .stat-kpi-num {
+    font-size: 18px;
+  }
+
+  .subapp-kpis .stat-kpi-label {
+    font-size: 10.5px;
+  }
+
+  .map-canvas-stage {
+    height: 390px;
   }
 
   .forecast-strip {
