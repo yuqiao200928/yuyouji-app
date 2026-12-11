@@ -202,7 +202,13 @@
         "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
         "&forecast_days=5&timezone=auto";
-      const data = await fetchJsonWithTimeout(url);
+      const aqUrl =
+        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}` +
+        "&current=us_aqi,pm2_5,uv_index&timezone=auto";
+      const [data, aqRes] = await Promise.all([
+        fetchJsonWithTimeout(url),
+        fetchJsonWithTimeout(aqUrl).catch(() => null),
+      ]);
       const cur = data.current || {};
       const daily = data.daily || {};
       const [label, icon] = wmoLabel(cur.weather_code);
@@ -217,10 +223,21 @@
           precipProb: Math.round((daily.precipitation_probability_max || [])[idx] ?? 0),
         };
       });
+      const aq = aqRes?.current;
+      const aqiVal = aq?.us_aqi != null ? Math.round(Number(aq.us_aqi)) : null;
+      const airQuality =
+        aqiVal != null
+          ? {
+              aqi: aqiVal,
+              level: aqiVal <= 50 ? "优" : aqiVal <= 100 ? "良" : aqiVal <= 150 ? "轻度污染" : "污染",
+              pm25: aq.pm2_5 != null ? Math.round(Number(aq.pm2_5) * 10) / 10 : null,
+              uv: aq.uv_index != null ? Math.round(Number(aq.uv_index) * 10) / 10 : null,
+            }
+          : null;
       const tempVal = Number(cur.temperature_2m ?? 20);
       const result = {
         ok: true,
-        provider: "Open-Meteo",
+        provider: "Open-Meteo + AQI",
         current: {
           temp: Math.round(tempVal * 10) / 10,
           feelsLike: Math.round(Number(cur.apparent_temperature ?? tempVal) * 10) / 10,
@@ -230,6 +247,7 @@
           icon,
           time: cur.time || "",
         },
+        airQuality,
         advice: dressingAdvice(tempVal, days[0]?.precipProb || 0),
         daily: days,
       };
@@ -317,6 +335,19 @@
     const key = `wiki:${title}`;
     if (cache.has(key)) return cache.get(key);
 
+    const pInfo = await detectProxy();
+    if (pInfo.available && pInfo.mode === "cloud-serverless") {
+      try {
+        const res = await fetchJsonWithTimeout(`/api/wiki/summary?title=${encodeURIComponent(title)}`);
+        if (res?.ok && res.extract) {
+          cache.set(key, res);
+          return res;
+        }
+      } catch {
+        // fallback direct
+      }
+    }
+
     try {
       const url = `https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
       const data = await fetchJsonWithTimeout(url);
@@ -335,13 +366,31 @@
   }
 
   /**
-   * 4. Wikimedia Commons / Wikipedia 实景照片（免 Key）
+   * 4. Wikimedia Commons / Wikipedia 实景照片（免 Key，云端优先走边缘加速）
    */
   async function fetchWikimediaPhoto(queryItem) {
     const cfg = getConfig();
     if (!cfg.enableWiki || !queryItem) return null;
     const key = `commons:${queryItem.wikiTitle || queryItem.query}`;
     if (cache.has(key)) return cache.get(key);
+
+    const pInfo = await detectProxy();
+    if (pInfo.available && pInfo.mode === "cloud-serverless") {
+      try {
+        const qs = new URLSearchParams({
+          wikiTitle: queryItem.wikiTitle || "",
+          query: queryItem.query || "",
+          label: queryItem.label || "",
+        });
+        const res = await fetchJsonWithTimeout(`/api/wiki/photo?${qs.toString()}`);
+        if (res?.ok && res.photo) {
+          cache.set(key, res.photo);
+          return res.photo;
+        }
+      } catch {
+        // fallback direct
+      }
+    }
 
     if (queryItem.wikiTitle) {
       try {

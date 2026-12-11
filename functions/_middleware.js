@@ -18,6 +18,7 @@ const API_SUBDOMAIN_PATHS = [
   "guides",
   "foods",
   "landmarks",
+  "wiki/",
   "amap/",
   "google/",
   "tripadvisor/",

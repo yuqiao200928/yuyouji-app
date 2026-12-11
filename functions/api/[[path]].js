@@ -81,13 +81,31 @@ async function fetchJson(url, options = {}) {
   return await res.json();
 }
 
+function aqiLevelLabel(aqi) {
+  const n = Number(aqi);
+  if (Number.isNaN(n)) return "";
+  if (n <= 50) return "优";
+  if (n <= 100) return "良";
+  if (n <= 150) return "轻度污染";
+  if (n <= 200) return "中度污染";
+  return "重度污染";
+}
+
 async function handleWeather(lat, lng) {
-  const url =
+  const weatherUrl =
     `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}` +
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
     "&forecast_days=5&timezone=auto";
-  const data = await fetchJson(url);
+  const aqiUrl =
+    `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}` +
+    "&current=us_aqi,pm2_5,uv_index&timezone=auto";
+
+  const [wSettled, aSettled] = await Promise.allSettled([fetchJson(weatherUrl), fetchJson(aqiUrl)]);
+  if (wSettled.status !== "fulfilled") throw wSettled.reason;
+  const data = wSettled.value;
+  const aqData = aSettled.status === "fulfilled" ? aSettled.value?.current : null;
+
   const cur = data.current || {};
   const daily = data.daily || {};
   const [label, icon] = wmoWeatherLabel(cur.weather_code);
@@ -103,9 +121,19 @@ async function handleWeather(lat, lng) {
     };
   });
   const tempVal = Number(cur.temperature_2m ?? 20);
+  const airQuality =
+    aqData && aqData.us_aqi != null
+      ? {
+          aqi: Math.round(Number(aqData.us_aqi)),
+          level: aqiLevelLabel(aqData.us_aqi),
+          pm25: aqData.pm2_5 != null ? Math.round(Number(aqData.pm2_5) * 10) / 10 : null,
+          uv: aqData.uv_index != null ? Math.round(Number(aqData.uv_index) * 10) / 10 : null,
+        }
+      : null;
+
   return {
     ok: true,
-    provider: "Open-Meteo",
+    provider: "Open-Meteo + AQI",
     current: {
       temp: Math.round(tempVal * 10) / 10,
       feelsLike: Math.round(Number(cur.apparent_temperature ?? tempVal) * 10) / 10,
@@ -115,8 +143,93 @@ async function handleWeather(lat, lng) {
       icon,
       time: cur.time || "",
     },
+    airQuality,
     advice: dressingAdvice(tempVal, days[0]?.precipProb || 0),
     daily: days,
+  };
+}
+
+function stripHtml(html) {
+  return String(html || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+
+function isGoodPhotoUrl(u) {
+  return (
+    /\.(jpe?g|webp)(\?|$)/i.test(u) &&
+    !/\.svg|logo|icon|flag|map|locator|emblem|seal|coat_of_arms|route|diagram/i.test(u)
+  );
+}
+
+async function handleWikiSummary(title) {
+  const data = await fetchJson(`https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+  const rawThumb = data.thumbnail?.source || "";
+  return {
+    ok: true,
+    title: data.title || title,
+    extract: data.extract || "",
+    thumbnail: rawThumb ? `/api/wiki/image?url=${encodeURIComponent(rawThumb)}` : "",
+    pageUrl: data.content_urls?.desktop?.page || `https://zh.wikipedia.org/wiki/${encodeURIComponent(title)}`,
+    source: "中文维基百科（边缘加速）",
+  };
+}
+
+async function handleWikiPhoto(wikiTitle, query, label) {
+  if (wikiTitle) {
+    try {
+      const summary = await fetchJson(
+        `https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`
+      );
+      const orig = summary?.originalimage?.source || "";
+      const thumb = summary?.thumbnail?.source || "";
+      const candidate = orig || thumb;
+      if (isGoodPhotoUrl(candidate)) {
+        const useThumb = thumb || orig;
+        const useOrig = orig || thumb;
+        return {
+          ok: true,
+          photo: {
+            label: label || wikiTitle,
+            url: `/api/wiki/image?url=${encodeURIComponent(useThumb)}`,
+            fullUrl: `/api/wiki/image?url=${encodeURIComponent(useOrig)}`,
+            credit: "Wikimedia / Wikipedia 实景",
+            sourceUrl: summary.content_urls?.desktop?.page || "",
+            provider: "Wikimedia",
+          },
+        };
+      }
+    } catch {
+      // fall through to Commons search
+    }
+  }
+
+  const commonsUrl =
+    "https://commons.wikimedia.org/w/api.php?action=query&generator=search" +
+    "&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960" +
+    "&format=json&gsrsearch=" +
+    encodeURIComponent(query || label || wikiTitle);
+  const data = await fetchJson(commonsUrl);
+  const pages = Object.values(data?.query?.pages || {});
+  const valid = pages.find((p) => {
+    const info = p?.imageinfo?.[0];
+    const orig = info?.url || "";
+    return isGoodPhotoUrl(`${p.title || ""} ${orig}`);
+  });
+  if (!valid) return { ok: true, photo: null };
+  const info = valid.imageinfo[0];
+  const artist = stripHtml(info.extmetadata?.Artist?.value) || "Wikimedia Contributor";
+  const license = stripHtml(info.extmetadata?.LicenseShortName?.value) || "CC";
+  const thumb = info.thumburl || info.url;
+  const full = info.url || thumb;
+  return {
+    ok: true,
+    photo: {
+      label: label || query || wikiTitle,
+      url: `/api/wiki/image?url=${encodeURIComponent(thumb)}`,
+      fullUrl: `/api/wiki/image?url=${encodeURIComponent(full)}`,
+      credit: `${artist.slice(0, 36)} (${license})`,
+      sourceUrl: info.descriptionurl || "",
+      provider: "Wikimedia Commons",
+    },
   };
 }
 
@@ -400,6 +513,36 @@ export async function onRequest(context) {
 
     if (subPath === "fx") {
       return jsonResp(await handleFx(q.get("base") || "HKD", q.get("target") || "CNY"), 200, 1800);
+    }
+
+    if (subPath === "wiki/summary") {
+      const title = q.get("title") || "";
+      if (!title) return jsonResp({ ok: false, message: "Missing title" }, 400);
+      return jsonResp(await handleWikiSummary(title), 200, 3600);
+    }
+
+    if (subPath === "wiki/photo") {
+      return jsonResp(
+        await handleWikiPhoto(q.get("wikiTitle") || "", q.get("query") || "", q.get("label") || ""),
+        200,
+        3600
+      );
+    }
+
+    if (subPath === "wiki/image") {
+      const targetUrl = q.get("url") || "";
+      if (!targetUrl.startsWith("https://upload.wikimedia.org/")) {
+        return new Response("Only upload.wikimedia.org images are allowed", { status: 400 });
+      }
+      const upstream = await fetch(targetUrl, { headers: { "User-Agent": USER_AGENT } });
+      return new Response(upstream.body, {
+        status: upstream.status,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "image/jpeg",
+          "Cache-Control": "public, max-age=604800",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
     }
 
     if (subPath === "amap/poi") {

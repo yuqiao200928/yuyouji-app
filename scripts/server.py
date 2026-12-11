@@ -146,6 +146,18 @@ def dressing_advice(temp: float, precip_prob: float) -> str:
     return "；".join(parts) + "。"
 
 
+def aqi_level_label(aqi: float) -> str:
+    if aqi <= 50:
+        return "优"
+    if aqi <= 100:
+        return "良"
+    if aqi <= 150:
+        return "轻度污染"
+    if aqi <= 200:
+        return "中度污染"
+    return "重度污染"
+
+
 def fetch_weather(lat: str, lng: str) -> dict[str, Any]:
     cache_key = f"weather:{lat}:{lng}"
     cached = cache_get(cache_key)
@@ -163,6 +175,22 @@ def fetch_weather(lat: str, lng: str) -> dict[str, Any]:
         }
     )
     data = http_json(f"https://api.open-meteo.com/v1/forecast?{qs}", timeout=8)
+    air_quality = None
+    try:
+        aq_qs = urllib.parse.urlencode(
+            {"latitude": lat, "longitude": lng, "current": "us_aqi,pm2_5,uv_index", "timezone": "auto"}
+        )
+        aq = http_json(f"https://air-quality-api.open-meteo.com/v1/air-quality?{aq_qs}", timeout=6).get("current", {})
+        if aq.get("us_aqi") is not None:
+            aqi_num = float(aq["us_aqi"])
+            air_quality = {
+                "aqi": round(aqi_num),
+                "level": aqi_level_label(aqi_num),
+                "pm25": round(float(aq["pm2_5"]), 1) if aq.get("pm2_5") is not None else None,
+                "uv": round(float(aq["uv_index"]), 1) if aq.get("uv_index") is not None else None,
+            }
+    except Exception:
+        pass
     cur = data.get("current", {})
     daily = data.get("daily", {})
     code = int(cur.get("weather_code", 2))
@@ -188,7 +216,7 @@ def fetch_weather(lat: str, lng: str) -> dict[str, Any]:
     temp_val = float(cur.get("temperature_2m", 20))
     result = {
         "ok": True,
-        "provider": "Open-Meteo",
+        "provider": "Open-Meteo + AQI",
         "current": {
             "temp": round(temp_val, 1),
             "feelsLike": round(float(cur.get("apparent_temperature", temp_val)), 1),
@@ -198,6 +226,7 @@ def fetch_weather(lat: str, lng: str) -> dict[str, Any]:
             "icon": icon,
             "time": cur.get("time", ""),
         },
+        "airQuality": air_quality,
         "advice": dressing_advice(temp_val, today_precip),
         "daily": days,
     }

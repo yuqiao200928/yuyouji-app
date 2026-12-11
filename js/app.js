@@ -203,6 +203,7 @@
     if (s.includes("马蜂窝")) return "mafengwo";
     if (s.includes("Google")) return "google";
     if (s.includes("TripAdvisor")) return "tripadvisor";
+    if (s.includes("我的实测")) return "user-own";
     return "";
   }
 
@@ -391,7 +392,8 @@
   function renderReviewsGrid(guide) {
     const staticReviews = guide.reviews?.items || [];
     const liveReviews = state.liveReviewsByCity[guide.id] || [];
-    const allReviews = [...liveReviews, ...staticReviews];
+    const userReviews = window.TravelInteractive ? window.TravelInteractive.getUserReviews(guide.id) : [];
+    const allReviews = [...userReviews, ...liveReviews, ...staticReviews];
 
     const platforms = ["全部", ...new Set(allReviews.map((x) => x.platform).filter(Boolean))];
     if (!platforms.includes(state.reviewPlatform)) state.reviewPlatform = "全部";
@@ -416,14 +418,19 @@
 
     if (gridEl) {
       gridEl.innerHTML = visibleReviews
-        .map((rev) => {
+        .map((rev, idx) => {
           const hasProsCons = (rev.pros && rev.pros.length) || (rev.cons && rev.cons.length);
           const srcUrl = safeUrl(rev.sourceUrl);
+          const reactKey = `rev:${guide.id}:${rev.id || idx}:${rev.target || ""}`;
+          const liked = window.TravelInteractive ? window.TravelInteractive.isReacted(reactKey) : false;
           return `
             <div class="review-card">
               <div class="review-top">
                 <span class="platform-badge ${platformClass(rev.platform)}">${esc(rev.platform)}</span>
-                <span class="review-rating">★ ${esc(rev.rating || "-")} / 5 · ${esc(rev.topic || "")}</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="review-rating">★ ${esc(rev.rating || "-")} / 5 · ${esc(rev.topic || "")}</span>
+                  ${rev.isUserOwn ? `<button class="btn ghost btn-xs" data-del-urev="${esc(rev.id)}">删除</button>` : ""}
+                </div>
               </div>
               <div class="review-target">${esc(rev.target || "")}</div>
               <blockquote class="review-quote">“${esc(rev.quote || "")}”</blockquote>
@@ -444,7 +451,8 @@
               }
               <div class="review-footer">
                 <span>${esc(rev.author ? `${rev.author} · ` : "")}${esc(rev.sourceLabel || "")}</span>
-                <span>
+                <span style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn ghost btn-xs" data-react-key="${esc(reactKey)}">${liked ? "👍 已赞有用" : "👍 有用"}</button>
                   ${esc(rev.date || "")}
                   ${srcUrl ? ` · <a class="wiki-link" style="margin:0;" href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>` : ""}
                 </span>
@@ -452,6 +460,20 @@
             </div>`;
         })
         .join("");
+
+      gridEl.querySelectorAll("[data-del-urev]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          window.TravelInteractive?.deleteUserReview(guide.id, btn.dataset.delUrev);
+          showToast("已删除该条个人实测点评");
+          renderReviewsGrid(guide);
+        })
+      );
+      gridEl.querySelectorAll("[data-react-key]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          window.TravelInteractive?.toggleReaction(btn.dataset.reactKey);
+          renderReviewsGrid(guide);
+        })
+      );
     }
   }
 
@@ -794,6 +816,14 @@
                         : ""
                     }
                     <div class="amap-slot-target" id="amap-landmark-${idx}"></div>
+                    <div class="card-interactive-bar">
+                      ${(() => {
+                        const mk = window.TravelInteractive?.getSpotMarks()[`${guide.id}::${spot.name}`] || "";
+                        const lbl = mk === "been" ? "✅ 已打卡" : mk === "want" ? "⭐ 已想去" : "☆ 想去";
+                        return `<button class="btn ${mk ? "primary" : "ghost"} btn-xs" data-spot-mark="${esc(spot.name)}">${lbl}</button>`;
+                      })()}
+                      <button class="btn ghost btn-xs" data-add-plan-place="${esc(spot.name)}" data-add-plan-note="${esc(spot.district || "")} · ${esc(spot.recommendedDuration || "")}">📅 + 进行程</button>
+                    </div>
                     ${buildPlatformLinksHtml(guide.name, spot.name, guide.region, false)}
                   </div>
                 </div>`;
@@ -848,6 +878,14 @@
                     }
                     ${food.tip ? `<div class="tip-inline">💡 ${esc(food.tip)}</div>` : ""}
                     <div class="amap-slot-target" id="amap-food-${idx}"></div>
+                    <div class="card-interactive-bar">
+                      ${(() => {
+                        const mk = window.TravelInteractive?.getFoodMarks()[`${guide.id}::${food.name}`] || "";
+                        const lbl = mk === "eaten" ? "✅ 已吃过" : mk === "want" ? "⭐ 想吃" : "☆ 想吃";
+                        return `<button class="btn ${mk ? "primary" : "ghost"} btn-xs" data-food-mark="${esc(food.name)}">${lbl}</button>`;
+                      })()}
+                      <button class="btn ghost btn-xs" data-add-plan-place="${esc(food.name)}" data-add-plan-note="${esc(food.avgPrice || "")} · 必点：${esc((food.mustOrder || []).slice(0, 2).join("、"))}">📅 + 进行程</button>
+                    </div>
                     ${buildPlatformLinksHtml(guide.name, food.name, guide.region, true)}
                   </div>
                 </div>`;
@@ -937,8 +975,37 @@
 
           <div class="live-reviews-bar" id="liveReviewsBar">
             <span id="liveReviewsStatus">正在检测 Google Places / TripAdvisor 实时点评扩展…</span>
-            <button class="btn ghost btn-xs" id="openApiFromReviewsBtn">🔌 接入实时评论 API</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn primary btn-xs" id="toggleComposerBtn">✍️ 写我的实测点评</button>
+              <button class="btn ghost btn-xs" id="openApiFromReviewsBtn">🔌 接入实时评论 API</button>
+            </div>
           </div>
+
+          <form class="user-review-composer" id="userReviewComposer" hidden>
+            <div class="composer-grid">
+              <input type="text" id="urevTarget" class="api-input" style="margin:0;" list="urevTargetList" placeholder="选择或输入你评价的景点 / 餐厅名称" required />
+              <datalist id="urevTargetList">
+                ${(guide.landmarks?.items || []).map((x) => `<option value="${esc(x.name)}"></option>`).join("")}
+                ${(guide.foods?.items || []).map((x) => `<option value="${esc(x.name)}"></option>`).join("")}
+              </datalist>
+              <select id="urevRating" class="api-input" style="margin:0;">
+                <option value="5">★★★★★ 5.0 强烈推荐</option>
+                <option value="4.5">★★★★☆ 4.5 很不错</option>
+                <option value="4">★★★★ 4.0 值得一去</option>
+                <option value="3">★★★ 3.0 中规中矩</option>
+                <option value="2">★★ 2.0 建议避坑</option>
+              </select>
+            </div>
+            <textarea id="urevQuote" class="notes-textarea" style="min-height:70px;margin-bottom:10px;" placeholder="写下你的真实体验、排队情况、推荐菜品或避坑建议…" required></textarea>
+            <div class="composer-grid">
+              <input type="text" id="urevPros" class="api-input" style="margin:0;" placeholder="一句话亮点（可选）" />
+              <input type="text" id="urevCons" class="api-input" style="margin:0;" placeholder="一句话槽点或避坑（可选）" />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn ghost btn-sm" id="cancelComposerBtn">取消</button>
+              <button type="submit" class="btn primary btn-sm">发布到口碑区</button>
+            </div>
+          </form>
 
           <div class="filter-row" id="reviewPlatformRow"></div>
           <div class="reviews-grid" id="reviewsGridContainer"></div>
@@ -999,6 +1066,61 @@
       if (!btn) return;
       state.reviewPlatform = btn.dataset.revPlatform;
       renderReviewsGrid(guide);
+    });
+
+    // Interactive spot/food checkmarks, quick-add to planner & user review composer
+    main.querySelectorAll("[data-spot-mark]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const next = window.TravelInteractive?.toggleSpotMark(guide.id, btn.dataset.spotMark);
+        btn.textContent = next === "been" ? "✅ 已打卡" : next === "want" ? "⭐ 已想去" : "☆ 想去";
+        btn.className = `btn ${next ? "primary" : "ghost"} btn-xs`;
+        showToast(next === "been" ? "✅ 已打卡该景点！" : next === "want" ? "⭐ 已加入想去清单" : "已取消标记");
+      })
+    );
+    main.querySelectorAll("[data-food-mark]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const next = window.TravelInteractive?.toggleFoodMark(guide.id, btn.dataset.foodMark);
+        btn.textContent = next === "eaten" ? "✅ 已吃过" : next === "want" ? "⭐ 想吃" : "☆ 想吃";
+        btn.className = `btn ${next ? "primary" : "ghost"} btn-xs`;
+        showToast(next === "eaten" ? "✅ 已打卡吃过（已同步至寻味站）！" : next === "want" ? "⭐ 已加入想吃清单" : "已取消标记");
+      })
+    );
+    main.querySelectorAll("[data-add-plan-place]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const added = window.TravelInteractive?.quickAddToCityPlan(
+          guide.id,
+          btn.dataset.addPlanPlace,
+          btn.dataset.addPlanNote,
+          guides
+        );
+        showToast(added ? `📅 已加入「${guide.name}」Day 1 行程，点顶部「行程」即可编排！` : `「${btn.dataset.addPlanPlace}」已在你的 Day 1 行程中`);
+      })
+    );
+
+    const composer = document.getElementById("userReviewComposer");
+    document.getElementById("toggleComposerBtn")?.addEventListener("click", () => {
+      if (composer) composer.hidden = !composer.hidden;
+    });
+    document.getElementById("cancelComposerBtn")?.addEventListener("click", () => {
+      if (composer) composer.hidden = true;
+    });
+    composer?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const target = document.getElementById("urevTarget").value.trim();
+      const quote = document.getElementById("urevQuote").value.trim();
+      if (!target || !quote) return;
+      window.TravelInteractive?.addUserReview(guide.id, {
+        target,
+        rating: document.getElementById("urevRating").value,
+        quote,
+        pros: document.getElementById("urevPros").value.trim(),
+        cons: document.getElementById("urevCons").value.trim(),
+      });
+      composer.reset();
+      composer.hidden = true;
+      state.reviewPlatform = "全部";
+      renderReviewsGrid(guide);
+      showToast("✍️ 你的实测点评已发布到本页口碑区！");
     });
 
     bindLightboxTriggers();
@@ -1066,6 +1188,15 @@
                 <div>
                   <div class="weather-temp-lg">${esc(w.current.temp)}°C</div>
                   <div class="weather-sub">${esc(w.current.label)} · 体感 ${esc(w.current.feelsLike)}°C · 湿度 ${esc(w.current.humidity ?? "-")}% · 风速 ${esc(w.current.windKmh ?? "-")} km/h</div>
+                  ${
+                    w.airQuality
+                      ? `<div class="aqi-pill-row">
+                          <span class="aqi-pill">🍃 AQI ${esc(w.airQuality.aqi)}（${esc(w.airQuality.level)}）</span>
+                          ${w.airQuality.pm25 != null ? `<span class="aqi-pill">PM2.5 ${esc(w.airQuality.pm25)}</span>` : ""}
+                          ${w.airQuality.uv != null ? `<span class="aqi-pill">☀️ 紫外线 UV ${esc(w.airQuality.uv)}</span>` : ""}
+                        </div>`
+                      : ""
+                  }
                 </div>
               </div>
             </div>
@@ -1348,6 +1479,8 @@
         </div>
       </section>
 
+      <div id="discoverStudioMount"></div>
+
       <section class="guide-section">
         <div class="section-header">
           <div>
@@ -1459,6 +1592,15 @@
     main.querySelectorAll("[data-nav-sub]").forEach((btn) => {
       btn.addEventListener("click", () => navigateToSubsite(btn.dataset.navSub));
     });
+    const studioMount = document.getElementById("discoverStudioMount");
+    if (studioMount && window.TravelInteractive) {
+      window.TravelInteractive.renderDiscoverWidgets(studioMount, {
+        manifest,
+        guides,
+        onOpenGuide: (id) => selectDestination(id),
+        showToast,
+      });
+    }
   }
 
   // Render View: Personal Bookmarks & Notes
@@ -1531,6 +1673,15 @@
     main.querySelectorAll("[data-nav-sub]").forEach((btn) => {
       btn.addEventListener("click", () => navigateToSubsite(btn.dataset.navSub));
     });
+    const studioMount = document.getElementById("discoverStudioMount");
+    if (studioMount && window.TravelInteractive) {
+      window.TravelInteractive.renderDiscoverWidgets(studioMount, {
+        manifest,
+        guides,
+        onOpenGuide: (id) => selectDestination(id),
+        showToast,
+      });
+    }
   }
 
   function renderCurrentView() {
@@ -1646,7 +1797,7 @@
       const isCloud = pInfo.mode === "cloud-serverless";
       banner.className = "proxy-banner connected";
       banner.innerHTML = isCloud
-        ? `🟢 <strong>云端边缘代理已连接（${esc(pInfo.server || "Cloudflare / Vercel")}）</strong>：全平台 API 无跨域限制。${
+        ? `🟢 <strong>已连接 Cloudflare 全球边缘代理（${esc(pInfo.server || "Cloudflare Pages Functions")}）</strong>：无需本地脚本，所有第三方 API 均自动走云端无跨域转发。${
             serverKeys.length ? ` 云端环境变量已生效：<code>${esc(serverKeys.join(", "))}</code>` : ""
           }`
         : `🟢 <strong>本地代理已连接（${esc(pInfo.server || "scripts/server.py")}）</strong>：全平台 API 无跨域限制。${
@@ -1656,8 +1807,33 @@
     } else {
       banner.className = "proxy-banner static";
       banner.innerHTML =
-        "🟡 <strong>当前为纯静态直连模式</strong>：天气、汇率、Wikipedia、高德、Unsplash、Pexels 均可直连；如需启用 <strong>Google Places / TripAdvisor 实时评论</strong>，请运行 <code>./start.sh</code> 后访问 <code>http://127.0.0.1:8765</code>。";
+        "🟡 <strong>当前为离线/静态直连模式</strong>：天气、空气质量、汇率与高德/Unsplash/Pexels 均可直连；部署访问 <code>https://yuyouji.app</code> 或运行 <code>./start.sh</code> 可启用全部云端边缘无跨域接口。";
       syncBtn.hidden = true;
+    }
+
+    // Update per-provider live status badges
+    const badgeMap = [
+      ["amapKey", "badge-amapKey"],
+      ["googlePlacesKey", "badge-googlePlacesKey"],
+      ["tripadvisorKey", "badge-tripadvisorKey"],
+    ];
+    badgeMap.forEach(([keyName, elId]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const inServer = !!pInfo.configuredOnServer?.[keyName];
+      const inLocal = !!(cfg[keyName] || "").trim();
+      el.textContent = inServer ? "云端已生效" : inLocal ? "本机已配置" : "未配置";
+      el.className = `provider-badge ${inServer || inLocal ? "" : "muted"}`;
+    });
+    const photoBadge = document.getElementById("badge-photoKeys");
+    if (photoBadge) {
+      const hasP =
+        pInfo.configuredOnServer?.unsplashKey ||
+        pInfo.configuredOnServer?.pexelsKey ||
+        cfg.unsplashKey ||
+        cfg.pexelsKey;
+      photoBadge.textContent = hasP ? "已配置" : "可选";
+      photoBadge.className = `provider-badge ${hasP ? "" : "muted"}`;
     }
   }
 
@@ -1825,6 +2001,38 @@
       } else {
         showToast(res?.message || "写入本机配置失败");
       }
+    });
+
+    document.getElementById("copyCfEnvBtn")?.addEventListener("click", async () => {
+      const d = readDraftApiConfig();
+      const lines = [
+        `AMAP_API_KEY=${d.amapKey || "<填入高德Web服务Key>"}`,
+        `GOOGLE_PLACES_API_KEY=${d.googlePlacesKey || "<填入GooglePlacesKey>"}`,
+        `TRIPADVISOR_API_KEY=${d.tripadvisorKey || "<填入TripAdvisorKey>"}`,
+        `UNSPLASH_ACCESS_KEY=${d.unsplashKey || "<填入UnsplashKey>"}`,
+        `PEXELS_API_KEY=${d.pexelsKey || "<填入PexelsKey>"}`,
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        showToast("📋 已复制 Cloudflare 环境变量清单，可直接粘贴到 Cloudflare Pages 设置！");
+      } catch {
+        showToast("复制失败，请手动复制对应 Key");
+      }
+    });
+
+    // Warm Paper / Ink Night Theme Switcher
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const applyTheme = (mode) => {
+      const isDark = mode === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      if (themeBtn) themeBtn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("yuyouji_theme_v1", isDark ? "dark" : "light");
+    };
+    applyTheme(localStorage.getItem("yuyouji_theme_v1") || "light");
+    themeBtn?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(cur);
+      showToast(cur === "dark" ? "🌙 已切换至墨韵夜间护眼主题" : "☀️ 已切换至宣纸日间主题");
     });
 
     document.getElementById("resetApiConfigBtn").addEventListener("click", () => {

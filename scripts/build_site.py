@@ -190,6 +190,57 @@ def render_guide_markdown(guide: dict[str, Any]) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
+def audit_guide_quality(guide: dict[str, Any]) -> list[str]:
+    """Check strict editorial quality bar so 5-hour cadence never degrades content depth."""
+    warnings: list[str] = []
+    gid = guide.get("id", "unknown")
+    stage = int(guide.get("currentStage", 1))
+    mode = guide.get("mode", "multi-day")
+    hc = guide.get("historyAndCulture", {})
+    lm_count = len(guide.get("landmarks", {}).get("items", []))
+    fd_count = len(guide.get("foods", {}).get("items", []))
+    rt_count = len(guide.get("itineraries", {}).get("routes", []))
+    tp_count = len(guide.get("practicalTips", []))
+    rv_count = len(guide.get("reviews", {}).get("items", []))
+    wk_count = len(guide.get("wikiQueries", {}).get("commonsQueries", []))
+
+    if not guide.get("geo", {}).get("lat"):
+        warnings.append(f"{gid}: missing geo coordinates")
+    if wk_count < 4:
+        warnings.append(f"{gid}: wikiQueries.commonsQueries < 4 ({wk_count})")
+    if len(hc.get("timeline", [])) < 4:
+        warnings.append(f"{gid}: history timeline < 4")
+
+    if mode == "single-day":
+        if lm_count < 5:
+            warnings.append(f"{gid}: single-day landmarks < 5 ({lm_count})")
+        if fd_count < 5:
+            warnings.append(f"{gid}: single-day foods < 5 ({fd_count})")
+        if rv_count < 5:
+            warnings.append(f"{gid}: single-day reviews < 5 ({rv_count})")
+    else:
+        if stage >= 2 and lm_count < 8:
+            warnings.append(f"{gid}: Stage 2+ landmarks < 8 ({lm_count})")
+        if stage >= 2 and rt_count < 2:
+            warnings.append(f"{gid}: Stage 2+ routes < 2 ({rt_count})")
+        if stage >= 3 and fd_count < 8:
+            warnings.append(f"{gid}: Stage 3 foods < 8 ({fd_count})")
+        if stage >= 3 and rv_count < 8:
+            warnings.append(f"{gid}: Stage 3 reviews < 8 ({rv_count})")
+        if stage >= 3 and tp_count < 5:
+            warnings.append(f"{gid}: Stage 3 practicalTips < 5 ({tp_count})")
+
+    # Verify all referenced local images exist
+    img_refs = [guide.get("hero", {}).get("image")]
+    img_refs += [x.get("image") for x in hc.get("culturalThemes", [])]
+    img_refs += [x.get("image") for x in guide.get("landmarks", {}).get("items", [])]
+    img_refs += [x.get("image") for x in guide.get("foods", {}).get("items", [])]
+    for ref in img_refs:
+        if ref and not ref.startswith("http") and not (ROOT / ref).is_file():
+            warnings.append(f"{gid}: missing local image {ref}")
+    return warnings
+
+
 def main() -> int:
     roadmap_path = DATA_DIR / "roadmap.json"
     changelog_path = DATA_DIR / "changelog.json"
@@ -362,11 +413,18 @@ def main() -> int:
         if updated_sw != sw_text:
             write_text(sw_path, updated_sw)
 
+    quality_warnings: list[str] = []
+    for g in guides.values():
+        quality_warnings.extend(audit_guide_quality(g))
+
     print(
         f"Build succeeded: {len(guides)} guide(s) compiled "
         f"(completed={completed_count}, in_progress={in_progress_count}, planned={planned_count}), "
-        f"landmarks={total_landmarks}, foods={total_foods}, reviews={total_reviews}."
+        f"landmarks={total_landmarks}, foods={total_foods}, reviews={total_reviews}, "
+        f"quality_warnings={len(quality_warnings)}."
     )
+    for w in quality_warnings:
+        print(f"  [QUALITY WARNING] {w}", file=sys.stderr)
     return 0
 
 

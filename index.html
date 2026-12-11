@@ -92,6 +92,7 @@
         </div>
 
         <div class="topbar-right">
+          <button class="icon-btn" id="themeToggleBtn" title="切换宣纸日间 / 墨韵夜间主题" aria-label="切换日夜主题">🌙</button>
           <button class="topbar-btn secondary" id="openInstallTopBtn" title="安装为手机或桌面 App">
             <span>📲</span>
             <span class="hide-sm">装 App</span>
@@ -208,8 +209,8 @@
         <div class="api-provider-card featured">
           <div class="api-provider-head">
             <div>
-              <h3>Open-Meteo 实时天气与 5 日预报</h3>
-              <p>实时气温、体感湿度、未来 5 天天气趋势与穿衣/带伞建议，中国大陆与港澳直连。</p>
+              <h3>Open-Meteo 实时天气、5 日预报与空气质量 AQI</h3>
+              <p>实时气温、体感湿度、PM2.5/AQI 空气质量、紫外线 UV 与中文穿衣带伞建议，大陆与港澳全免 Key。</p>
             </div>
             <div class="provider-controls">
               <button class="btn ghost btn-xs" data-ping-provider="open-meteo">测试</button>
@@ -242,8 +243,8 @@
         <div class="api-provider-card featured">
           <div class="api-provider-head">
             <div>
-              <h3>Wikipedia &amp; Wikimedia Commons 实景图库</h3>
-              <p>实时拉取中文维基百科摘要与开源摄影师地标实景图，离线时自动回退本地精选视觉。</p>
+              <h3>Wikipedia &amp; Wikimedia Commons 实景图库（云端边缘加速）</h3>
+              <p>在 <code>yuyouji.app</code> 上线环境自动走 Cloudflare 边缘代理拉取中文维基百科与开源地标实景照片，无需翻墙直连也可加载。</p>
             </div>
             <div class="provider-controls">
               <button class="btn ghost btn-xs" data-ping-provider="wiki">测试</button>
@@ -257,21 +258,22 @@
         </div>
 
         <div class="modal-section-row" style="margin-top:6px;">
-          <span class="modal-section-label">二、第三方平台 API Key 扩展（填入即自动丰富真实评论与实景）</span>
+          <span class="modal-section-label">二、第三方平台 API Key 扩展（在 yuyouji.app 填入即自动走云端无跨域代理）</span>
+          <button class="btn ghost btn-xs" id="copyCfEnvBtn">📋 复制 Cloudflare 环境变量清单</button>
         </div>
 
         <div class="api-provider-card">
           <div class="api-provider-head">
             <div>
               <h3>高德地图 Web 服务 API Key（Amap · 推荐大陆/港澳）</h3>
-              <p>为打卡点与餐厅实时注入评分、人均消费、营业时间、地址与真实商户实拍图。</p>
+              <p>为打卡点与餐厅实时注入评分、人均消费、营业时间、地址与真实商户实拍图。<a class="wiki-link" style="margin:0 0 0 6px;" href="https://lbs.amap.com/api/webservice/summary" target="_blank" rel="noopener noreferrer">免费申请 ↗</a></p>
             </div>
             <div class="provider-controls">
-              <span class="provider-badge">大陆直连</span>
+              <span class="provider-badge" id="badge-amapKey">未配置</span>
               <button class="btn ghost btn-xs" data-ping-provider="amap">测试</button>
             </div>
           </div>
-          <input type="password" id="cfgAmapKey" class="api-input" placeholder="填入高德 Web服务 Key（lbs.amap.com 免费申请）" autocomplete="off" />
+          <input type="password" id="cfgAmapKey" class="api-input" placeholder="填入高德 Web服务 Key（环境变量名：AMAP_API_KEY）" autocomplete="off" />
           <div class="ping-result" id="ping-amap"></div>
         </div>
 
@@ -279,14 +281,14 @@
           <div class="api-provider-head">
             <div>
               <h3>Google Places API (New) Key（实时真实游客评论 + 实拍图）</h3>
-              <p>通过 <code>./start.sh</code> 本地代理直接拉取 Google Maps 真实游客原声评论、评分与用户实拍图。</p>
+              <p>在 <code>yuyouji.app</code> 云端或本地代理下直接拉取 Google Maps 真实游客原声点评与照片。<a class="wiki-link" style="margin:0 0 0 6px;" href="https://console.cloud.google.com/google/maps-apis/overview" target="_blank" rel="noopener noreferrer">申请 Key ↗</a></p>
             </div>
             <div class="provider-controls">
-              <span class="provider-badge muted">需本地代理</span>
+              <span class="provider-badge muted" id="badge-googlePlacesKey">未配置</span>
               <button class="btn ghost btn-xs" data-ping-provider="google">测试</button>
             </div>
           </div>
-          <input type="password" id="cfgGooglePlacesKey" class="api-input" placeholder="填入 Google Cloud Places API (New) Key" autocomplete="off" />
+          <input type="password" id="cfgGooglePlacesKey" class="api-input" placeholder="填入 Google Places API (New) Key（环境变量名：GOOGLE_PLACES_API_KEY）" autocomplete="off" />
           <div class="ping-result" id="ping-google"></div>
         </div>
 
@@ -294,14 +296,14 @@
           <div class="api-provider-head">
             <div>
               <h3>TripAdvisor Content API Key（猫途鹰真实评论 + 实拍图）</h3>
-              <p>通过 <code>./start.sh</code> 本地代理实时拉取 TripAdvisor 全球旅客评分、点评原文与实景照片。</p>
+              <p>实时拉取 TripAdvisor 全球旅客评分、点评原文与实景照片。<a class="wiki-link" style="margin:0 0 0 6px;" href="https://www.tripadvisor.com/developers" target="_blank" rel="noopener noreferrer">申请免费额度 ↗</a></p>
             </div>
             <div class="provider-controls">
-              <span class="provider-badge muted">需本地代理</span>
+              <span class="provider-badge muted" id="badge-tripadvisorKey">未配置</span>
               <button class="btn ghost btn-xs" data-ping-provider="tripadvisor">测试</button>
             </div>
           </div>
-          <input type="password" id="cfgTripadvisorKey" class="api-input" placeholder="填入 TripAdvisor Content API Key" autocomplete="off" />
+          <input type="password" id="cfgTripadvisorKey" class="api-input" placeholder="填入 TripAdvisor Content API Key（环境变量名：TRIPADVISOR_API_KEY）" autocomplete="off" />
           <div class="ping-result" id="ping-tripadvisor"></div>
         </div>
 
@@ -309,23 +311,24 @@
           <div class="api-provider-head">
             <div>
               <h3>Unsplash Access Key &amp; Pexels API Key（可选 · 杂志级摄影）</h3>
-              <p>填入任意一个即可在实景图库中额外扩充高分辨率城市与街头摄影作品。</p>
+              <p>填入任意一个即可在实景图库扩充高清城市与街头摄影。<a class="wiki-link" style="margin:0 0 0 6px;" href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Unsplash ↗</a> · <a class="wiki-link" style="margin:0;" href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">Pexels ↗</a></p>
             </div>
             <div class="provider-controls">
+              <span class="provider-badge muted" id="badge-photoKeys">可选</span>
               <button class="btn ghost btn-xs" data-ping-provider="unsplash">测 Unsplash</button>
               <button class="btn ghost btn-xs" data-ping-provider="pexels">测 Pexels</button>
             </div>
           </div>
           <div class="dual-input-grid">
-            <input type="password" id="cfgUnsplashKey" class="api-input" placeholder="Unsplash Access Key" autocomplete="off" />
-            <input type="password" id="cfgPexelsKey" class="api-input" placeholder="Pexels API Key" autocomplete="off" />
+            <input type="password" id="cfgUnsplashKey" class="api-input" placeholder="Unsplash Access Key (UNSPLASH_ACCESS_KEY)" autocomplete="off" />
+            <input type="password" id="cfgPexelsKey" class="api-input" placeholder="Pexels API Key (PEXELS_API_KEY)" autocomplete="off" />
           </div>
           <div class="ping-result" id="ping-unsplash"></div>
           <div class="ping-result" id="ping-pexels"></div>
         </div>
 
         <div class="api-note-box">
-          <strong>本地配置文件说明：</strong>也可以直接复制 <code>config/api_keys.example.json</code> 为 <code>config/api_keys.local.json</code> 粘贴密钥，然后运行 <code>./start.sh</code> 启动本地代理，全站将自动生效且密钥不会泄露到网页前端。
+          <strong>两种保存方式：</strong>① 在此页面直接粘贴并点「保存」，立刻对你的当前浏览器生效；② 若希望所有访问 <code>yuyouji.app</code> 的朋友免填 Key 共享实时接口，点上方「复制 Cloudflare 环境变量清单」后粘贴进 Cloudflare Pages 项目 <code>yuyouji-app</code> → 设置 → 环境变量即可！
         </div>
       </div>
 
@@ -354,6 +357,7 @@
   <!-- Compiled static bundle (compatible with both file:// and http://) -->
   <script src="data/bundle.js"></script>
   <script src="js/api-connectors.js"></script>
+  <script src="js/interactive.js"></script>
   <script src="js/subapps.js"></script>
   <script src="js/app.js"></script>
 </body>

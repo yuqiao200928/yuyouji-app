@@ -3,8 +3,8 @@
   "subtitle": "每日迭代更新的人文地理、城市打卡、地道风味与真实口碑图鉴",
   "strategy": {
     "mode": "smart-hybrid",
-    "description": "大城市分 3 天深度打磨（Day 1 概览与人文历史 → Day 2 打卡点与漫游路线 → Day 3 美食地图与真实评价），小众古镇或单一目的地 1 天完整成篇；按中国大陆七大地理大区与港澳交替轮换推进。",
-    "schedule": "每天 09:00（Asia/Shanghai）"
+    "description": "大城市分 3 轮深度打磨（第 1 轮概览与人文历史 → 第 2 轮打卡点与漫游路线 → 第 3 轮美食地图与真实评价），小众古镇或单一目的地 1 轮完整成篇；按中国大陆七大地理大区与港澳交替轮换推进，提速绝不降质。",
+    "schedule": "每 5 小时自动更新（Asia/Shanghai 00 / 05 / 10 / 15 / 20 点）"
   },
   "regions": [
     "港澳",
@@ -26,7 +26,7 @@
     "totalFoods": 13,
     "totalReviews": 14,
     "totalUpdates": 4,
-    "builtAt": "2026-12-11 12:35"
+    "builtAt": "2026-12-11 16:27"
   },
   "destinations": [
     {

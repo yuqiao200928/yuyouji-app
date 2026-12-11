@@ -358,10 +358,12 @@
         <section class="guide-section" style="margin-top:32px;">
           <div class="section-header">
             <div>
-              <div class="section-kicker">FOOTPRINT CHECKLIST</div>
+              <div class="section-kicker">FOOTPRINT CHECKLIST &amp; POSTER</div>
               <h2>快速点亮我的中国与港澳旅行足迹</h2>
             </div>
+            <button class="btn primary btn-sm" id="generatePosterBtn">🎨 生成我的足迹海报 PNG</button>
           </div>
+          <div id="posterPreviewBox" class="poster-preview-box" hidden></div>
           <div class="footprint-grid">
             ${destinations
               .map((d) => {
@@ -398,6 +400,31 @@
           saveJson(VISITED_KEY, [...visited]);
           renderWholeMap();
         });
+      });
+
+      document.getElementById("generatePosterBtn")?.addEventListener("click", () => {
+        if (!window.TravelInteractive) return;
+        const dataUrl = window.TravelInteractive.generateFootprintPoster(manifest, [...visited]);
+        const box = document.getElementById("posterPreviewBox");
+        if (box) {
+          box.hidden = false;
+          box.innerHTML = `
+            <div class="poster-preview-inner">
+              <img src="${dataUrl}" alt="瑜游记旅行足迹海报" />
+              <div class="poster-preview-actions">
+                <h4>🎨 你的专属「瑜游记」山海足迹海报（1080×1440 高清 PNG）</h4>
+                <p>可直接保存发朋友圈或小红书，点亮更多城市后可随时重新生成！</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="btn primary" style="text-decoration:none;" href="${dataUrl}" download="yuyouji-footprint-${new Date().toISOString().slice(0, 10)}.png">📥 下载高清 PNG 海报</a>
+                  <button class="btn ghost" id="closePosterPreviewBtn">收起预览</button>
+                </div>
+              </div>
+            </div>`;
+          document.getElementById("closePosterPreviewBtn")?.addEventListener("click", () => {
+            box.hidden = true;
+          });
+        }
+        showToast("🎨 已生成高清足迹分享海报！");
       });
 
       renderDetailDrawer();
