@@ -22,6 +22,19 @@
 
   const manifest = DATA.manifest;
   const guides = DATA.guides || {};
+  let activeCityDioramaCtrl = null;
+  let activeRouteMapCtrl = null;
+
+  function cleanupGuideWidgets() {
+    if (activeCityDioramaCtrl) {
+      try { activeCityDioramaCtrl.destroy(); } catch {}
+      activeCityDioramaCtrl = null;
+    }
+    if (activeRouteMapCtrl) {
+      try { activeRouteMapCtrl.destroy(); } catch {}
+      activeRouteMapCtrl = null;
+    }
+  }
 
   const CITY_SUBDOMAIN_MAP = {
     hk: "hong-kong",
@@ -641,9 +654,10 @@
         <nav class="chapter-toc" aria-label="页内章节目录">
           <a class="toc-link active" href="#sec-overview">城市印象</a>
           <a class="toc-link" href="#sec-history">人文历史</a>
+          <a class="toc-link" href="#sec-diorama">🏛️ 3D 地标</a>
           <a class="toc-link" href="#sec-landmarks">核心打卡点 (${allLandmarks.length})</a>
           <a class="toc-link" href="#sec-foods">地道美食 (${(guide.foods?.items || []).length})</a>
-          <a class="toc-link" href="#sec-itinerary">漫游路线</a>
+          <a class="toc-link" href="#sec-itinerary">🗺️ 路线动线</a>
           <a class="toc-link" href="#sec-tips">行前避坑</a>
           <a class="toc-link" href="#sec-reviews">真实游客评价 (<span id="tocReviewCount">${(guide.reviews?.items || []).length}</span>)</a>
           <a class="toc-link" href="#sec-live-gallery">实时实景图库</a>
@@ -756,8 +770,12 @@
           }
         </section>
 
-        <!-- 3. Landmarks -->
+        <!-- 3. Landmarks + Interactive 3D Miniature Diorama -->
         <section class="guide-section" id="sec-landmarks">
+          <div id="sec-diorama" class="diorama-section-anchor">
+            <div id="cityDioramaMount"></div>
+          </div>
+
           <div class="section-header">
             <div>
               <div class="section-kicker">03 · LANDMARKS &amp; PHOTO SPOTS</div>
@@ -894,12 +912,12 @@
           </div>
         </section>
 
-        <!-- 5. Itineraries -->
+        <!-- 5. Itineraries + Interactive Route Map Explorer -->
         <section class="guide-section" id="sec-itinerary">
           <div class="section-header">
             <div>
-              <div class="section-kicker">05 · CURATED ROUTES</div>
-              <h2>推荐漫游路线</h2>
+              <div class="section-kicker">05 · INTERACTIVE ROUTE MAP &amp; ITINERARIES</div>
+              <h2>推荐漫游路线与动线地图</h2>
             </div>
           </div>
 
@@ -909,31 +927,7 @@
               : ""
           }
 
-          ${(guide.itineraries?.routes || [])
-            .map(
-              (route) => `
-            <div class="route-card">
-              <div class="route-head">
-                <h3>${esc(route.title)}</h3>
-                <span class="route-pace">${esc(route.pace || "")}</span>
-              </div>
-              <div class="route-stops">
-                ${(route.stops || [])
-                  .map(
-                    (stop) => `
-                  <div class="route-stop">
-                    <div class="stop-time">${esc(stop.time || "")}</div>
-                    <div class="stop-body">
-                      <h4>${esc(stop.place)}</h4>
-                      <p>${esc(stop.detail)}</p>
-                    </div>
-                  </div>`
-                  )
-                  .join("")}
-              </div>
-            </div>`
-            )
-            .join("")}
+          <div id="routeExplorerMount"></div>
         </section>
 
         <!-- 6. Practical Tips -->
@@ -1122,6 +1116,26 @@
       renderReviewsGrid(guide);
       showToast("✍️ 你的实测点评已发布到本页口碑区！");
     });
+
+    cleanupGuideWidgets();
+    const dioramaMount = document.getElementById("cityDioramaMount");
+    if (dioramaMount && window.CityDiorama3D) {
+      window.CityDiorama3D.mountCityDiorama(dioramaMount, {
+        cityId: guide.id,
+        cityName: guide.name,
+      }).then((ctrl) => {
+        activeCityDioramaCtrl = ctrl;
+      });
+    }
+    const routeMount = document.getElementById("routeExplorerMount");
+    if (routeMount && window.CityRouteMap) {
+      activeRouteMapCtrl = window.CityRouteMap.mountRouteExplorer(routeMount, {
+        guide,
+        guides,
+        cityGeo: geo,
+        showToast,
+      });
+    }
 
     bindLightboxTriggers();
     hydrateLiveApis(guide, false);
@@ -1718,6 +1732,7 @@
   }
 
   function renderCurrentView() {
+    cleanupGuideWidgets();
     window.TravelSubapps?.cleanupMapEngines?.();
     updateTopbarNav();
     renderDestinationList();
