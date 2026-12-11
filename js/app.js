@@ -12,6 +12,7 @@
 (function () {
   const BOOKMARK_KEY = "shanhai_travel_bookmarks_v1";
   const NOTES_KEY = "shanhai_travel_notes_v1";
+  const WALKS_URL = "https://walks.yuyouji.app/";
 
   const DATA = window.TRAVEL_ATLAS_DATA;
   if (!DATA || !DATA.manifest) {
@@ -610,6 +611,16 @@
             </div>
           </div>
         </section>
+
+        <a class="walks-link" href="${WALKS_URL}">
+          <svg width="44" height="26" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="29" cy="6" r="4" fill="var(--gold)" stroke="none"/>
+            <path d="M2 19 14 5l10 11 6-5 12 9M9 19l9-9M6 23h17m5 0h8"/>
+          </svg>
+          <strong>山海日行</strong>
+          <span class="hide-sm">老街故事与沿途小店</span>
+          <span class="walks-action">仅站主登录可见</span>
+        </a>
 
         <!-- Live Telemetry Strip: Weather + FX -->
         <section class="live-telemetry-grid ${needsFx ? "" : "single"}" aria-label="实时天气与汇率">
@@ -1551,6 +1562,11 @@
             <strong>📅 行程排期与预算台</strong>
             <span>多日排期、打包清单与多币种汇率预算</span>
           </button>
+          <a class="subdomain-tile" href="${WALKS_URL}">
+            <span class="subdomain-host">walks.yuyouji.app</span>
+            <strong>山海日行 · 街区漫游</strong>
+            <span>街区步行手帖，需站主登录</span>
+          </a>
           <button class="subdomain-tile" data-nav-sub="api">
             <span class="subdomain-host">api.yuyouji.app</span>
             <strong>⚡ 开放数据 API 网关</strong>
