@@ -101,6 +101,14 @@
       if (!remoteBuilt || remoteBuilt <= currentBuilt) return;
 
       const unlocked = (remoteManifest.destinations || []).filter((d) => d.status !== "planned");
+      for (const d of remoteManifest.destinations || []) {
+        if (d.heroImage && !/^https?:\/\//.test(d.heroImage)) {
+          d.heroImage = `${REMOTE_BASE}/${d.heroImage.replace(/^\/+/, "")}`;
+        }
+        if (d.coverImage && !/^https?:\/\//.test(d.coverImage)) {
+          d.coverImage = `${REMOTE_BASE}/${d.coverImage.replace(/^\/+/, "")}`;
+        }
+      }
       const guides = {};
       await Promise.all(
         unlocked.map(async (d) => {
