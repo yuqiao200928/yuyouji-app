@@ -1,0 +1,38 @@
+{
+  "appId": "app.yuyouji.shanhai",
+  "appName": "瑜游记",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "allowNavigation": [
+      "yuyouji.app",
+      "*.yuyouji.app"
+    ]
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#F7F4EC",
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "backgroundColor": "#F7F4EC",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1400,
+      "launchAutoHide": true,
+      "backgroundColor": "#F7F4EC",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#F7F4EC",
+      "overlaysWebView": false
+    }
+  }
+}

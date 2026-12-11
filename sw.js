@@ -1,0 +1,94 @@
+/**
+ * 山海行纪 · PWA Service Worker
+ * 策略：
+ * - 页面与攻略数据包（index.html, data/bundle.js, data/manifest.json）：网络优先（保证上线即见每日最新攻略），断网自动读取离线缓存
+ * - 样式、脚本与本地图片（css/, js/, assets/）：缓存优先 + 后台静默更新，高铁/飞机离线丝滑浏览
+ * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
+ */
+
+const CACHE_VERSION = "shanhai-v20261211-1139";
+const PRECACHE_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./css/styles.css",
+  "./js/api-connectors.js",
+  "./js/app.js",
+  "./data/bundle.js",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./assets/icons/apple-touch-icon.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) => cache.addAll(PRECACHE_ASSETS).catch(() => null))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith("shanhai-") && k !== CACHE_VERSION)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  // Only handle same-origin assets; bypass /api/* live endpoints
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
+    return;
+  }
+
+  const isFreshData =
+    url.pathname === "/" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.includes("/data/") ||
+    url.pathname.endsWith(".webmanifest");
+
+  if (isFreshData) {
+    // Network-first so daily published guides appear immediately when online
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for static assets & images
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
+});

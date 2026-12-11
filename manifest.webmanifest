@@ -1,0 +1,42 @@
+{
+  "id": "/index.html",
+  "name": "瑜游记 · 山海行纪（中国大陆与港澳旅游攻略合集）",
+  "short_name": "瑜游记",
+  "description": "每日迭代更新的中国大陆与港澳人文旅行志：历史脉络、打卡机位、地道美食、多平台真实口碑与实时天气汇率。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4ec",
+  "theme_color": "#b33a2b",
+  "lang": "zh-CN",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "全国路线图与更新日志",
+      "short_name": "路线图",
+      "url": "./index.html#overview",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "我的收藏与旅行笔记",
+      "short_name": "收藏笔记",
+      "url": "./index.html#bookmarks",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

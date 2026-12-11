@@ -1,0 +1,161 @@
+name: Build Android APK & iOS App (Capacitor)
+
+on:
+  workflow_dispatch:
+    inputs:
+      remote_domain:
+        description: "线上主域名（默认 yuyouji.app）"
+        required: false
+        default: "yuyouji.app"
+      app_name:
+        description: "App 桌面显示名称"
+        required: false
+        default: "瑜游记"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-android-apk:
+    name: Build Android APK (Installable)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java 21 (for Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Apply optional domain override & sync latest travel guides
+        env:
+          INPUT_DOMAIN: ${{ github.event.inputs.remote_domain || 'yuyouji.app' }}
+          INPUT_APP_NAME: ${{ github.event.inputs.app_name || '瑜游记' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          domain = os.environ.get("INPUT_DOMAIN", "yuyouji.app").strip().replace("https://", "").replace("http://", "").strip("/")
+          app_name = os.environ.get("INPUT_APP_NAME", "瑜游记").strip() or "瑜游记"
+          rev_id = ".".join(reversed(domain.split("."))) + ".shanhai"
+          cap_path = pathlib.Path("mobile-app/capacitor.config.json")
+          cap = json.loads(cap_path.read_text(encoding="utf-8"))
+          cap["appId"] = rev_id
+          cap["appName"] = app_name
+          cap_path.write_text(json.dumps(cap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          rc_path = pathlib.Path("mobile-app/remote-config.json")
+          rc = json.loads(rc_path.read_text(encoding="utf-8"))
+          rc["remoteBaseUrl"] = f"https://{domain}"
+          rc["brandName"] = app_name
+          rc_path.write_text(json.dumps(rc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Configured mobile app:", rev_id, app_name, rc["remoteBaseUrl"])
+          PY
+          python3 scripts/build_site.py
+          python3 mobile-app/scripts/sync_web_assets.py
+
+      - name: Install Capacitor & generate Android native project
+        working-directory: mobile-app
+        run: |
+          npm install
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#F7F4EC' --splashBackgroundColor '#F7F4EC'
+          npx cap sync android
+
+      - name: Compile Android Debug APK (ready to install on Android phones)
+        working-directory: mobile-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShanHai-Android-APK
+          path: mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+  build-ios-project:
+    name: Build iOS Native Project & Unsigned App
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Apply optional domain override & sync latest travel guides
+        env:
+          INPUT_DOMAIN: ${{ github.event.inputs.remote_domain || 'yuyouji.app' }}
+          INPUT_APP_NAME: ${{ github.event.inputs.app_name || '瑜游记' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          domain = os.environ.get("INPUT_DOMAIN", "yuyouji.app").strip().replace("https://", "").replace("http://", "").strip("/")
+          app_name = os.environ.get("INPUT_APP_NAME", "瑜游记").strip() or "瑜游记"
+          rev_id = ".".join(reversed(domain.split("."))) + ".shanhai"
+          cap_path = pathlib.Path("mobile-app/capacitor.config.json")
+          cap = json.loads(cap_path.read_text(encoding="utf-8"))
+          cap["appId"] = rev_id
+          cap["appName"] = app_name
+          cap_path.write_text(json.dumps(cap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          rc_path = pathlib.Path("mobile-app/remote-config.json")
+          rc = json.loads(rc_path.read_text(encoding="utf-8"))
+          rc["remoteBaseUrl"] = f"https://{domain}"
+          rc["brandName"] = app_name
+          rc_path.write_text(json.dumps(rc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          python3 scripts/build_site.py
+          python3 mobile-app/scripts/sync_web_assets.py
+
+      - name: Install Capacitor & generate iOS native Xcode project
+        working-directory: mobile-app
+        run: |
+          npm install
+          npx cap add ios
+          npx capacitor-assets generate --ios --iconBackgroundColor '#F7F4EC' --splashBackgroundColor '#F7F4EC'
+          npx cap sync ios
+
+      - name: Verify iOS Xcode build (unsigned)
+        working-directory: mobile-app/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Archive iOS Xcode project for signing / TestFlight upload
+        working-directory: mobile-app
+        run: |
+          zip -rq ../ShanHai-iOS-XcodeProject.zip ios capacitor.config.json package.json www
+
+      - name: Upload iOS Xcode Project artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShanHai-iOS-XcodeProject
+          path: ShanHai-iOS-XcodeProject.zip
+          retention-days: 30

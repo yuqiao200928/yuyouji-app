@@ -1,0 +1,673 @@
+{
+  "title": "瑜游记 · 山海行纪 — 中国大陆与港澳旅游攻略合集",
+  "subtitle": "每日迭代更新的人文地理、城市打卡、地道风味与真实口碑图鉴",
+  "strategy": {
+    "mode": "smart-hybrid",
+    "description": "大城市分 3 天深度打磨（Day 1 概览与人文历史 → Day 2 打卡点与漫游路线 → Day 3 美食地图与真实评价），小众古镇或单一目的地 1 天完整成篇；按中国大陆七大地理大区与港澳交替轮换推进。",
+    "schedule": "每天 09:00（Asia/Shanghai）"
+  },
+  "regions": [
+    "港澳",
+    "华南",
+    "华东",
+    "华北",
+    "西南",
+    "西北",
+    "华中",
+    "东北"
+  ],
+  "stats": {
+    "totalPlanned": 32,
+    "unlockedCount": 2,
+    "completedCount": 1,
+    "inProgressCount": 1,
+    "plannedCount": 30,
+    "totalLandmarks": 12,
+    "totalFoods": 13,
+    "totalReviews": 14,
+    "totalUpdates": 4,
+    "builtAt": "2026-12-11 11:39"
+  },
+  "destinations": [
+    {
+      "order": 1,
+      "id": "hong-kong",
+      "name": "香港",
+      "region": "港澳",
+      "province": "香港特别行政区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 3,
+      "status": "completed",
+      "tagline": "维港光影与百年唐楼交织的立体都会",
+      "lastUpdated": "2026-12-10",
+      "geo": {
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "currencyCode": "HKD"
+      }
+    },
+    {
+      "order": 2,
+      "id": "xian",
+      "name": "西安",
+      "region": "西北",
+      "province": "陕西省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 1,
+      "status": "in-progress",
+      "tagline": "十三朝古都的城墙暮色与碳水江湖",
+      "lastUpdated": "2026-12-11",
+      "geo": {
+        "lat": 34.3416,
+        "lng": 108.9398,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 3,
+      "id": "hongcun",
+      "name": "宏村",
+      "region": "华东",
+      "province": "安徽省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "南湖月沼映粉墙黛瓦的水墨徽州古村",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 30.0028,
+        "lng": 117.9889,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 4,
+      "id": "macau",
+      "name": "澳门",
+      "region": "港澳",
+      "province": "澳门特别行政区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "中西世遗老城区与土生葡菜的慢时光",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 22.1987,
+        "lng": 113.5439,
+        "currencyCode": "MOP"
+      }
+    },
+    {
+      "order": 5,
+      "id": "chengdu",
+      "name": "成都",
+      "region": "西南",
+      "province": "四川省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "茶馆竹椅、古蜀文明与沸腾红油的安逸之城",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 30.5728,
+        "lng": 104.0668,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 6,
+      "id": "chaozhou",
+      "name": "潮州",
+      "region": "华南",
+      "province": "广东省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "广济桥畔功夫茶香与千年牌坊街的岭南活化石",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 23.657,
+        "lng": 116.6226,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 7,
+      "id": "beijing",
+      "name": "北京",
+      "region": "华北",
+      "province": "北京市",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "中轴线红墙琉璃瓦与胡同烟火气",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 39.9042,
+        "lng": 116.4074,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 8,
+      "id": "yanji",
+      "name": "延吉",
+      "region": "东北",
+      "province": "吉林省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "水上市场烟火、朝鲜族风情与双语霓虹小城",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 42.8913,
+        "lng": 129.5089,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 9,
+      "id": "hangzhou",
+      "name": "杭州",
+      "region": "华东",
+      "province": "浙江省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "西湖山色、宋韵遗风与龙井茶山漫游",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 30.2741,
+        "lng": 120.1551,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 10,
+      "id": "wuhan",
+      "name": "武汉",
+      "region": "华中",
+      "province": "湖北省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "两江三镇渡轮江风与江湖过早文化",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 30.5928,
+        "lng": 114.3055,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 11,
+      "id": "quanzhou",
+      "name": "泉州",
+      "region": "华南",
+      "province": "福建省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "半城烟火半城仙的宋元海上丝绸之路起点",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 24.8741,
+        "lng": 118.6757,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 12,
+      "id": "chongqing",
+      "name": "重庆",
+      "region": "西南",
+      "province": "重庆市",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "8D魔幻立体山城、防空洞与老火锅江湖",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 29.563,
+        "lng": 106.5516,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 13,
+      "id": "pingyao",
+      "name": "平遥古城",
+      "region": "华北",
+      "province": "山西省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "明清票号汇通天下的晋商大院与青砖城楼",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 37.202,
+        "lng": 112.1757,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 14,
+      "id": "guangzhou",
+      "name": "广州",
+      "region": "华南",
+      "province": "广东省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "西关骑楼、一盅两件早茶与珠江千年商都",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 23.1291,
+        "lng": 113.2644,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 15,
+      "id": "dunhuang",
+      "name": "敦煌",
+      "region": "西北",
+      "province": "甘肃省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "莫高窟千年壁画与鸣沙山大漠孤烟",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 40.1421,
+        "lng": 94.662,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 16,
+      "id": "shanghai",
+      "name": "上海",
+      "region": "华东",
+      "province": "上海市",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "梧桐区洋房、石库门弄堂与黄浦江摩登天际线",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 17,
+      "id": "harbin",
+      "name": "哈尔滨",
+      "region": "东北",
+      "province": "黑龙江省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "中央大街巴洛克穹顶与松花江冰雪童话",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 45.8038,
+        "lng": 126.535,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 18,
+      "id": "jingdezhen",
+      "name": "景德镇",
+      "region": "华东",
+      "province": "江西省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "千年窑火不熄的手作陶艺市集与御窑遗址",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 29.2688,
+        "lng": 117.1784,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 19,
+      "id": "dali",
+      "name": "大理",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "苍山雪与洱海月之间的白族村落慢生活",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 25.6065,
+        "lng": 100.2676,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 20,
+      "id": "luoyang",
+      "name": "洛阳",
+      "region": "华中",
+      "province": "河南省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "龙门石窟卢舍那微笑与老城水席汤馆",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 34.6197,
+        "lng": 112.454,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 21,
+      "id": "suzhou",
+      "name": "苏州",
+      "region": "华东",
+      "province": "江苏省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "拙政园移步换景与平江路评弹江南",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 31.299,
+        "lng": 120.5853,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 22,
+      "id": "shunde",
+      "name": "顺德",
+      "region": "华南",
+      "province": "广东省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "世界美食之都的清晖园、双皮奶与桑基鱼塘",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 22.8051,
+        "lng": 113.2935,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 23,
+      "id": "nanjing",
+      "name": "南京",
+      "region": "华东",
+      "province": "江苏省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "紫金山梧桐大道、明城墙与六朝金粉烟水",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 32.0603,
+        "lng": 118.7969,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 24,
+      "id": "kashgar",
+      "name": "喀什古城",
+      "region": "西北",
+      "province": "新疆维吾尔自治区",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "土黄迷宫巷陌、百年老茶馆与丝路巴扎",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 39.4704,
+        "lng": 75.9898,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 25,
+      "id": "changsha",
+      "name": "长沙",
+      "region": "华中",
+      "province": "湖南省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "岳麓书院文脉、湘江夜色与热辣宵夜江湖",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 28.2282,
+        "lng": 112.9388,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 26,
+      "id": "guilin-yangshuo",
+      "name": "桂林与阳朔",
+      "region": "华南",
+      "province": "广西壮族自治区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "漓江喀斯特峰林画卷与遇龙河竹筏骑行",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 25.2736,
+        "lng": 110.29,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 27,
+      "id": "datong",
+      "name": "大同",
+      "region": "华北",
+      "province": "山西省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "云冈石窟北魏遗韵、悬空寺与辽金古建宝库",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 40.0768,
+        "lng": 113.3001,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 28,
+      "id": "lhasa",
+      "name": "拉萨",
+      "region": "西南",
+      "province": "西藏自治区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "日光之城的布达拉宫、八廓街转经与甜茶馆",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 29.6525,
+        "lng": 91.1721,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 29,
+      "id": "qingdao",
+      "name": "青岛",
+      "region": "华东",
+      "province": "山东省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "红瓦绿树碧海蓝天与老城区海风精酿",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 36.0671,
+        "lng": 120.3826,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 30,
+      "id": "xiamen",
+      "name": "厦门",
+      "region": "华南",
+      "province": "福建省",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "鼓浪屿琴声红砖厝与环岛路落日沙茶面",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 24.4798,
+        "lng": 118.0894,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 31,
+      "id": "yangzhou",
+      "name": "扬州",
+      "region": "华东",
+      "province": "江苏省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "皮包水早茶、瘦西湖画舫与大运河盐商旧园",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 32.3942,
+        "lng": 119.4129,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 32,
+      "id": "dalian",
+      "name": "大连",
+      "region": "东北",
+      "province": "辽宁省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 0,
+      "status": "planned",
+      "tagline": "百年有轨电车、滨海路礁石海湾与海胆焖子",
+      "lastUpdated": null,
+      "geo": {
+        "lat": 38.914,
+        "lng": 121.6147,
+        "currencyCode": "CNY"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "stage": "第 1/3 天 · 城市名片与深度人文历史",
+      "mode": "multi-day",
+      "summary": "开启西北开篇【西安】Day 1 深度连载：系统梳理周秦汉唐至今十三朝历史脉络、长安一百零八坊与易俗社秦腔等四大文化密码及四大片区格局；收录永宁门城墙、陕历博双馆（含地铁 14 号线直达秦汉馆分流策略与机场 T5 交通）及兵马俑等 3 处先导地标、3 家代表性风味老店、城墙碑林钟鼓楼先导一日线与 4 组多平台真实游客评价，并生成导入西安明城墙永宁门暮色封面图与 6 组 Wikimedia 实景关键词。",
+      "addedSections": [
+        "城市总览、行前速览与咸阳机场 T5 / 地铁 14 号线指引",
+        "十三朝历史时间轴、长安 108 坊/碑林/易俗社文化密码与四大片区解析",
+        "先导核心地标（3 处）与城墙·书院门·钟鼓楼一日线",
+        "先导关中风味代表（3 家）与多平台真实口碑（4 条）",
+        "导入西安明城墙永宁门暮色封面图与 6 组 Wikimedia 实景词条"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cityId": "hong-kong",
+      "cityName": "香港",
+      "region": "港澳",
+      "stage": "第 3/3 天 · 地道美食地图、住宿建议与全平台真实评价归档（已完结）",
+      "mode": "multi-day",
+      "summary": "完成【香港】Day 3 深度收官归档：将地道美食地图扩充至 10 家实测老店（新增一乐烧鹅、爱文生火水炉大排档、坤记炭火煲仔饭、合益泰猪肠粉、公和荳品厂、佳佳甜品白加士街新址与金华冰厅），扩充 8 条含住宿片区对比与低价宾馆/餐饮避坑贴士，汇总 10 条覆盖小红书、马蜂窝、知乎、大众点评与 OpenRice 的真实口碑，并导入深水埗大排档本地视觉图。",
+      "addedSections": [
+        "地道美食地图扩充至 10 家老字号与市井口碑店",
+        "住宿片区对比（尖沙咀/湾仔/北角）与 8 条避坑指南",
+        "全平台真实口碑归档至 10 条（含烧鹅、大排档、糖水对比）",
+        "新增深水埗大排档夜市视觉与 2 组 Wikimedia 实景关键词"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cityId": "hong-kong",
+      "cityName": "香港",
+      "region": "港澳",
+      "stage": "第 2/3 天 · 核心打卡点、拍照机位与 3 日路线（测试运行）",
+      "mode": "multi-day",
+      "summary": "完成自动化首次测试运行并推进【香港】Day 2 深度内容：将核心打卡点扩充至 9 处（新增太平山顶与卢吉道免费机位、西九文化区 M+、坚尼地城海旁、湾仔蓝屋、南丫岛海岸徒步、油麻地警署与庙街夜市），补全 3 条不走回头路的主题漫游路线，新增 3 组山顶/西九/离岛真实口碑（累计 8 条）并扩充 8 组 Wikimedia 实景地标接口。",
+      "addedSections": [
+        "核心打卡点扩充至 9 处（含精准机位）",
+        "3 条主题漫游与 3 天 2 夜全景路线",
+        "新增山顶/西九/离岛真实口碑（累计 8 条）",
+        "新增太平山顶与西九海滨精选视觉"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cityId": "hong-kong",
+      "cityName": "香港",
+      "region": "港澳",
+      "stage": "第 1/3 天 · 建站首发与人文历史专题",
+      "mode": "multi-day",
+      "summary": "完成「山海行纪」中国大陆与港澳旅游攻略合集网站搭建，并上线港澳开篇【香港】Day 1 内容：深度梳理开埠至今人文历史脉络、唐楼/叮叮车/大馆文化密码与四大片区格局，附中上环先导路线、3 处核心地标、3 家老字号美食与 5 组多平台真实游客口碑，同时接入 Wikimedia/Wikipedia 免 Key 实景图库及高德/Unsplash/Pexels 扩展接口。",
+      "addedSections": [
+        "城市总览与行前速览",
+        "完整人文历史时间轴与文化密码",
+        "先导打卡点（3处）与中上环一日线",
+        "先导老字号美食（3家）",
+        "多平台真实评价（5条）"
+      ]
+    }
+  ]
+}

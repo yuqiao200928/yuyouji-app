@@ -1,0 +1,29 @@
+{
+  "name": "shanhai-mobile-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "山海行纪 · 中国大陆与港澳旅游攻略合集（Android + iOS 双端 Capacitor 原生工程）",
+  "scripts": {
+    "sync:web": "python3 ../scripts/build_site.py && python3 scripts/sync_web_assets.py",
+    "cap:sync": "npm run sync:web && npx cap sync",
+    "cap:assets": "npx capacitor-assets generate --iconBackgroundColor '#F7F4EC' --splashBackgroundColor '#F7F4EC'",
+    "build:android:debug": "npm run sync:web && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "build:android:release": "npm run sync:web && npx cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/browser": "^6.0.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/network": "^6.0.2",
+    "@capacitor/preferences": "^6.0.2",
+    "@capacitor/share": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  }
+}

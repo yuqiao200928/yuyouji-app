@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>瑜游记 · 山海行纪 — 中国大陆与港澳旅游攻略合集</title>
+  <meta name="description" content="瑜游记（yuyouji.app）每日迭代更新的中国大陆与港澳旅游攻略合集，涵盖人文历史、核心打卡点、地道美食、漫游路线与多平台真实评价。" />
+  <meta name="theme-color" content="#b33a2b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="瑜游记" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Selectable Directory Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="目的地目录导航">
+      <div class="sidebar-header">
+        <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" title="返回合集总览">
+          <span class="brand-seal" aria-hidden="true">瑜游</span>
+          <div class="brand-text">
+            <h1>瑜游记</h1>
+            <p>山海行纪 · yuyouji.app</p>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="关闭目录">✕</button>
+      </div>
+
+      <div class="sidebar-stats" id="sidebarStats"></div>
+
+      <div class="sidebar-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜城市、景点、美食、标签… (按 / )"
+            autocomplete="off"
+          />
+          <button class="clear-search" id="clearSearchBtn" hidden aria-label="清空搜索">✕</button>
+        </div>
+
+        <div class="status-tabs" id="statusFilterGroup" role="tablist" aria-label="状态筛选">
+          <button class="status-tab active" data-status="all" role="tab" aria-selected="true">全部</button>
+          <button class="status-tab" data-status="unlocked" role="tab" aria-selected="false">已上线</button>
+          <button class="status-tab" data-status="planned" role="tab" aria-selected="false">路线图</button>
+        </div>
+
+        <div class="region-chips" id="regionChips" aria-label="地区筛选"></div>
+      </div>
+
+      <nav class="destination-list" id="destinationList" aria-label="城市列表"></nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-action-btn" id="openOverviewBtn">
+          <span>🗺️</span>
+          <span>路线图日志</span>
+        </button>
+        <button class="footer-action-btn" id="openApiModalFooterBtn">
+          <span>🔌</span>
+          <span>API 控制台</span>
+        </button>
+        <button class="footer-action-btn full-span" id="openInstallSidebarBtn">
+          <span>📲</span>
+          <span>安装为手机 / 桌面 App（支持离线阅读）</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Reading Pane -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="打开目录">☰</button>
+          <div class="breadcrumb" id="breadcrumb">山海行纪</div>
+        </div>
+
+        <div class="topbar-center">
+          <button class="view-pill active" data-view="guide" id="navGuideBtn">当前攻略</button>
+          <button class="view-pill" data-view="overview" id="navOverviewBtn">全国路线图 &amp; 日志</button>
+          <button class="view-pill" data-view="bookmarks" id="navBookmarksBtn">我的收藏与笔记</button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-btn secondary" id="openInstallTopBtn" title="安装为手机或桌面 App">
+            <span>📲</span>
+            <span class="hide-sm">装 App</span>
+          </button>
+          <button class="topbar-btn" id="openApiModalBtn" title="配置免费与第三方 API">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span>API 数据源</span>
+          </button>
+          <button class="topbar-btn secondary" id="printGuideBtn" title="打印或另存为 PDF">
+            <span>🖨️</span>
+            <span class="hide-sm">导出 PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="offline-banner" id="offlineBanner" hidden>
+        ✈️ 当前处于离线模式 · 正在浏览本地缓存攻略与个人笔记（联网后自动同步每日最新内容）
+      </div>
+
+      <main class="content-stage" id="mainContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom App Tab Bar -->
+  <nav class="mobile-tabbar" id="mobileTabbar" aria-label="移动端主导航">
+    <button class="tabbar-btn active" data-tab="guide">
+      <span class="tabbar-icon">📖</span>
+      <span>攻略</span>
+    </button>
+    <button class="tabbar-btn" data-tab="directory">
+      <span class="tabbar-icon">🧭</span>
+      <span>选城市</span>
+    </button>
+    <button class="tabbar-btn" data-tab="overview">
+      <span class="tabbar-icon">🗺️</span>
+      <span>路线图</span>
+    </button>
+    <button class="tabbar-btn" data-tab="bookmarks">
+      <span class="tabbar-icon">★</span>
+      <span>收藏</span>
+    </button>
+    <button class="tabbar-btn" data-tab="install">
+      <span class="tabbar-icon">📲</span>
+      <span>装App</span>
+    </button>
+  </nav>
+
+  <!-- Install PWA App Guide Modal -->
+  <div class="modal-overlay" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="install-head-lockup">
+          <img class="install-app-icon" src="assets/icons/icon-192.png" alt="山海行纪 App 图标" />
+          <div>
+            <h2 id="installModalTitle">把「瑜游记」装到手机主屏幕</h2>
+            <p class="modal-subtitle">免应用商店审核 · 全屏原生体验 · 高铁/飞机断网离线可看</p>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeInstallModalBtn" aria-label="关闭窗口">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="install-native-cta" id="nativeInstallBox" hidden>
+          <p style="margin:0 0 10px;font-size:13.5px;">当前浏览器支持直接一键安装「山海行纪」独立应用：</p>
+          <button class="btn primary" id="triggerNativeInstallBtn" style="width:100%;">📲 立即安装「瑜游记」到桌面</button>
+        </div>
+
+        <div class="api-provider-card featured">
+          <div class="api-provider-head">
+            <div>
+              <h3>iPhone / iPad（Safari 浏览器）</h3>
+              <p>1. 点击底部中间的 <strong>分享按钮（方框 + 向上箭头）</strong><br/>2. 向下滑选择 <strong>「添加到主屏幕」</strong><br/>3. 点击右上角「添加」，桌面立刻出现朱砂印章图标，全屏打开就像原生 App！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="api-provider-card">
+          <div class="api-provider-head">
+            <div>
+              <h3>Android（Chrome / Edge / 手机自带浏览器）</h3>
+              <p>点击浏览器右上角菜单（⋮）→ 选择 <strong>「安装应用」</strong> 或 <strong>「添加到主屏幕」</strong>，即可独立图标全屏运行并开启离线缓存。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="api-note-box">
+          <strong>提示：</strong>在线浏览过的攻略、图片与你的个人出行笔记都会通过 Service Worker 自动缓存。部署到你的专属 HTTPS 域名后（详见仓库内 <code>DEPLOY.md</code>），在手机打开即可随时离线翻阅。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn primary" id="closeInstallDoneBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API & Data Source Settings Modal -->
+  <div class="modal-overlay" id="apiModal" hidden role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="apiModalTitle">API 控制台与外部数据源诊断</h2>
+          <p class="modal-subtitle">免 Key 实时接口开箱即用；第三方 Key 仅保存在本机浏览器或本地配置文件（绝不外传）。</p>
+        </div>
+        <button class="icon-btn" id="closeApiModalBtn" aria-label="关闭窗口">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="proxy-banner" id="proxyModeBanner">正在检测运行模式…</div>
+
+        <div class="modal-section-row">
+          <span class="modal-section-label">一、免 Key 实时公开接口（打开即生效）</span>
+          <button class="btn ghost btn-sm" id="testAllApisBtn">⚡ 一键测试全部连通性</button>
+        </div>
+
+        <div class="api-provider-card featured">
+          <div class="api-provider-head">
+            <div>
+              <h3>Open-Meteo 实时天气与 5 日预报</h3>
+              <p>实时气温、体感湿度、未来 5 天天气趋势与穿衣/带伞建议，中国大陆与港澳直连。</p>
+            </div>
+            <div class="provider-controls">
+              <button class="btn ghost btn-xs" data-ping-provider="open-meteo">测试</button>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgEnableWeather" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="ping-result" id="ping-open-meteo"></div>
+        </div>
+
+        <div class="api-provider-card featured">
+          <div class="api-provider-head">
+            <div>
+              <h3>ExchangeRate / Frankfurter 港澳实时汇率</h3>
+              <p>在香港、澳门页面自动展示实时 HKD / MOP ⇄ CNY 汇率与交互式换算器。</p>
+            </div>
+            <div class="provider-controls">
+              <button class="btn ghost btn-xs" data-ping-provider="fx">测试</button>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgEnableFx" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="ping-result" id="ping-fx"></div>
+        </div>
+
+        <div class="api-provider-card featured">
+          <div class="api-provider-head">
+            <div>
+              <h3>Wikipedia &amp; Wikimedia Commons 实景图库</h3>
+              <p>实时拉取中文维基百科摘要与开源摄影师地标实景图，离线时自动回退本地精选视觉。</p>
+            </div>
+            <div class="provider-controls">
+              <button class="btn ghost btn-xs" data-ping-provider="wiki">测试</button>
+              <label class="toggle-switch">
+                <input type="checkbox" id="cfgEnableWiki" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="ping-result" id="ping-wiki"></div>
+        </div>
+
+        <div class="modal-section-row" style="margin-top:6px;">
+          <span class="modal-section-label">二、第三方平台 API Key 扩展（填入即自动丰富真实评论与实景）</span>
+        </div>
+
+        <div class="api-provider-card">
+          <div class="api-provider-head">
+            <div>
+              <h3>高德地图 Web 服务 API Key（Amap · 推荐大陆/港澳）</h3>
+              <p>为打卡点与餐厅实时注入评分、人均消费、营业时间、地址与真实商户实拍图。</p>
+            </div>
+            <div class="provider-controls">
+              <span class="provider-badge">大陆直连</span>
+              <button class="btn ghost btn-xs" data-ping-provider="amap">测试</button>
+            </div>
+          </div>
+          <input type="password" id="cfgAmapKey" class="api-input" placeholder="填入高德 Web服务 Key（lbs.amap.com 免费申请）" autocomplete="off" />
+          <div class="ping-result" id="ping-amap"></div>
+        </div>
+
+        <div class="api-provider-card">
+          <div class="api-provider-head">
+            <div>
+              <h3>Google Places API (New) Key（实时真实游客评论 + 实拍图）</h3>
+              <p>通过 <code>./start.sh</code> 本地代理直接拉取 Google Maps 真实游客原声评论、评分与用户实拍图。</p>
+            </div>
+            <div class="provider-controls">
+              <span class="provider-badge muted">需本地代理</span>
+              <button class="btn ghost btn-xs" data-ping-provider="google">测试</button>
+            </div>
+          </div>
+          <input type="password" id="cfgGooglePlacesKey" class="api-input" placeholder="填入 Google Cloud Places API (New) Key" autocomplete="off" />
+          <div class="ping-result" id="ping-google"></div>
+        </div>
+
+        <div class="api-provider-card">
+          <div class="api-provider-head">
+            <div>
+              <h3>TripAdvisor Content API Key（猫途鹰真实评论 + 实拍图）</h3>
+              <p>通过 <code>./start.sh</code> 本地代理实时拉取 TripAdvisor 全球旅客评分、点评原文与实景照片。</p>
+            </div>
+            <div class="provider-controls">
+              <span class="provider-badge muted">需本地代理</span>
+              <button class="btn ghost btn-xs" data-ping-provider="tripadvisor">测试</button>
+            </div>
+          </div>
+          <input type="password" id="cfgTripadvisorKey" class="api-input" placeholder="填入 TripAdvisor Content API Key" autocomplete="off" />
+          <div class="ping-result" id="ping-tripadvisor"></div>
+        </div>
+
+        <div class="api-provider-card">
+          <div class="api-provider-head">
+            <div>
+              <h3>Unsplash Access Key &amp; Pexels API Key（可选 · 杂志级摄影）</h3>
+              <p>填入任意一个即可在实景图库中额外扩充高分辨率城市与街头摄影作品。</p>
+            </div>
+            <div class="provider-controls">
+              <button class="btn ghost btn-xs" data-ping-provider="unsplash">测 Unsplash</button>
+              <button class="btn ghost btn-xs" data-ping-provider="pexels">测 Pexels</button>
+            </div>
+          </div>
+          <div class="dual-input-grid">
+            <input type="password" id="cfgUnsplashKey" class="api-input" placeholder="Unsplash Access Key" autocomplete="off" />
+            <input type="password" id="cfgPexelsKey" class="api-input" placeholder="Pexels API Key" autocomplete="off" />
+          </div>
+          <div class="ping-result" id="ping-unsplash"></div>
+          <div class="ping-result" id="ping-pexels"></div>
+        </div>
+
+        <div class="api-note-box">
+          <strong>本地配置文件说明：</strong>也可以直接复制 <code>config/api_keys.example.json</code> 为 <code>config/api_keys.local.json</code> 粘贴密钥，然后运行 <code>./start.sh</code> 启动本地代理，全站将自动生效且密钥不会泄露到网页前端。
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn ghost" id="resetApiConfigBtn">恢复免 Key 默认</button>
+        <button class="btn ghost" id="syncServerKeysBtn" hidden>同步写入本机配置文件</button>
+        <button class="btn primary" id="saveApiConfigBtn">保存并立即刷新实时数据</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Image Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button class="lightbox-close" id="lightboxCloseBtn" aria-label="关闭预览">✕</button>
+    <button class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="上一张">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightboxNextBtn" aria-label="下一张">›</button>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Compiled static bundle (compatible with both file:// and http://) -->
+  <script src="data/bundle.js"></script>
+  <script src="js/api-connectors.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 本地个人 API 密钥文件（严禁提交到公开仓库）
+config/api_keys.local.json
+.env
+.DS_Store
+__pycache__/
+
+# 移动端原生构建产物（由 GitHub Actions 或本地 npm 脚本自动生成）
+mobile-app/node_modules/
+mobile-app/www/
+mobile-app/resources/
+mobile-app/android/
+mobile-app/ios/
+ShanHai-iOS-XcodeProject.zip

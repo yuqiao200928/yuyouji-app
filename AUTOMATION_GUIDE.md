@@ -1,0 +1,69 @@
+# 每日旅游攻略自动化执行手册（AUTOMATION_GUIDE）
+
+本文件为「山海行纪 · 中国大陆与港澳旅游攻略合集」的每日自动更新规范，供定时自动化任务每次运行时读取与严格遵循。
+
+## 1. 工作目录与核心文件
+
+- 工作区根目录：`/Users/yuqiao/Desktop/旅游网站`
+- 路线图与状态追踪：`/Users/yuqiao/Desktop/旅游网站/data/roadmap.json`
+- 更新日志：`/Users/yuqiao/Desktop/旅游网站/data/changelog.json`
+- 各目的地攻略 JSON：`/Users/yuqiao/Desktop/旅游网站/data/guides/<id>.json`
+- 静态打包与合集导出脚本：`/Users/yuqiao/Desktop/旅游网站/scripts/build_site.py`
+- 图片素材安全导入脚本：`/Users/yuqiao/Desktop/旅游网站/scripts/copy_asset.py`
+- 本地封面图存放目录：`/Users/yuqiao/Desktop/旅游网站/assets/images/`
+
+## 2. 每日选址与智能混合推进规则
+
+每次执行时，先读取 `data/roadmap.json`：
+
+1. **优先续写连载中的城市**：
+   - 查找第一个 `status == "in-progress"` 的目的地。
+   - 若 `mode == "multi-day"` 且 `currentStage == 1` → 今日执行 **Stage 2**。
+   - 若 `mode == "multi-day"` 且 `currentStage == 2` → 今日执行 **Stage 3**（完成后将 `status` 设为 `"completed"`）。
+2. **若无连载中城市，则开启下一站**：
+   - 按 `order` 从小到大查找第一个 `status == "planned"` 的目的地。
+   - 若 `mode == "multi-day"` → 今日新建 `data/guides/<id>.json` 并完成 **Stage 1**（`status = "in-progress"`, `currentStage = 1`）。
+   - 若 `mode == "single-day"` → 今日新建 `data/guides/<id>.json` 并一次性完成完整攻略（`status = "completed"`, `currentStage = 1`, `totalStages = 1`）。
+3. **若 `roadmap.json` 中全部 32 站均已完成**：
+   - 新增一批中国大陆或港澳小众深度目的地（如：开平碉楼、婺源、凤凰古城、喀纳斯、西双版纳、长白山、伊犁、腾冲、澳门路环等）追加到 `roadmap.json` 并开始新一轮迭代。
+
+## 3. 多日深度打磨各阶段内容标准（`multi-day`）
+
+- **Stage 1（Day 1：城市名片与深度人文历史）**：
+  - 使用 `search_web` 调研该城市的历史脉络、地方文化符号、核心片区格局与最新旅行贴士。
+  - 完整编写 `overview`、`quickFacts`、`geo`（`lat`、`lng`、`currencyCode`）、`wikiQueries`、`externalQueries`（`googlePlaceQueries` 与 `tripadvisorQueries`，供前端接入 Google Places / TripAdvisor Key 后实时拉取真实评论）以及 `historyAndCulture`（含 4–6 个时间轴节点、3–4 个文化主题、3–4 个片区解析）。
+  - 提供先导内容：2–3 个核心打卡点、2–3 家代表美食、1 条先导路线、3–5 条经联网检索归纳的多平台真实评价。
+  - 尽量确保 `wikiQueries.commonsQueries` 包含 5–6 个精准的中文 Wikipedia 词条（`wikiTitle`）与英文 Wikimedia Commons 检索关键词（`query`），确保网站在线自动拉取高质量真实实景图。
+  - 若具备图片生成能力，为新城市生成一张本地封面图保存至 `assets/images/<id>-hero.jpg`；若无，则合理设置 Wikimedia/公开实景图并在 `hero.image` 中保留回退配置。
+
+- **Stage 2（Day 2：核心打卡点、拍照机位与漫游路线）**：
+  - 读取现有 `data/guides/<id>.json`，使用 `search_web` 深度检索最新开放信息、热门与小众打卡机位、避排队攻略与 2–3 日经典路线。
+  - 将 `landmarks.items` 扩充至 **8–10 处**（覆盖人文古迹、地标夜景、复古街区、自然/博物馆等不同类别），每处注明 `district`、`category`、`rating`、`recommendedDuration`、`ticketInfo`、`bestTime`、`photoSpot`、`amapKeyword`、`wikiTitle`。
+  - 将 `itineraries.routes` 扩充至 **2–3 条**不同主题/天数的路线。
+  - 补充 2–3 条景点/机位相关的真实平台游客评价，将 `landmarks.stageComplete = true`、`itineraries.stageComplete = true`、`currentStage = 2`、更新 `stagePlan` 与 `lastUpdated`。
+
+- **Stage 3（Day 3：地道美食地图、住宿建议与全平台真实评价归档）**：
+  - 读取现有 `data/guides/<id>.json`，使用 `search_web` 检索大众点评、小红书、马蜂窝、知乎（港澳同步检索 OpenRice 开饭喇）上的真实餐厅口碑、点单建议、避坑提醒与住宿片区对比。
+  - 将 `foods.items` 扩充至 **8–10 家**（涵盖老字号、本地街坊店、特色小吃、宵夜/甜品），每家标明 `type`、`district`、`avgPrice`、`mustOrder`、`localVerdict`、`tip`、`amapKeyword`。
+  - 将 `practicalTips` 扩充至 **6–8 条**（含住宿片区推荐与高频避坑指南）。
+  - 将 `reviews.items` 扩充至 **8–10 条**多平台真实口碑，注明客观优缺点与来源归属（绝不伪造虚构用户名）。
+  - 标记 `foods.stageComplete = true`、`currentStage = 3`、`status = "completed"`，更新 `stagePlan` 与 `lastUpdated`。
+
+## 4. 单日成篇标准（`single-day`）
+
+- 一次性完成该古镇/小众目的地的完整 JSON：包含 `historyAndCulture`、`landmarks`（5–6 处）、`foods`（5–6 家）、`itineraries`（1–2 条路线）、`practicalTips`（5–6 条）、`reviews`（5–6 条多平台真实评价）与精准 `wikiQueries`。
+- 直接设为 `status = "completed"`, `currentStage = 1`, `totalStages = 1`。
+
+## 5. 更新日志与重新构建网站合集
+
+1. 在 `data/changelog.json` 数组**最前面**插入今日更新记录（含 `date`、`cityId`、`cityName`、`region`、`stage`、`mode`、`summary`、`addedSections`）。
+2. 在 `/Users/yuqiao/Desktop/旅游网站` 运行构建命令：
+   ```bash
+   python3 scripts/build_site.py
+   ```
+3. 确认脚本输出 `Build succeeded`，已同步刷新：
+   - `data/roadmap.json`
+   - `data/manifest.json`
+   - `data/bundle.js`（网站主数据包）
+   - `collection/SUMMARY.md` 与 `collection/<id>.md`（永久 Markdown 合集）
+4. 最后输出简洁的今日更新播报：说明今日完成/续写的城市与阶段、新增了哪些亮点内容、以及下一日计划。

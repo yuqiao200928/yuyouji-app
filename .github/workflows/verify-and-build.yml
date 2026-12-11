@@ -1,0 +1,44 @@
+name: Verify & Build Travel Atlas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python scripts & rebuild data bundle
+        run: |
+          python3 -m py_compile scripts/build_site.py scripts/copy_asset.py scripts/server.py
+          python3 scripts/build_site.py
+
+      - name: Verify all guide image assets exist
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path(".")
+          for p in (root / "data" / "guides").glob("*.json"):
+              g = json.loads(p.read_text(encoding="utf-8"))
+              imgs = [g.get("hero", {}).get("image")]
+              imgs += [x.get("image") for x in g.get("historyAndCulture", {}).get("culturalThemes", [])]
+              imgs += [x.get("image") for x in g.get("landmarks", {}).get("items", [])]
+              imgs += [x.get("image") for x in g.get("foods", {}).get("items", [])]
+              missing = [i for i in imgs if i and not (root / i).exists()]
+              assert not missing, f"{p.name} missing images: {missing}"
+          assert (root / "manifest.webmanifest").exists()
+          assert (root / "sw.js").exists()
+          assert (root / "assets/icons/icon-192.png").exists()
+          assert (root / "assets/icons/icon-512.png").exists()
+          print("All guides, images, and PWA assets verified!")
+          PY

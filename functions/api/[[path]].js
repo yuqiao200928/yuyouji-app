@@ -1,0 +1,474 @@
+/**
+ * 山海行纪 · Cloudflare Pages Functions 云端 API 代理
+ * 路由：/api/* （自动对应 functions/api/[[path]].js）
+ *
+ * 在 Cloudflare Pages 后台 Settings -> Environment Variables 配置可选密钥：
+ *   AMAP_API_KEY
+ *   GOOGLE_PLACES_API_KEY
+ *   TRIPADVISOR_API_KEY
+ *   UNSPLASH_ACCESS_KEY
+ *   PEXELS_API_KEY
+ */
+
+const USER_AGENT = "ShanHaiTravelAtlas-Cloudflare/1.0";
+
+function jsonResp(payload, status = 200, maxAge = 0) {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": maxAge > 0 ? `public, max-age=${maxAge}` : "no-store",
+  };
+  return new Response(JSON.stringify(payload), { status, headers });
+}
+
+function wmoWeatherLabel(code) {
+  const map = {
+    0: ["晴朗", "☀️"],
+    1: ["大部晴朗", "🌤️"],
+    2: ["局部多云", "⛅"],
+    3: ["阴天", "☁️"],
+    45: ["有雾", "🌫️"],
+    48: ["冻雾", "🌫️"],
+    51: ["毛毛细雨", "🌦️"],
+    53: ["小雨", "🌦️"],
+    55: ["阵雨", "🌧️"],
+    61: ["小雨", "🌧️"],
+    63: ["中雨", "🌧️"],
+    65: ["大雨", "⛈️"],
+    71: ["小雪", "🌨️"],
+    73: ["中雪", "❄️"],
+    75: ["大雪", "❄️"],
+    80: ["阵雨", "🌦️"],
+    81: ["较强阵雨", "🌧️"],
+    82: ["暴雨", "⛈️"],
+    95: ["雷阵雨", "⛈️"],
+  };
+  return map[Number(code)] || ["多云", "🌤️"];
+}
+
+function dressingAdvice(temp, precipProb) {
+  const parts = [];
+  if (temp >= 28) parts.push("天气炎热，建议透气体恤、防晒帽与墨镜");
+  else if (temp >= 21) parts.push("体感舒适偏暖，短袖或薄衬衫加一件轻薄防风外套即可");
+  else if (temp >= 14) parts.push("秋凉宜人，长袖配卫衣或风衣最适合暴走 Citywalk");
+  else if (temp >= 6) parts.push("早晚偏冷，建议针织衫叠穿大衣或轻羽绒");
+  else parts.push("寒冷模式，务必穿厚羽绒服、围巾与防风手套");
+
+  if (precipProb >= 50) parts.push("降雨概率较高，建议随身带晴雨伞");
+  else if (precipProb >= 25) parts.push("偶有阵雨可能，轻装可备折叠伞");
+  return parts.join("；") + "。";
+}
+
+function resolveKey(request, env, headerName, envName) {
+  const h = (request.headers.get(headerName) || "").trim();
+  if (h) return h;
+  return String(env?.[envName] || "").trim();
+}
+
+async function fetchJson(url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      "User-Agent": USER_AGENT,
+      Accept: "application/json",
+      ...(options.headers || {}),
+    },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return await res.json();
+}
+
+async function handleWeather(lat, lng) {
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}` +
+    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+    "&forecast_days=5&timezone=auto";
+  const data = await fetchJson(url);
+  const cur = data.current || {};
+  const daily = data.daily || {};
+  const [label, icon] = wmoWeatherLabel(cur.weather_code);
+  const days = (daily.time || []).map((date, idx) => {
+    const [dlabel, dicon] = wmoWeatherLabel((daily.weather_code || [])[idx]);
+    return {
+      date,
+      label: dlabel,
+      icon: dicon,
+      tMax: Math.round((daily.temperature_2m_max || [])[idx] ?? 0),
+      tMin: Math.round((daily.temperature_2m_min || [])[idx] ?? 0),
+      precipProb: Math.round((daily.precipitation_probability_max || [])[idx] ?? 0),
+    };
+  });
+  const tempVal = Number(cur.temperature_2m ?? 20);
+  return {
+    ok: true,
+    provider: "Open-Meteo",
+    current: {
+      temp: Math.round(tempVal * 10) / 10,
+      feelsLike: Math.round(Number(cur.apparent_temperature ?? tempVal) * 10) / 10,
+      humidity: cur.relative_humidity_2m,
+      windKmh: cur.wind_speed_10m,
+      label,
+      icon,
+      time: cur.time || "",
+    },
+    advice: dressingAdvice(tempVal, days[0]?.precipProb || 0),
+    daily: days,
+  };
+}
+
+async function handleFx(base = "HKD", target = "CNY") {
+  base = base.toUpperCase();
+  target = target.toUpperCase();
+  try {
+    const data = await fetchJson(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`);
+    const rate = data?.rates?.[target];
+    if (rate) {
+      return {
+        ok: true,
+        base,
+        target,
+        rate: Math.round(rate * 10000) / 10000,
+        inverseRate: Math.round((1 / rate) * 10000) / 10000,
+        updatedAt: data.time_last_update_utc || "",
+        provider: "ExchangeRate-API (免 Key)",
+      };
+    }
+  } catch {
+    // fallback below
+  }
+
+  const fbBase = base === "MOP" ? "HKD" : base;
+  const data = await fetchJson(
+    `https://api.frankfurter.app/latest?from=${encodeURIComponent(fbBase)}&to=${encodeURIComponent(target)}`
+  );
+  const rawRate = Number(data?.rates?.[target]);
+  const rate = base === "MOP" ? rawRate / 1.03 : rawRate;
+  return {
+    ok: true,
+    base,
+    target,
+    rate: Math.round(rate * 10000) / 10000,
+    inverseRate: Math.round((1 / rate) * 10000) / 10000,
+    updatedAt: data.date || "",
+    provider: "Frankfurter ECB (免 Key)",
+  };
+}
+
+async function handleAmapPoi(keyword, city, key) {
+  if (!key) return { ok: false, error: "missing_key", message: "未配置高德地图 API Key" };
+  const url =
+    `https://restapi.amap.com/v3/place/text?key=${encodeURIComponent(key)}` +
+    `&keywords=${encodeURIComponent(keyword)}&city=${encodeURIComponent(city || "")}&extensions=all&offset=1&page=1`;
+  const data = await fetchJson(url);
+  if (data.status !== "1") return { ok: false, error: "api_error", message: data.info || "高德接口异常" };
+  const poi = (data.pois || [])[0];
+  if (!poi) return { ok: true, poi: null };
+  const biz = poi.biz_ext || {};
+  return {
+    ok: true,
+    provider: "高德地图 POI",
+    poi: {
+      name: poi.name || "",
+      address: typeof poi.address === "string" ? poi.address : "",
+      rating: typeof biz.rating === "string" ? biz.rating : "",
+      cost: typeof biz.cost === "string" ? biz.cost : "",
+      openTime: typeof biz.open_time === "string" ? biz.open_time : "",
+      tel: typeof poi.tel === "string" ? poi.tel : "",
+      location: poi.location || "",
+      photos: (poi.photos || []).map((p) => p?.url).filter(Boolean).slice(0, 3),
+    },
+  };
+}
+
+async function handleGoogleReviews(query, key, lang = "zh-CN") {
+  if (!key) return { ok: false, error: "missing_key", message: "未配置 Google Places API Key" };
+  const data = await fetchJson("https://places.googleapis.com/v1/places:searchText", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": key,
+      "X-Goog-FieldMask":
+        "places.displayName,places.rating,places.userRatingCount,places.formattedAddress,places.googleMapsUri,places.reviews,places.photos",
+    },
+    body: JSON.stringify({ textQuery: query, languageCode: lang, maxResultCount: 1 }),
+  });
+  const place = (data.places || [])[0];
+  if (!place) return { ok: true, place: null, reviews: [], photos: [] };
+  const placeName = place.displayName?.text || query;
+  const reviews = (place.reviews || [])
+    .slice(0, 4)
+    .map((r) => {
+      const text = (r.text?.text || r.originalText?.text || "").trim();
+      if (!text) return null;
+      return {
+        platform: "Google Maps 实时",
+        author: r.authorAttribution?.displayName || "Google 游客",
+        rating: r.rating || place.rating || 4.5,
+        date: r.relativePublishTimeDescription || "近期评价",
+        topic: "实时原声点评",
+        target: placeName,
+        quote: text,
+        sourceLabel: `Google Places API 实时拉取（总评分 ${place.rating || "-"}/5 · ${place.userRatingCount || ""} 条评价）`,
+        sourceUrl: place.googleMapsUri || "",
+        isLive: true,
+      };
+    })
+    .filter(Boolean);
+
+  const photos = (place.photos || []).slice(0, 3).map((p) => ({
+    label: placeName,
+    url: `/api/google/photo?name=${encodeURIComponent(p.name)}`,
+    fullUrl: `/api/google/photo?name=${encodeURIComponent(p.name)}&maxWidth=1400`,
+    credit: `Google Maps · ${p.authorAttributions?.[0]?.displayName || "Google Contributor"}`,
+    sourceUrl: place.googleMapsUri || "",
+    provider: "Google Places",
+  }));
+
+  return {
+    ok: true,
+    provider: "Google Places API",
+    place: {
+      name: placeName,
+      rating: place.rating,
+      userRatingCount: place.userRatingCount,
+      address: place.formattedAddress || "",
+      url: place.googleMapsUri || "",
+    },
+    reviews,
+    photos,
+  };
+}
+
+async function handleTripadvisorReviews(query, key) {
+  if (!key) return { ok: false, error: "missing_key", message: "未配置 TripAdvisor API Key" };
+  const sData = await fetchJson(
+    `https://api.content.tripadvisor.com/api/v1/location/search?key=${encodeURIComponent(key)}&searchQuery=${encodeURIComponent(query)}&language=zh_CN`
+  );
+  const loc = (sData.data || [])[0];
+  if (!loc) return { ok: true, reviews: [], photos: [] };
+  const locId = loc.location_id;
+  const locName = loc.name || query;
+
+  const rData = await fetchJson(
+    `https://api.content.tripadvisor.com/api/v1/location/${encodeURIComponent(locId)}/reviews?key=${encodeURIComponent(key)}&language=zh_CN&limit=3`
+  );
+  const reviews = (rData.data || [])
+    .map((r) => {
+      const quote = (r.text || "").trim();
+      if (!quote) return null;
+      return {
+        platform: "TripAdvisor 实时",
+        author: r.user?.username || "TripAdvisor 旅客",
+        rating: r.rating || 4.5,
+        date: (r.published_date || "").slice(0, 10) || "近期评价",
+        topic: r.title || "全球旅客实评",
+        target: locName,
+        quote,
+        sourceLabel: "TripAdvisor Content API 实时拉取",
+        sourceUrl: r.url || "",
+        isLive: true,
+      };
+    })
+    .filter(Boolean);
+
+  let photos = [];
+  try {
+    const pData = await fetchJson(
+      `https://api.content.tripadvisor.com/api/v1/location/${encodeURIComponent(locId)}/photos?key=${encodeURIComponent(key)}&language=zh_CN&limit=3`
+    );
+    photos = (pData.data || [])
+      .map((p) => {
+        const imgUrl = p.images?.large?.url || p.images?.original?.url;
+        if (!imgUrl) return null;
+        return {
+          label: p.caption || locName,
+          url: imgUrl,
+          fullUrl: imgUrl,
+          credit: `TripAdvisor · ${p.user?.username || "Traveler"}`,
+          sourceUrl: "",
+          provider: "TripAdvisor",
+        };
+      })
+      .filter(Boolean);
+  } catch {
+    // ignore photo fetch failure
+  }
+
+  return { ok: true, provider: "TripAdvisor API", reviews, photos };
+}
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  if (request.method !== "GET") {
+    return jsonResp({ ok: false, message: "Cloud proxy only supports GET" }, 405);
+  }
+
+  const url = new URL(request.url);
+  const subPath = url.pathname.replace(/^\/api\/?/, "");
+  const q = url.searchParams;
+
+  try {
+    if (subPath === "status") {
+      return jsonResp({
+        ok: true,
+        mode: "cloud-serverless",
+        server: "Cloudflare Pages Functions",
+        configuredOnServer: {
+          amapKey: Boolean(env?.AMAP_API_KEY),
+          googlePlacesKey: Boolean(env?.GOOGLE_PLACES_API_KEY),
+          tripadvisorKey: Boolean(env?.TRIPADVISOR_API_KEY),
+          unsplashKey: Boolean(env?.UNSPLASH_ACCESS_KEY),
+          pexelsKey: Boolean(env?.PEXELS_API_KEY),
+        },
+      });
+    }
+
+    if (subPath === "weather") {
+      const lat = q.get("lat");
+      const lng = q.get("lng");
+      if (!lat || !lng) return jsonResp({ ok: false, message: "Missing lat/lng" }, 400);
+      return jsonResp(await handleWeather(lat, lng), 200, 600);
+    }
+
+    if (subPath === "fx") {
+      return jsonResp(await handleFx(q.get("base") || "HKD", q.get("target") || "CNY"), 200, 1800);
+    }
+
+    if (subPath === "amap/poi") {
+      const key = resolveKey(request, env, "X-Amap-Key", "AMAP_API_KEY");
+      return jsonResp(await handleAmapPoi(q.get("keyword") || "", q.get("city") || "", key), 200, 300);
+    }
+
+    if (subPath === "google/reviews") {
+      const key = resolveKey(request, env, "X-Google-Places-Key", "GOOGLE_PLACES_API_KEY");
+      return jsonResp(await handleGoogleReviews(q.get("query") || "", key, q.get("lang") || "zh-CN"), 200, 600);
+    }
+
+    if (subPath === "google/photo") {
+      const name = q.get("name") || "";
+      const maxW = q.get("maxWidth") || "960";
+      const key = resolveKey(request, env, "X-Google-Places-Key", "GOOGLE_PLACES_API_KEY");
+      if (!key || !name.startsWith("places/")) {
+        return new Response("Invalid photo request", { status: 400 });
+      }
+      const upstream = await fetch(
+        `https://places.googleapis.com/v1/${name}/media?maxWidthPx=${encodeURIComponent(maxW)}&key=${encodeURIComponent(key)}`
+      );
+      return new Response(upstream.body, {
+        status: upstream.status,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "image/jpeg",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+
+    if (subPath === "tripadvisor/reviews") {
+      const key = resolveKey(request, env, "X-Tripadvisor-Key", "TRIPADVISOR_API_KEY");
+      return jsonResp(await handleTripadvisorReviews(q.get("query") || "", key), 200, 600);
+    }
+
+    if (subPath === "unsplash") {
+      const key = resolveKey(request, env, "X-Unsplash-Key", "UNSPLASH_ACCESS_KEY");
+      if (!key) return jsonResp({ ok: false, error: "missing_key", photos: [] });
+      const query = q.get("query") || "China travel";
+      const count = q.get("count") || "4";
+      const data = await fetchJson(
+        `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${encodeURIComponent(count)}&orientation=landscape`,
+        { headers: { Authorization: `Client-ID ${key}` } }
+      );
+      const photos = (data.results || []).map((item) => ({
+        label: item.alt_description || query,
+        url: item.urls?.regular || "",
+        fullUrl: item.urls?.full || "",
+        credit: `Photo by ${item.user?.name || "Unsplash"}`,
+        sourceUrl: item.links?.html || "https://unsplash.com",
+        provider: "Unsplash",
+      }));
+      return jsonResp({ ok: true, photos }, 200, 600);
+    }
+
+    if (subPath === "pexels") {
+      const key = resolveKey(request, env, "X-Pexels-Key", "PEXELS_API_KEY");
+      if (!key) return jsonResp({ ok: false, error: "missing_key", photos: [] });
+      const query = q.get("query") || "China travel";
+      const count = q.get("count") || "4";
+      const data = await fetchJson(
+        `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=${encodeURIComponent(count)}&orientation=landscape`,
+        { headers: { Authorization: key } }
+      );
+      const photos = (data.photos || []).map((item) => ({
+        label: item.alt || query,
+        url: item.src?.large || "",
+        fullUrl: item.src?.original || "",
+        credit: `Photo by ${item.photographer || "Pexels"}`,
+        sourceUrl: item.url || "https://www.pexels.com",
+        provider: "Pexels",
+      }));
+      return jsonResp({ ok: true, photos }, 200, 600);
+    }
+
+    if (subPath === "ping") {
+      const provider = q.get("provider") || "";
+      const t0 = Date.now();
+      let ok = false;
+      let message = "未知数据源";
+      if (provider === "open-meteo") {
+        const res = await handleWeather("22.3193", "114.1694");
+        ok = Boolean(res.ok);
+        message = `香港实时 ${res.current.temp}°C ${res.current.label}`;
+      } else if (provider === "fx") {
+        const res = await handleFx("HKD", "CNY");
+        ok = Boolean(res.ok);
+        message = `1 HKD ≈ ¥${res.rate} CNY`;
+      } else if (provider === "wiki") {
+        const d = await fetchJson("https://zh.wikipedia.org/api/rest_v1/page/summary/%E9%A6%99%E6%B8%AF");
+        ok = Boolean(d.extract);
+        message = "中文维基百科连通正常";
+      } else if (provider === "amap") {
+        const res = await handleAmapPoi("大馆", "香港", resolveKey(request, env, "X-Amap-Key", "AMAP_API_KEY"));
+        ok = Boolean(res.ok && res.poi);
+        message = ok ? `命中 POI：${res.poi.name}` : res.message || "未配置 Key";
+      } else if (provider === "google") {
+        const res = await handleGoogleReviews(
+          "Tai Kwun Hong Kong",
+          resolveKey(request, env, "X-Google-Places-Key", "GOOGLE_PLACES_API_KEY")
+        );
+        ok = Boolean(res.ok && res.place);
+        message = ok ? `命中地点：${res.place.name}（${res.reviews.length} 条实评）` : res.message || "未配置 Key";
+      } else if (provider === "tripadvisor") {
+        const res = await handleTripadvisorReviews(
+          "Victoria Peak Hong Kong",
+          resolveKey(request, env, "X-Tripadvisor-Key", "TRIPADVISOR_API_KEY")
+        );
+        ok = Boolean(res.ok && (res.reviews.length || res.photos.length));
+        message = ok ? `拉取到 ${res.reviews.length} 条猫途鹰实评` : res.message || "未配置 Key";
+      } else if (provider === "unsplash") {
+        const key = resolveKey(request, env, "X-Unsplash-Key", "UNSPLASH_ACCESS_KEY");
+        if (!key) message = "未配置 Unsplash Access Key";
+        else {
+          const d = await fetchJson("https://api.unsplash.com/search/photos?query=Hong+Kong&per_page=1", {
+            headers: { Authorization: `Client-ID ${key}` },
+          });
+          ok = Boolean(d.results?.length);
+          message = ok ? "Unsplash 图库连通正常" : "无返回结果";
+        }
+      } else if (provider === "pexels") {
+        const key = resolveKey(request, env, "X-Pexels-Key", "PEXELS_API_KEY");
+        if (!key) message = "未配置 Pexels API Key";
+        else {
+          const d = await fetchJson("https://api.pexels.com/v1/search?query=Hong+Kong&per_page=1", {
+            headers: { Authorization: key },
+          });
+          ok = Boolean(d.photos?.length);
+          message = ok ? "Pexels 图库连通正常" : "无返回结果";
+        }
+      }
+      return jsonResp({ ok, provider, latencyMs: Date.now() - t0, message });
+    }
+
+    return jsonResp({ ok: false, message: "Unknown API endpoint" }, 404);
+  } catch (err) {
+    return jsonResp({ ok: false, error: "upstream_error", message: `请求失败：${err.message}` }, 200);
+  }
+}
