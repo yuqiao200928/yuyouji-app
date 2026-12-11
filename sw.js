@@ -6,7 +6,7 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261212-walks";
+const CACHE_VERSION = "shanhai-v20261212-walks-public-1";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const PRECACHE_ASSETS = [
   "./js/route-map.js",
   "./js/interactive.js",
   "./js/subapps.js",
-  "./js/app.js?v=917bcbd",
+  "./js/app.js?v=walks-public-1",
   "./data/bundle.js",
   "./assets/textures/earth-day.jpg",
   "./assets/textures/earth-night.jpg",

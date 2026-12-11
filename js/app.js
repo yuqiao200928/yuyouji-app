@@ -619,7 +619,7 @@
           </svg>
           <strong>山海日行</strong>
           <span class="hide-sm">老街故事与沿途小店</span>
-          <span class="walks-action">仅站主登录可见</span>
+          <span class="walks-action">看步行路线</span>
         </a>
 
         <!-- Live Telemetry Strip: Weather + FX -->
@@ -1565,7 +1565,7 @@
           <a class="subdomain-tile" href="${WALKS_URL}">
             <span class="subdomain-host">walks.yuyouji.app</span>
             <strong>山海日行 · 街区漫游</strong>
-            <span>街区步行手帖，需站主登录</span>
+            <span>挑一条步行路线，逛老街、尝小吃</span>
           </a>
           <button class="subdomain-tile" data-nav-sub="api">
             <span class="subdomain-host">api.yuyouji.app</span>
