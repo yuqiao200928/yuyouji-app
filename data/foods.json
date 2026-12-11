@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-11 23:27",
-  "count": 13,
+  "builtAt": "2026-12-12 00:38",
+  "count": 20,
   "items": [
     {
       "cityId": "hong-kong",
@@ -291,6 +291,161 @@
       "amapKeyword": "马洪小炒泡馍馆 西安",
       "amapCity": "西安",
       "photoCredit": "实景摄影 · Danielinblue (CC BY-SA 3.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "爱骅裤带面馆（老城总店）",
+      "type": "老字号油泼裤带面 / Biangbiang面",
+      "district": "碑林区东木头市（近钟楼/南门）",
+      "avgPrice": "¥22–38 / 人",
+      "mustOrder": [
+        "三合一油泼裤带面",
+        "干拌炸酱油泼面",
+        "蒜香油泼面配卤蛋"
+      ],
+      "description": "大众点评常年霸榜、西安老城街坊极认可的宽面馆。手工现拉的裤带面宽厚弹滑，铺满秦椒辣面、蒜末与青菜后浇上一勺“滋啦”滚烫菜籽热油，香辣筋道、碳水幸福感拉满。",
+      "localVerdict": "大众点评与小红书实测公认出品稳、价格实在，比商业街高价网红 Biangbiang 面靠谱得多；饭点座无虚席需拼桌。",
+      "tip": "建议点“三合一”（油泼 + 炸酱 + 西红柿鸡蛋）一次尝全三种臊子；胃口小的朋友别轻易点大碗，陕西宽面极其顶饱。",
+      "image": "assets/images/real/xian-biangbiang.jpg",
+      "amapKeyword": "爱骅裤带面馆 西安",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Liuxingy (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "盛家酿皮（大皮院老店）",
+      "type": "回坊厚麻酱酿皮",
+      "district": "莲湖区大皮院（回坊西段）",
+      "avgPrice": "¥12–20 / 人",
+      "mustOrder": [
+        "招牌双倍麻酱酿皮",
+        "辣子醋水传统酿皮"
+      ],
+      "description": "不同于汉民区的秦镇米皮，回坊代表流派是“麻酱酿皮”。盛家现蒸面皮厚实柔韧，淋上极浓厚的现调芝麻酱与红亮油泼辣子，搅拌后每根面皮都裹满坚果醇香与微酸回甜。",
+      "localVerdict": "本地老饕逛大皮院必带的一碗；外地食客若怕腻可让老板少放一点麻酱、多加香醋与油泼辣子提鲜。",
+      "tip": "在大皮院溜达吃正餐前买一份两人分食正好开胃，切记趁现拌立即吃，放久了麻酱容易坨住。",
+      "image": "assets/images/real/xian-liangpi.jpg",
+      "amapKeyword": "盛家酿皮 大皮院",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Jucember (CC BY-SA 3.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "西安饭庄（东大街总店 / 钟楼店）",
+      "type": "中华老字号传统陕菜",
+      "district": "碑林区东大街 / 钟楼商圈",
+      "avgPrice": "¥85–135 / 人",
+      "mustOrder": [
+        "长安第一味·葫芦鸡",
+        "温拌腰丝",
+        "妃子笑（荔枝虾球）",
+        "黄桂稠酒"
+      ],
+      "description": "始创于 1929 年的中华老字号陕菜旗帜。招牌“葫芦鸡”严格遵循清煮、笼蒸、油酥三道古法，端上桌金黄形似葫芦，筷子一碰便外皮焦脆、鸡肉软烂脱骨，配一壶热黄桂稠酒极有长安古韵。",
+      "localVerdict": "知乎与大众点评公认体验地道宴席陕菜与带长辈聚餐最稳妥的馆子；缺点是节假日等位久、部分小吃档口性价比略逊于老巷苍蝇馆。",
+      "tip": "多人同行点一整只葫芦鸡 + 温拌腰丝 + 稠酒最划算；提前在大众点评线上取号能省下 40 分钟以上排队时间。",
+      "image": "assets/images/real/xian-huluji.jpg",
+      "amapKeyword": "西安饭庄 东大街",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · SCGlao PABA DAZFAM (CC0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "李唯一肉丸胡辣汤（洒金桥店）",
+      "type": "清真硬核牛肉丸胡辣汤",
+      "district": "莲湖区洒金桥北段",
+      "avgPrice": "¥12–22 / 人",
+      "mustOrder": [
+        "大碗肉丸胡辣汤（加辣子）",
+        "现烤饦饦馍",
+        "牛肉水煎包"
+      ],
+      "description": "西安人清晨的灵魂唤醒方式。浓稠牛骨高汤里滚满手挤牛肉丸、土豆块、莲花白、西葫芦与菜花，勾芡起锅后淋一勺滚香油泼辣子，配手掰饦饦馍泡进汤里，辛辣暖胃、热气腾腾。",
+      "localVerdict": "本地人心中洒金桥早餐常青树，牛肉丸紧实弹牙、胡椒回香浓郁；外地初尝者容易被浓稠糊感和重麻重辣惊到，建议先点小碗尝鲜。",
+      "tip": "典型早市店，通常 06:00 营业至中午 13:00 左右售罄，08:30 前去最能避开排长龙，记得说清楚“少麻少辣”或“正常辣”。",
+      "image": "assets/images/real/xian-hulatang.jpg",
+      "amapKeyword": "李唯一肉丸胡辣汤 西安",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Windmemories (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "定家小酥肉（大皮院总店）",
+      "type": "回坊老字号黄焖现蒸小酥肉",
+      "district": "莲湖区大皮院西口 223 号",
+      "avgPrice": "¥32–45 / 人",
+      "mustOrder": [
+        "招牌黄焖牛肉小酥肉",
+        "浇汁白米饭",
+        "酸梅汤 / 冰峰"
+      ],
+      "description": "扎根大皮院数十年的单品传奇。选用牛胸口/里脊切条挂薄糊过油，再倒入特调牛骨香料高汤放进大蒸笼长时间蒸透，端上桌肉条软糯不柴、汤汁红亮浓郁，把肉汤浇在米饭上堪称米饭杀手。",
+      "localVerdict": "小红书与大众点评极高人气的老店，肉量扎实；但偏油润重口，一个人吃一整盆容易腻，强烈建议两人合点一份并配酸梅汤解腻。",
+      "tip": "一定要点一碗米饭拌着碗底黄焖肉汤吃才懂精华；可与同在大皮院的盛家酿皮步行 3 分钟串在一起打卡。",
+      "image": "assets/images/real/xian-xiaosurou.jpg",
+      "amapKeyword": "定家小酥肉 大皮院",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · avlxyz (CC BY-SA 2.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "澄城崇斌 / 老白家水盆羊肉（老城老店）",
+      "type": "关中清汤水盆羊肉",
+      "district": "莲湖区北广济街 / 碑林区后宰门一带",
+      "avgPrice": "¥38–55 / 人",
+      "mustOrder": [
+        "优质清汤水盆羊肉",
+        "现打月牙烧饼（两个）",
+        "配蒜瓣与青椒油泼辣子"
+      ],
+      "description": "比起浓重的羊肉泡馍，水盆羊肉走的是“清汤见底、鲜而不膻”的极致路线。大块带皮熟羊肉片配上粉丝与香菜葱花，先喝一口原味清汤暖身，再把热月牙烧饼掰开夹进肥瘦羊肉与油泼辣子，吃法一碗两享受。",
+      "localVerdict": "知乎与本地老饕强烈推荐给“吃不惯泡馍”的外地朋友，汤清肉嫩、几乎没有膻味，四季皆宜尤其是秋冬季绝配。",
+      "tip": "地道吃法：拿热月牙烧饼撕开夹羊肉和少许辣子蒜苗做成“羊肉夹馍”，再就着碗里的鲜羊汤喝，比直接把饼泡进汤里更香脆。",
+      "image": "assets/images/real/xian-shuipen.jpg",
+      "amapKeyword": "澄城崇斌水盆羊肉 西安",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Peachyeung316 (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "xian",
+      "cityName": "西安",
+      "region": "西北",
+      "currencyCode": "CNY",
+      "name": "东木头市 & 回坊铁签烤肉夜市（小贾 / 老马家系）",
+      "type": "关中炭火铁签烤肉与涮牛肚",
+      "district": "莲湖区庙后街 / 碑林区东木头市与红专南路",
+      "avgPrice": "¥65–110 / 人",
+      "mustOrder": [
+        "炭火烤牛肉筋（一把起）",
+        "烤油腰 / 烤板筋",
+        "老味麻酱涮牛肚",
+        "烤油馍配冰峰"
+      ],
+      "description": "西安的夜晚属于街边炭炉升腾的孜然焦香。正宗关中烤肉不用花哨大串，而是细铁签穿起新鲜黄牛肉与油筋，猛火急烤撒足秦椒与孜然，配上一锅滚烫浓香的麻酱涮牛肚和炭火烤油馍，烟火气直冲天灵盖。",
+      "localVerdict": "大众点评与本地夜宵党共识：吃烤肉别在景区门口买“20 元 1 串大红柳”，去居民巷子里的清真烤肉铺按“一把 10 串/20 串”点才正宗划算。",
+      "tip": "通常 18:00 后开炉、持续至深夜 01:00；烤肉与烤筋趁烫撸串，配一瓶冰镇九度汉斯小木屋或冰峰汽水最地道。",
+      "image": "assets/images/real/xian-bbq.jpg",
+      "amapKeyword": "老马家烤肉 西安",
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Kilroy238 (CC BY-SA 3.0)"
     }
   ]
 }

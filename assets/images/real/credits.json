@@ -453,5 +453,90 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_xian_muslim_quarter_china_2011.JPG",
     "localPath": "assets/images/real/xian-zenggao.jpg",
     "sizeKB": 566.7
+  },
+  "xian-biangbiang": {
+    "title": "File:油泼扯面.jpg",
+    "artist": "Liuxingy",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/images/real/xian-biangbiang.jpg",
+    "sizeKB": 163.2
+  },
+  "xian-liangpi": {
+    "score": 123,
+    "title": "File:LIANG PI.jpg",
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/LIANG_PI.jpg/1280px-LIANG_PI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/LIANG_PI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3000,
+    "height": 2000,
+    "artist": "Jucember",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LIANG_PI.jpg",
+    "localPath": "assets/images/real/xian-liangpi.jpg",
+    "sizeKB": 144.2
+  },
+  "xian-huluji": {
+    "score": 123,
+    "title": "File:HK 上環 Sheung Wan 急庇利街 Clevely Street 鋿晶館 SC Cuisine Chinese Seafood Restaurant food 脆皮炸子雞 Crispy fried chicken October 2025 N13P 06.jpg",
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%80%A5%E5%BA%87%E5%88%A9%E8%A1%97_Clevely_Street_%E9%8B%BF%E6%99%B6%E9%A4%A8_SC_Cuisine_Chinese_Seafood_Restaurant_food_%E8%84%86%E7%9A%AE%E7%82%B8%E5%AD%90%E9%9B%9E_Crispy_fried_chicken_October_2025_N13P_06.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%80%A5%E5%BA%87%E5%88%A9%E8%A1%97_Clevely_Street_%E9%8B%BF%E6%99%B6%E9%A4%A8_SC_Cuisine_Chinese_Seafood_Restaurant_food_%E8%84%86%E7%9A%AE%E7%82%B8%E5%AD%90%E9%9B%9E_Crispy_fried_chicken_October_2025_N13P_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4080,
+    "height": 3060,
+    "artist": "SCGlao PABA DAZFAM",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%80%A5%E5%BA%87%E5%88%A9%E8%A1%97_Clevely_Street_%E9%8B%BF%E6%99%B6%E9%A4%A8_SC_Cuisine_Chinese_Seafood_Restaurant_food_%E8%84%86%E7%9A%AE%E7%82%B8%E5%AD%90%E9%9B%9E_Crispy_fried_chicken_October_2025_N13P_06.jpg",
+    "localPath": "assets/images/real/xian-huluji.jpg",
+    "sizeKB": 195.7
+  },
+  "xian-hulatang": {
+    "score": 123,
+    "title": "File:20210708 Henan-style Hulatang.jpg",
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/20210708_Henan-style_Hulatang.jpg/1280px-20210708_Henan-style_Hulatang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/20210708_Henan-style_Hulatang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1800,
+    "height": 1200,
+    "artist": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210708_Henan-style_Hulatang.jpg",
+    "localPath": "assets/images/real/xian-hulatang.jpg",
+    "sizeKB": 215.6
+  },
+  "xian-xiaosurou": {
+    "score": 113,
+    "title": "File:牛肉麵 Chinese Braised Beef Noodles - whole bowl visible.jpg",
+    "thumburl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/%E7%89%9B%E8%82%89%E9%BA%B5_Chinese_Braised_Beef_Noodles_-_whole_bowl_visible.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/%E7%89%9B%E8%82%89%E9%BA%B5_Chinese_Braised_Beef_Noodles_-_whole_bowl_visible.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 800,
+    "height": 600,
+    "artist": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%89%9B%E8%82%89%E9%BA%B5_Chinese_Braised_Beef_Noodles_-_whole_bowl_visible.jpg",
+    "localPath": "assets/images/real/xian-xiaosurou.jpg",
+    "sizeKB": 114.8
+  },
+  "xian-shuipen": {
+    "score": 123,
+    "title": "File:Chinese lamb belly noodles soup and Lamb dumplings.jpg",
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Chinese_lamb_belly_noodles_soup_and_Lamb_dumplings.jpg/1280px-Chinese_lamb_belly_noodles_soup_and_Lamb_dumplings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Chinese_lamb_belly_noodles_soup_and_Lamb_dumplings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5184,
+    "height": 3888,
+    "artist": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_lamb_belly_noodles_soup_and_Lamb_dumplings.jpg",
+    "localPath": "assets/images/real/xian-shuipen.jpg",
+    "sizeKB": 140.9
+  },
+  "xian-bbq": {
+    "score": 105,
+    "title": "File:Getting ready to cook some mutton skewers in Tianjin China.JPG",
+    "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Getting_ready_to_cook_some_mutton_skewers_in_Tianjin_China.JPG/1280px-Getting_ready_to_cook_some_mutton_skewers_in_Tianjin_China.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "origurl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Getting_ready_to_cook_some_mutton_skewers_in_Tianjin_China.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3648,
+    "height": 2048,
+    "artist": "Kilroy238",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Getting_ready_to_cook_some_mutton_skewers_in_Tianjin_China.JPG",
+    "localPath": "assets/images/real/xian-bbq.jpg",
+    "sizeKB": 172.3
   }
 }
