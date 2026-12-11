@@ -6,12 +6,13 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261211-1858";
+const CACHE_VERSION = "shanhai-v20261211-1939";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/styles.css",
+  "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",
   "./js/globe3d.js",
@@ -19,6 +20,9 @@ const PRECACHE_ASSETS = [
   "./js/subapps.js",
   "./js/app.js",
   "./data/bundle.js",
+  "./assets/textures/earth-day.jpg",
+  "./assets/textures/earth-night.jpg",
+  "./assets/textures/earth-bump.jpg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/apple-touch-icon.png",
@@ -59,12 +63,13 @@ self.addEventListener("fetch", (event) => {
   }
 
   const isFreshData =
-    url.pathname === "/" ||
-    url.pathname.endsWith(".html") ||
-    url.pathname.endsWith(".js") ||
-    url.pathname.endsWith(".css") ||
-    url.pathname.includes("/data/") ||
-    url.pathname.endsWith(".webmanifest");
+    !url.pathname.includes("/vendor/") &&
+    (url.pathname === "/" ||
+      url.pathname.endsWith(".html") ||
+      url.pathname.endsWith(".js") ||
+      url.pathname.endsWith(".css") ||
+      url.pathname.includes("/data/") ||
+      url.pathname.endsWith(".webmanifest"));
 
   if (isFreshData) {
     // Network-first so daily published guides appear immediately when online

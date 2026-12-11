@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-11 18:58",
+  "builtAt": "2026-12-11 19:39",
   "count": 19,
   "items": [
     {
@@ -21,10 +21,11 @@
       "bestTime": "工作日下午 14:00–17:30（光影洒在红砖走廊与旋转楼梯上最出片）",
       "photoSpot": "检阅广场仰拍新旧建筑碰撞、域多利监狱操场与 D 仓历史走廊、01 座螺旋楼梯。",
       "description": "由拥有 170 多年历史的前中区警署、中央裁判司署与域多利监狱活化而成的法定古迹群，既能走进保留原貌的百年囚仓读懂香港法治史，也能免费欣赏高质量当代艺术展览。",
-      "image": "assets/images/hong-kong-culture.jpg",
+      "image": "assets/images/real/hk-taikwun.jpg",
       "amapKeyword": "大馆 香港",
       "amapCity": "香港",
-      "wikiTitle": "大館"
+      "wikiTitle": "大館",
+      "photoCredit": "实景摄影 · Wpcpey (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -45,10 +46,11 @@
       "bestTime": "日落前 45 分钟抵达（17:30–19:30 一次收齐金色夕阳、蓝调时刻与万家灯火）",
       "photoSpot": "从山顶广场沿平坦树荫路步行 15–20 分钟至卢吉道观景湾，前景翠绿树冠与中环摩天楼群、维港全景同框，无需拥挤付费台也能拍出杂志级视角。",
       "description": "俯瞰香港立体天际线的经典之最。周末缆车排队常达 1–2 小时，老玩家更推荐从中环/金钟搭乘 15 路双层巴士沿盘山弯道上山赏海景，再选错峰或下山乘复古缆车。",
-      "image": "assets/images/hong-kong-peak.jpg",
+      "image": "assets/images/real/hk-peak.jpg",
       "amapKeyword": "太平山顶 香港",
       "amapCity": "香港",
-      "wikiTitle": "太平山 (香港)"
+      "wikiTitle": "太平山 (香港)",
+      "photoCredit": "实景摄影 · Diliff (CC BY 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -69,10 +71,11 @@
       "bestTime": "日落前 30 分钟登船（约 17:45–19:00 蓝调时刻，同时看日落与摩天楼亮灯）",
       "photoSpot": "上层甲板靠窗绿白木椅框架构图、尖沙咀天星码头与星光大道沿线望向中环天际线。",
       "description": "自 1888 年启航、入选《国家地理》“人生必到 50 景”的维港灵魂体验。相比游船门票，只需几元港币便能吹着海风横跨海港，感受港岛与九龙两岸最经典的城市天际线。",
-      "image": "assets/images/hong-kong-hero.jpg",
+      "image": "assets/images/real/hk-starferry.jpg",
       "amapKeyword": "天星码头 尖沙咀",
       "amapCity": "香港",
-      "wikiTitle": "天星小輪"
+      "wikiTitle": "天星小輪",
+      "photoCredit": "实景摄影 · Clark Sui (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -93,10 +96,11 @@
       "bestTime": "下午 15:00 入馆看展，17:30 走到海滨草坪吹风看维港日落",
       "photoSpot": "M+ 清水混凝土大台阶与玻璃幕墙几何线条、天台花园俯瞰维港，以及人流比星光大道宽松得多的海滨草坪逆光剪影。",
       "description": "香港当代文化的新名片，聚集亚洲首座全球当代视觉文化博物馆 M+ 与香港故宫文化博物馆。即使不买票进馆，海滨长廊的野餐草坪、海风与日落也极其松弛治愈。",
-      "image": "assets/images/hong-kong-westk.jpg",
+      "image": "assets/images/real/hk-westk.jpg",
       "amapKeyword": "M+博物馆 香港",
       "amapCity": "香港",
-      "wikiTitle": "M+"
+      "wikiTitle": "M+",
+      "photoCredit": "实景摄影 · BGOOLAEDI Hailwimu (CC0)"
     },
     {
       "cityId": "hong-kong",
@@ -117,10 +121,11 @@
       "bestTime": "上午 09:30–12:00（顺光且游客较少；注意半山扶梯 10:00 后转为上行方向）",
       "photoSpot": "砵典乍街（石板街）花岗岩阶梯纵深视角、永利街老唐楼露台、荷李活道与扶梯交汇处《重庆森林》同款取景框。",
       "description": "串起上环摩罗街古董摊、太平山街、永利街唐楼群、砵典乍街与中环至半山自动扶梯，一条步行路线即可完整穿越香港百年的建筑与电影史。",
-      "image": "assets/images/hong-kong-culture.jpg",
+      "image": "assets/images/real/hk-central.jpg",
       "amapKeyword": "中环至半山自动扶手电梯",
       "amapCity": "香港",
-      "wikiTitle": "中環至半山自動扶手電梯系統"
+      "wikiTitle": "中環至半山自動扶手電梯系統",
+      "photoCredit": "实景摄影 · Wpcpey (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -141,10 +146,11 @@
       "bestTime": "晴天上午 09:00–11:00（顺光拍海面波光与电车）或 16:30–18:00 看落日",
       "photoSpot": "坚尼地城站 C 出口篮球场二层围栏用 3x–5x 长焦拍楼缝海景；爹核士街尽头等红色士或叮叮车驶过海平线；西营盘正街/高街拍陡峭纵深街景。",
       "description": "被称为“港版镰仓”的海滨文艺社区，海旁汇集精品咖啡馆与海风步道；顺路向东步行穿过西营盘，还能感受老派海味街与层叠坡道交错的电影纵深感。",
-      "image": "assets/images/hong-kong-hero.jpg",
+      "image": "assets/images/real/hk-kennedy.jpg",
       "amapKeyword": "坚尼地城海旁 香港",
       "amapCity": "香港",
-      "wikiTitle": "堅尼地城"
+      "wikiTitle": "堅尼地城",
+      "photoCredit": "实景摄影 · Bernard Spragg. NZ from Christchurch, New Zealand (CC0)"
     },
     {
       "cityId": "hong-kong",
@@ -165,10 +171,11 @@
       "bestTime": "上午或午后顺光时段（湛蓝外墙在阳光下色彩最饱满）",
       "photoSpot": "石水渠街对面广角拍蓝屋、黄屋与橙屋拼色唐楼立面，细拍怀旧木门窗与周边传统招牌。",
       "description": "获联合国教科文组织亚太区文化遗产保护卓越奖的岭南风格唐楼建筑群，保留“留屋留人”的活态社区温度，可与附近和昌大押、利东街和湾仔街市一并慢逛。",
-      "image": "assets/images/hong-kong-culture.jpg",
+      "image": "assets/images/real/hk-bluehouse.jpg",
       "amapKeyword": "蓝屋 湾仔",
       "amapCity": "香港",
-      "wikiTitle": "藍屋 (香港)"
+      "wikiTitle": "藍屋 (香港)",
+      "photoCredit": "实景摄影 · Bluehse (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -189,10 +196,11 @@
       "bestTime": "秋冬季晴朗上午出发（避开盛夏正午暴晒，傍晚可乘船回中环看海上落日）",
       "photoSpot": "家乐径观景亭俯瞰洪圣爷湾海滩与渔排、榕树湾彩绘小巷与索罟湾海鲜排档栈桥。",
       "description": "距离中环高楼仅半小时船程的慢节奏无车离岛。从文艺咖啡馆林立的榕树湾步行约 1.5–2 小时翻越绿意海岸步道至传统渔村索罟湾，体会截然不同的山海香港。",
-      "image": "assets/images/hong-kong-peak.jpg",
+      "image": "assets/images/real/hk-lamma.jpg",
       "amapKeyword": "南丫岛 香港",
       "amapCity": "香港",
-      "wikiTitle": "南丫島"
+      "wikiTitle": "南丫島",
+      "photoCredit": "实景摄影 · Hiroki Ogawa (CC BY 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -213,10 +221,11 @@
       "bestTime": "17:30 后开启，日落后霓虹与排档亮灯氛围拉满",
       "photoSpot": "旧油麻地警署街角复古蓝白拱廊、庙街牌楼俯拍夜市人潮、尖沙咀钟楼与 K11 MUSEA 顶层花园远眺港岛。",
       "description": "浓缩了九龙最生猛的市井烟火与摩登反差：从无数港剧警匪片取景的旧油麻地警署、飘着煲仔饭香气的庙街夜市，一路向南延伸到艺术商场 K11 MUSEA 与星光大道海风。",
-      "image": "assets/images/hong-kong-westk.jpg",
+      "image": "assets/images/real/hk-yaumatei.jpg",
       "amapKeyword": "油麻地警署 香港",
       "amapCity": "香港",
-      "wikiTitle": "舊油麻地警署"
+      "wikiTitle": "舊油麻地警署",
+      "photoCredit": "实景摄影 · Diego Delso (CC BY-SA 3.0)"
     },
     {
       "cityId": "xian",
@@ -237,10 +246,11 @@
       "bestTime": "16:30–19:00（顺光登城看落日余晖，随后看箭楼与护城河夜景亮灯）",
       "photoSpot": "永宁门箭楼内侧广场仰拍飞檐与红灯笼；城墙西南角（含光门至西南城角）夕阳下人少开阔；永宁门城墙长焦（3x 以上）可拍青砖城垛与远处钟楼古今同框。",
       "description": "在隋唐皇城基址上修筑的明代城垣，周长约 13.7 公里，是中国现存规模最大、保存最完整的古代城墙体系。相比在暑日烈日下暴晒硬骑全程，傍晚从永宁门登城漫步或短途骑行一段最显浪漫。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-citywall.jpg",
       "amapKeyword": "西安城墙永宁门",
       "amapCity": "西安",
-      "wikiTitle": "西安城墙"
+      "wikiTitle": "西安城墙",
+      "photoCredit": "实景摄影 · YikyuenG (CC BY-SA 4.0)"
     },
     {
       "cityId": "xian",
@@ -261,10 +271,11 @@
       "bestTime": "开馆首场（约 08:30–09:00）入馆避开研学团与午后高峰",
       "photoSpot": "本馆唐代建筑群大院红柱飞檐、何家村窖藏镶金兽首玛瑙杯展柜；秦汉馆由建筑大师张锦秋团队设计的对称中轴高台大厅与“天下同一”主展区。",
       "description": "“给我一天，还你万年”的华夏珍宝库。本馆因改造与文物保护长期一票难求，如今依托地铁 14 号线（秦宫站）直达的秦汉馆完美实现分流，气势恢宏且逛展体验极佳。",
-      "image": "assets/images/xian-redwalls.jpg",
+      "image": "assets/images/real/xian-shaanxi-museum.jpg",
       "amapKeyword": "陕西历史博物馆",
       "amapCity": "西安",
-      "wikiTitle": "陕西历史博物馆"
+      "wikiTitle": "陕西历史博物馆",
+      "photoCredit": "实景摄影 · Gary Todd from Xinzheng, China (CC0)"
     },
     {
       "cityId": "xian",
@@ -285,10 +296,11 @@
       "bestTime": "08:30 开园第一批入场，或 14:00 后错峰避开 10:00–12:00 旅游大团拥堵高峰",
       "photoSpot": "一号坑修复大厅正前方二层中轴线俯拍千人千面军阵；铜车马展厅精细青铜彩绘细节（注意保护文物严禁开启闪光灯）。",
       "description": "二十世纪最震撼的考古发现之一。建议先看一号坑的壮阔全貌，再依次走三号坑指挥部、二号坑精锐军阵与铜车马博物馆，并利用含在联票内的免费摆渡车前往丽山园瞻仰秦始皇陵封土。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-terracotta.jpg",
       "amapKeyword": "秦始皇帝陵博物院",
       "amapCity": "西安",
-      "wikiTitle": "兵马俑"
+      "wikiTitle": "兵马俑",
+      "photoCredit": "实景摄影 · Joe Hart from Southampton, United Kingdom (CC BY 2.0)"
     },
     {
       "cityId": "xian",
@@ -309,10 +321,11 @@
       "bestTime": "17:30 先在周边拍大雁塔日落，18:30–22:30 看亮灯、北广场水舞光影秀及“盛唐密盒”“不倒翁”等夜间街头演艺（节假日场次动态调整，出发前核查当日节目单）",
       "photoSpot": "拍大雁塔全貌最佳机位在寺外：大悦城 4 楼观景平台拍塔与雕塑落日同框、南广场玄奘雕像正面构图、大慈恩寺东侧/东南侧红墙外借位拍红墙古塔。",
       "description": "玄奘法师主持修筑用以收藏经卷的唐代方塔，南连全长约 2.1 公里的大唐不夜城步行街。若只为拍古塔全景，寺外大悦城平台与南广场视角远胜入寺近仰；入夜后百米盛唐灯火与免费演艺令全街人声鼎沸。",
-      "image": "assets/images/xian-dayanta.jpg",
+      "image": "assets/images/real/xian-dayanta.jpg",
       "amapKeyword": "大雁塔 大唐不夜城",
       "amapCity": "西安",
-      "wikiTitle": "大雁塔"
+      "wikiTitle": "大雁塔",
+      "photoCredit": "实景摄影 · Alexey Komarov (CC BY-SA 4.0)"
     },
     {
       "cityId": "xian",
@@ -333,10 +346,11 @@
       "bestTime": "09:00 开馆首批进入，先看北区新馆专题展厅再逛老馆孔庙古建碑林",
       "photoSpot": "北区新馆清水混凝土挑高几何大厅与多媒体光影碑廊；老馆孔庙大成殿前红墙古柏影、棂星门与《石台孝经》亭檐。",
       "description": "2025 年 5 月北区新馆全面开放后实现体验飞跃：颜真卿、柳公权名碑与昭陵六骏等国宝得以“住上单间”，配合现代灯光与数字化交互，告别昔日拥挤通铺观感。出馆便是书院门青石板老街，墨香浓郁。",
-      "image": "assets/images/xian-redwalls.jpg",
+      "image": "assets/images/real/xian-beilin.jpg",
       "amapKeyword": "西安碑林博物馆",
       "amapCity": "西安",
-      "wikiTitle": "西安碑林"
+      "wikiTitle": "西安碑林",
+      "photoCredit": "实景摄影 · Hiroshi Miyazaki from Tokyo, Japan (CC BY 2.0)"
     },
     {
       "cityId": "xian",
@@ -357,10 +371,11 @@
       "bestTime": "18:30–20:30（日落蓝调过渡到全城亮灯，车流与飞檐最迷人）",
       "photoSpot": "开元商城（钟楼店）5 楼至 8 楼露台/天台（地铁钟楼站 C 口直达），免费平视无遮挡拍钟楼全景；钟楼邮局旁红色廊柱框景，切勿站在机动车道中央危险抢拍。",
       "description": "始建于明初的“姊妹楼”是西安地理中心。相比买票登楼后有限的展陈空间，老玩家更推崇在开元商城高层露台免费俯瞰钟楼与环岛流光，再向西穿过鼓楼洞门步入北院门与大皮院寻味。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-belltower.jpg",
       "amapKeyword": "西安钟楼 开元商城",
       "amapCity": "西安",
-      "wikiTitle": "西安钟楼"
+      "wikiTitle": "西安钟楼",
+      "photoCredit": "实景摄影 · This image was produced by me, David Castor (user:dcastor).  (Public domain)"
     },
     {
       "cityId": "xian",
@@ -381,10 +396,11 @@
       "bestTime": "工作日上午 09:30–11:30（古树参天、偶遇松鼠，极少旅游大团）",
       "photoSpot": "荐福寺银杏林道尽头仰拍唐代密檐式砖塔“神合”裂隙；白衣阁红墙倒影与西安博物院下沉式唐代建筑中庭。",
       "description": "被大雁塔盛名掩盖的宝藏去处。历经数次大地震仍屹立的唐代小雁塔自带沧桑美感，园区绿荫如盖宛若闹市净土；毗邻的西安博物院馆藏唐三彩与历代官印极精，且预约难度远低于陕历博本馆。",
-      "image": "assets/images/xian-dayanta.jpg",
+      "image": "assets/images/real/xian-xiaoyanta.jpg",
       "amapKeyword": "西安博物院 小雁塔",
       "amapCity": "西安",
-      "wikiTitle": "小雁塔"
+      "wikiTitle": "小雁塔",
+      "photoCredit": "实景摄影 · xiquinhosilva (CC BY 4.0)"
     },
     {
       "cityId": "xian",
@@ -405,10 +421,11 @@
       "bestTime": "晴天下午 15:00–17:00（柔和侧光打在朱砂红墙与金顶上最柔和）",
       "photoSpot": "山门外百米干净朱砂红墙（穿素色黑白或民族风极出片）；寺内西侧转经筒长廊纵深感特写；莲花白塔与五彩经幡仰拍。",
       "description": "清康熙年间敕建的陕西唯一藏传佛教格鲁派寺院与绿度母主道场。紧邻明城墙西北角，不出市区就能见到红墙、金顶、白塔、经幡与转经筒，香火清净而庄严，是避开拥挤人潮的绝佳机位。",
-      "image": "assets/images/xian-redwalls.jpg",
+      "image": "assets/images/real/xian-guangren.jpg",
       "amapKeyword": "广仁寺 西安",
       "amapCity": "西安",
-      "wikiTitle": "广仁寺"
+      "wikiTitle": "广仁寺",
+      "photoCredit": "实景摄影 · 沈澄心 (CC0)"
     },
     {
       "cityId": "xian",
@@ -429,10 +446,11 @@
       "bestTime": "09:30–11:00 看楼下菜市场早市烟火，或 16:30–18:30 上天台拍城墙落日与亮灯",
       "photoSpot": "改造后的屋顶天台平视明代东南城墙青砖与文艺涂鸦同框；原平绒厂工业风老楼梯与霓虹灯牌；一层菜摊与二楼咖啡厅的反差构图。",
       "description": "由老旧厂房与建国门菜市场微更新而成的市井创意空间，完美诠释“左手咖啡、右手菜篮子”的松弛西安。从和平门站步行约 600 米可达，适合串起碑林、书院门与顺城巷咖啡小店一同慢逛。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-oldstreet.jpg",
       "amapKeyword": "老菜场市井文化创意街区 西安",
       "amapCity": "西安",
-      "wikiTitle": "西安城墙"
+      "wikiTitle": "西安城墙",
+      "photoCredit": "实景摄影 · Qianeal (CC BY-SA 4.0)"
     },
     {
       "cityId": "xian",
@@ -453,10 +471,11 @@
       "bestTime": "16:00–18:30（傍晚散步看超广角日落，暑日白天暴晒且极空旷）",
       "photoSpot": "丹凤门城楼正南御道广场对称大广角仰拍；含元殿夯土高台遗址暮色剪影与夕阳下的微缩宫殿群。",
       "description": "面积相当于三个多紫禁城的盛唐“千宫之宫”。地面宫殿已随战火消逝，留给现代人的是极度震撼的城市尺度和考古夯土台基——对历史考据党与看日落散步者而言气魄非凡，若只想看实体金碧辉煌古建则可仅逛免费外围。",
-      "image": "assets/images/xian-dayanta.jpg",
+      "image": "assets/images/real/xian-daming.jpg",
       "amapKeyword": "大明宫国家遗址公园 丹凤门",
       "amapCity": "西安",
-      "wikiTitle": "大明宫"
+      "wikiTitle": "大明宫",
+      "photoCredit": "实景摄影 · xiquinhosilva (CC BY 2.0)"
     }
   ]
 }

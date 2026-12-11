@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-11 18:58",
+  "builtAt": "2026-12-11 19:39",
   "count": 13,
   "items": [
     {
@@ -20,9 +20,10 @@
       "description": "主打现点现蒸的高性价比传统粤式点心，虾饺皮薄弹牙、烧卖肉汁饱满，是不用花酒店早茶高价就能吃到高水准点心的代表。",
       "localVerdict": "OpenRice 本地街坊与大众点评游客口碑罕见一致偏高，盲点几乎不踩雷。",
       "tip": "周末午市排队时间较长，建议平日 11:00 前或下午 14:30 后错峰前往。",
-      "image": "assets/images/hong-kong-food.jpg",
+      "image": "assets/images/real/hk-dimsum.jpg",
       "amapKeyword": "一点心 香港",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · Rousgmwicna (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -41,9 +42,10 @@
       "description": "创立数十年的老牌面家，坚持纯全虾不掺猪肉的传统鲜虾云吞，搭配爽脆弹牙的碱水银丝细面与大地鱼虾籽清汤，入口鲜甜劲道。",
       "localVerdict": "OpenRice 美食家与本地老饕长期高分推荐；初尝的内地游客需留意份量精致且带正宗碱水风味。",
       "tip": "传统港式云吞面碗小且要趁热快吃，避免泡软失去爽脆口感；吃完可顺路打卡斜对面的澳洲牛奶公司。",
-      "image": "assets/images/hong-kong-daipaidong.jpg",
+      "image": "assets/images/real/hk-wonton.jpg",
       "amapKeyword": "麦文记面家 香港",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · Angeimoarm (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -62,9 +64,10 @@
       "description": "港式丝袜奶茶的标志性老店之一，中环结志街总店仍保留大排档绿色铁皮棚风貌，奶茶茶底醇厚微涩回甘，很适合中上环暴走途中歇脚。",
       "localVerdict": "OpenRice 本地评价认为偏游客向、性价比一般，但多数人依然认可其丝袜奶茶底蕴；大众点评游客对葱油鸡扒捞丁与复古氛围评价高。",
       "tip": "建议当作下午茶体验一杯奶茶与猪仔包即可，堂食座位窄、拼桌与快节奏属常态。",
-      "image": "assets/images/hong-kong-culture.jpg",
+      "image": "assets/images/real/hk-milktea.jpg",
       "amapKeyword": "兰芳园 结志街",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · WiNG (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -83,9 +86,10 @@
       "description": "多年蝉联米其林一星的中环烧味名店，烧鹅讲究现烤出炉、皮脆如玻璃纸且油脂丰腴，搭配吸饱鹅汁的濑粉尤为经典。",
       "localVerdict": "OpenRice 与大众点评公认烧鹅皮脆肉香、风味稳定；但店铺狭小拥挤、需拼桌，且部分食客对高峰期服务与卫生有微词。",
       "tip": "营业时间约 10:00–20:30，避开 12:00–13:30 中环上班族午高峰排队；一人食推荐点烧鹅濑粉。",
-      "image": "assets/images/hong-kong-daipaidong.jpg",
+      "image": "assets/images/real/hk-roastgoose.jpg",
       "amapKeyword": "一乐烧鹅 中环",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · WANGNAMIAMDIM 330 (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -105,9 +109,10 @@
       "description": "深水埗硕果仅存、坚持采用传统火水炉（煤油炉）猛火快炒的持牌大排档，街边露天胶凳圆桌极具老港片市井烟火气息，每道小炒都带足炭火镬气。",
       "localVerdict": "小红书、OpenRice 与本地街坊公认“镬气天花板”；缺点是露天街边就餐无空调、环境较嘈杂，且晚市排队久。",
       "tip": "17:00–23:30 晚市营业，建议 17:00 开市即到或提前用取号软件拿号；点海鲜类小菜前先问清当日时价。",
-      "image": "assets/images/hong-kong-daipaidong.jpg",
+      "image": "assets/images/real/hk-daipaidong.jpg",
       "amapKeyword": "爱文生大排档 深水埗",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · K.C. Tang (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -127,9 +132,10 @@
       "description": "连续多年获米其林必比登推介的炭炉煲仔饭名店，用传统炭火慢焖出焦香脆韧的金黄“饭焦”（锅巴），淋上秘制甜酱油后香气四溢。",
       "localVerdict": "OpenRice 与小红书食客普遍认可其炭香饭焦全港领先；主要痛点是晚市大排长龙且现焖等待时间较长。",
       "tip": "仅 17:30–22:00 晚市供应煲仔饭，建议 17:15 前抵达排第一轮或提前电话订座，否则动辄等 1–2 小时。",
-      "image": "assets/images/hong-kong-daipaidong.jpg",
+      "image": "assets/images/real/hk-claypot.jpg",
       "amapKeyword": "坤记煲仔小菜 西营盘",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · Ceeseven (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -148,9 +154,10 @@
       "description": "深水埗人气街头立食名店，日销数千条米浆蒸制肠粉，米香细腻软滑，桌面上甜酱、麻酱、辣酱与猪油花生酱任加。",
       "localVerdict": "OpenRice 与小红书极力推崇的性价比平民小吃，常年门口站满本地街坊与游客；但座位少、多为街边立食。",
       "tip": "06:30–20:00 营业，点肠粉务必“甜酱 + 麻酱 + 猪油 + 芝麻”全加才地道，适合深水埗扫街第一站。",
-      "image": "assets/images/hong-kong-food.jpg",
+      "image": "assets/images/real/hk-cheungfun.jpg",
       "amapKeyword": "合益泰小食 深水埗",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · ZhengZhou (CC BY-SA 4.0)"
     },
     {
       "cityId": "hong-kong",
@@ -169,9 +176,10 @@
       "description": "扎根深水埗逾百年的传统豆品作坊，坚持石磨鲜制豆浆与嫩滑豆腐花，现煎的酿豆腐、腐乳通菜豆卜外香内嫩，是极少见的高性价比怀旧老味。",
       "localVerdict": "OpenRice 街坊口碑常青树，价格亲民、豆香纯正；店面简朴旧式，重在味道和烟火感。",
       "tip": "07:00–21:00 营业，煎酿三宝等热食通常 10:30 后品类更全，可与合益泰小食步行串联打卡。",
-      "image": "assets/images/hong-kong-food.jpg",
+      "image": "assets/images/real/hk-douhua.jpg",
       "amapKeyword": "公和荳品厂 深水埗",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · Joybot (CC BY-SA 2.0)"
     },
     {
       "cityId": "hong-kong",
@@ -191,9 +199,10 @@
       "description": "米其林必比登常客，以古法石磨黑芝麻糊与浓郁核桃露闻名，甜度克制不腻，加入手工姜汁芝麻汤圆堪称深夜宵夜完美收尾。佐敦总店已于 2025 年 9 月迁至邻近的白加士街新铺，并新设铜锣湾分店。",
       "localVerdict": "大众点评、小红书与 OpenRice 游客及本地客口碑均极稳，翻桌速度快，几乎无差评。",
       "tip": "营业至深夜 01:00 左右，注意店内有每人最低消费一碗糖水的规定；芝麻糊配核桃露双拼最受推崇。",
-      "image": "assets/images/hong-kong-food.jpg",
+      "image": "assets/images/real/hk-sesame.jpg",
       "amapKeyword": "佳佳甜品 白加士街",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · 2225Group8 (CC BY-SA 3.0)"
     },
     {
       "cityId": "hong-kong",
@@ -212,9 +221,10 @@
       "description": "在旺角太子一带经营多年的经典冰室，以每日高频出炉的金黄酥皮菠萝包闻名，趁热夹入厚切冰镇咸牛油，“冰火交融”奶香酥脆。",
       "localVerdict": "OpenRice 与大众点评一致认可其菠萝油与蛋挞水准在线；但正餐碟头饭表现普通，且堂食挤迫、态度冷淡。",
       "tip": "堂食通常有每人必点饮品的低消规定，强烈建议直接档口“外带”热菠萝油趁热吃，省钱省时间。",
-      "image": "assets/images/hong-kong-food.jpg",
+      "image": "assets/images/real/hk-pineapplebun.jpg",
       "amapKeyword": "金华冰厅 太子",
-      "amapCity": "香港"
+      "amapCity": "香港",
+      "photoCredit": "实景摄影 · Dennis Wong (CC BY 2.0)"
     },
     {
       "cityId": "xian",
@@ -233,9 +243,10 @@
       "description": "西安传统白吉馍腊汁肉夹馍的代表老字号之一，白吉馍打得钢圈虎背菊花心、外酥里软，炖得酥烂的腊汁肉剁碎夹入馍中油脂渗润而不干柴。",
       "localVerdict": "大众点评与本地食客普遍认可其出餐稳定、离陕历博近；高峰时段需排队，部分食客提示点“肥瘦”比“纯瘦”多汁得多。",
       "tip": "逛完陕历博本馆步行可达；点肉夹馍记得补一碗生汆丸子汤或冰峰汽水组成经典“三秦套餐”，解腻又舒服。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-roujiamo.jpg",
       "amapKeyword": "子午路张记肉夹馍 翠华路",
-      "amapCity": "西安"
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · KQuhen (CC BY-SA 4.0)"
     },
     {
       "cityId": "xian",
@@ -254,9 +265,10 @@
       "description": "相比商业化严重的回民街北院门主街，清晨的洒金桥仍保留着热气腾腾的老城早市气息。胖子甑糕用大铁甑整夜慢蒸糯米、红枣与红芸豆，挖出来红亮软糯甜香。",
       "localVerdict": "小红书“糯叽叽天花板”人气极高，但大众点评与本地人提醒：洒金桥正午后日渐游客化拥挤，胖子甑糕通常上午卖完即收摊，吃市井早点务必趁早。",
       "tip": "建议 08:00–10:00 乘地铁到洒金桥站吃早市，主街外超过 20 分钟的长队网红店可果断换巷口老铺。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-zenggao.jpg",
       "amapKeyword": "洒金桥美食街 西安",
-      "amapCity": "西安"
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · chensiyuan (CC BY-SA 4.0)"
     },
     {
       "cityId": "xian",
@@ -275,9 +287,10 @@
       "description": "外地游客极易在主街泡馍馆踩雷，而钻进红埠街等本地街巷点一碗“小炒泡馍”往往更惊艳——保留手掰饦饦馍的筋道灵魂，再以猛火加入牛肉丁、西红柿、木耳、黄花菜与酸辣汤底快炒，香辣开胃。",
       "localVerdict": "大众点评与知乎食客普遍认为“小炒”比清汤羊肉泡馍对初尝外地人更友好；务必自己耐心把馍掰成黄豆大小，切勿图省事机器切块。",
       "tip": "馍一定要掰成“黄豆大”才能吸饱高汤且外润内韧；配两瓣糖蒜一口辣子一口馍才最解腻。",
-      "image": "assets/images/xian-hero.jpg",
+      "image": "assets/images/real/xian-paomo.jpg",
       "amapKeyword": "马洪小炒泡馍馆 西安",
-      "amapCity": "西安"
+      "amapCity": "西安",
+      "photoCredit": "实景摄影 · Danielinblue (CC BY-SA 3.0)"
     }
   ]
 }

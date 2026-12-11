@@ -692,7 +692,7 @@
                   const img = safeUrl(th.image);
                   return `
                   <div class="theme-card">
-                    ${img ? `<img class="theme-card-img lightbox-trigger" src="${esc(img)}" alt="${esc(th.title)}" data-caption="${esc(th.title)}" />` : ""}
+                    ${img ? `<img class="theme-card-img lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(th.title)}" data-caption="${esc(th.title)}${th.photoCredit ? ` · ${esc(th.photoCredit)}` : ""}" />` : ""}
                     <div class="theme-card-body">
                       <h4>${esc(th.title)}</h4>
                       <p>${esc(th.description)}</p>
@@ -750,7 +750,7 @@
                 return `
                 <div class="place-card">
                   <div class="place-media">
-                    ${img ? `<img class="lightbox-trigger" src="${esc(img)}" alt="${esc(spot.name)}" data-caption="${esc(spot.name)} · ${esc(spot.district || "")}" />` : ""}
+                    ${img ? `<img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(spot.name)}" data-caption="${esc(spot.name)} · ${esc(spot.district || "")}${spot.photoCredit ? ` · ${esc(spot.photoCredit)}` : ""}" />` : ""}
                     <span class="media-badge-tl">${esc(spot.category || "地标")}</span>
                     ${spot.rating ? `<span class="media-badge-tr">${esc(spot.rating)}</span>` : ""}
                   </div>
@@ -796,7 +796,7 @@
                 return `
                 <div class="place-card">
                   <div class="place-media">
-                    ${img ? `<img class="lightbox-trigger" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.name)} · ${esc(food.type || "")}" />` : ""}
+                    ${img ? `<img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.name)} · ${esc(food.type || "")}${food.photoCredit ? ` · ${esc(food.photoCredit)}` : ""}" />` : ""}
                     <span class="media-badge-tl">${esc(food.type || "食肆")}</span>
                     ${food.avgPrice ? `<span class="media-badge-tr">${esc(food.avgPrice)}</span>` : ""}
                   </div>
@@ -1660,13 +1660,27 @@
       bindLightboxTriggers,
     };
 
-    if (state.view === "overview") renderOverviewView();
-    else if (state.view === "bookmarks") renderBookmarksView();
-    else if (state.view === "map" && window.TravelSubapps) window.TravelSubapps.renderMapSubapp(main, subCtx);
-    else if (state.view === "food" && window.TravelSubapps) window.TravelSubapps.renderFoodSubapp(main, subCtx);
-    else if (state.view === "plan" && window.TravelSubapps) window.TravelSubapps.renderPlanSubapp(main, subCtx);
-    else if (state.view === "api" && window.TravelSubapps) window.TravelSubapps.renderApiSubapp(main, subCtx);
-    else renderGuideView(state.selectedId);
+    if (state.view === "overview") {
+      document.title = "全集总览 · 瑜游记";
+      renderOverviewView();
+    } else if (state.view === "bookmarks") {
+      document.title = "收藏与出行手账 · 瑜游记";
+      renderBookmarksView();
+    } else if (state.view === "map" && window.TravelSubapps) {
+      document.title = "3D 卫星地球与山海舆图 · 瑜游记";
+      window.TravelSubapps.renderMapSubapp(main, subCtx);
+    } else if (state.view === "food" && window.TravelSubapps) {
+      document.title = "跨城寻味榜单 · 瑜游记";
+      window.TravelSubapps.renderFoodSubapp(main, subCtx);
+    } else if (state.view === "plan" && window.TravelSubapps) {
+      document.title = "行程与预算工坊 · 瑜游记";
+      window.TravelSubapps.renderPlanSubapp(main, subCtx);
+    } else if (state.view === "api" && window.TravelSubapps) {
+      document.title = "开放数据 API · 瑜游记";
+      window.TravelSubapps.renderApiSubapp(main, subCtx);
+    } else {
+      renderGuideView(state.selectedId);
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 

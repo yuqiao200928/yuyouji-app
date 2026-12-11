@@ -58,7 +58,7 @@
     }
   ],
   "hero": {
-    "image": "assets/images/xian-hero.jpg",
+    "image": "assets/images/real/xian-hero.jpg",
     "imageLabel": "精选封面视觉 · 西安明城墙永宁门暮色",
     "badge": "西北开篇 · 连载中 2/3",
     "quote": "一脚踏在明代城墙的青砖上，地下沉睡着周秦汉唐的宫阙与丝路驼铃；城墙之下，滚烫的油泼面与腊汁肉夹馍正续写着关中人家的滚烫烟火。",
@@ -71,7 +71,8 @@
       "丝路起点",
       "碑林墨香",
       "秦腔戏韵"
-    ]
+    ],
+    "imageCredit": "实景摄影 · shankar s. from Dubai, united arab emirates (CC BY 2.0)"
   },
   "quickFacts": {
     "bestSeason": "3–5 月（春花烂漫、青龙寺樱花与牡丹季）及 9–11 月（秋高气爽，最适合登城墙骑行与全天徒步）",
@@ -172,29 +173,33 @@
         "title": "长安一百零八坊与明城墙空间叠合",
         "description": "隋唐长安城严整的棋盘里坊制虽已随战火掩入地下，却悄悄塑造了今日西安正南正北的街道方位与中轴秩序；明代在唐皇城基址上筑起的 13.7 公里完整城垣，则成为物理与心理上最鲜明的城市边界。",
         "whereToFeel": "登临永宁门（南门）城墙俯瞰中轴线南北延伸、在唐大明宫国家遗址公园感受盛唐宫城尺度。",
-        "image": "assets/images/xian-hero.jpg",
-        "wikiTitle": "西安城墙"
+        "image": "assets/images/real/xian-citywall.jpg",
+        "wikiTitle": "西安城墙",
+        "photoCredit": "实景摄影 · YikyuenG (CC BY-SA 4.0)"
       },
       {
         "title": "碑林墨宝与书院门文脉",
         "description": "源自北宋护经之举的西安碑林收藏了从汉至清四千余方碑石墓志，颜真卿、柳公权、褚遂良等书法名碑云集；紧邻的书院门因关中书院得名，至今聚集着文房四宝店、刻章老匠人与字画铺。",
         "whereToFeel": "西安碑林博物馆（含北区新馆展陈）、三学街与书院门青石板老街。",
-        "image": "assets/images/xian-redwalls.jpg",
-        "wikiTitle": "西安碑林"
+        "image": "assets/images/real/xian-dayanta.jpg",
+        "wikiTitle": "西安碑林",
+        "photoCredit": "实景摄影 · Alexey Komarov (CC BY-SA 4.0)"
       },
       {
         "title": "易俗社秦腔：八百里秦川的声腔骨气",
         "description": "与莫斯科大剧院、英国皇家剧院并称的百年剧社“易俗社”，承载着中国最古老戏曲剧种之一——秦腔的改革与坚守。高亢激越的“苦音”与苍凉板胡，道尽关中人的豪迈与柔情。",
         "whereToFeel": "钟楼东北侧的易俗社剧场与易俗社文化街区、高家大院皮影/老戏台。",
-        "image": "assets/images/xian-hero.jpg",
-        "wikiTitle": "易俗社"
+        "image": "assets/images/real/xian-beilin.jpg",
+        "wikiTitle": "易俗社",
+        "photoCredit": "实景摄影 · Hiroshi Miyazaki from Tokyo, Japan (CC BY 2.0)"
       },
       {
         "title": "三秦套餐与面食碳水哲学",
         "description": "一瓶冰峰汽水、一个腊汁肉夹馍、一碗凉皮，是西安人刻进生活习惯里的“三秦套餐”。加上手掰煮透的牛羊肉泡馍、宽如腰带的油泼 biangbiang 面与清晨一碗热甑糕，构成极其扎实且高性价比的关中风味宇宙。",
         "whereToFeel": "洒金桥早市、大皮院与西羊市老店、小寨与居民区背街巷子面馆。",
-        "image": "assets/images/xian-hero.jpg",
-        "wikiTitle": "肉夹馍"
+        "image": "assets/images/real/xian-oldstreet.jpg",
+        "wikiTitle": "肉夹馍",
+        "photoCredit": "实景摄影 · Qianeal (CC BY-SA 4.0)"
       }
     ],
     "neighborhoods": [
@@ -234,10 +239,11 @@
         "bestTime": "16:30–19:00（顺光登城看落日余晖，随后看箭楼与护城河夜景亮灯）",
         "photoSpot": "永宁门箭楼内侧广场仰拍飞檐与红灯笼；城墙西南角（含光门至西南城角）夕阳下人少开阔；永宁门城墙长焦（3x 以上）可拍青砖城垛与远处钟楼古今同框。",
         "description": "在隋唐皇城基址上修筑的明代城垣，周长约 13.7 公里，是中国现存规模最大、保存最完整的古代城墙体系。相比在暑日烈日下暴晒硬骑全程，傍晚从永宁门登城漫步或短途骑行一段最显浪漫。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-citywall.jpg",
         "amapKeyword": "西安城墙永宁门",
         "amapCity": "西安",
-        "wikiTitle": "西安城墙"
+        "wikiTitle": "西安城墙",
+        "photoCredit": "实景摄影 · YikyuenG (CC BY-SA 4.0)"
       },
       {
         "name": "陕西历史博物馆（本馆 & 秦汉馆双馆联动）",
@@ -249,10 +255,11 @@
         "bestTime": "开馆首场（约 08:30–09:00）入馆避开研学团与午后高峰",
         "photoSpot": "本馆唐代建筑群大院红柱飞檐、何家村窖藏镶金兽首玛瑙杯展柜；秦汉馆由建筑大师张锦秋团队设计的对称中轴高台大厅与“天下同一”主展区。",
         "description": "“给我一天，还你万年”的华夏珍宝库。本馆因改造与文物保护长期一票难求，如今依托地铁 14 号线（秦宫站）直达的秦汉馆完美实现分流，气势恢宏且逛展体验极佳。",
-        "image": "assets/images/xian-redwalls.jpg",
+        "image": "assets/images/real/xian-shaanxi-museum.jpg",
         "amapKeyword": "陕西历史博物馆",
         "amapCity": "西安",
-        "wikiTitle": "陕西历史博物馆"
+        "wikiTitle": "陕西历史博物馆",
+        "photoCredit": "实景摄影 · Gary Todd from Xinzheng, China (CC0)"
       },
       {
         "name": "秦始皇帝陵博物院（兵马俑 & 丽山园）",
@@ -264,10 +271,11 @@
         "bestTime": "08:30 开园第一批入场，或 14:00 后错峰避开 10:00–12:00 旅游大团拥堵高峰",
         "photoSpot": "一号坑修复大厅正前方二层中轴线俯拍千人千面军阵；铜车马展厅精细青铜彩绘细节（注意保护文物严禁开启闪光灯）。",
         "description": "二十世纪最震撼的考古发现之一。建议先看一号坑的壮阔全貌，再依次走三号坑指挥部、二号坑精锐军阵与铜车马博物馆，并利用含在联票内的免费摆渡车前往丽山园瞻仰秦始皇陵封土。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-terracotta.jpg",
         "amapKeyword": "秦始皇帝陵博物院",
         "amapCity": "西安",
-        "wikiTitle": "兵马俑"
+        "wikiTitle": "兵马俑",
+        "photoCredit": "实景摄影 · Joe Hart from Southampton, United Kingdom (CC BY 2.0)"
       },
       {
         "name": "大雁塔（大慈恩寺）& 大唐不夜城",
@@ -279,10 +287,11 @@
         "bestTime": "17:30 先在周边拍大雁塔日落，18:30–22:30 看亮灯、北广场水舞光影秀及“盛唐密盒”“不倒翁”等夜间街头演艺（节假日场次动态调整，出发前核查当日节目单）",
         "photoSpot": "拍大雁塔全貌最佳机位在寺外：大悦城 4 楼观景平台拍塔与雕塑落日同框、南广场玄奘雕像正面构图、大慈恩寺东侧/东南侧红墙外借位拍红墙古塔。",
         "description": "玄奘法师主持修筑用以收藏经卷的唐代方塔，南连全长约 2.1 公里的大唐不夜城步行街。若只为拍古塔全景，寺外大悦城平台与南广场视角远胜入寺近仰；入夜后百米盛唐灯火与免费演艺令全街人声鼎沸。",
-        "image": "assets/images/xian-dayanta.jpg",
+        "image": "assets/images/real/xian-dayanta.jpg",
         "amapKeyword": "大雁塔 大唐不夜城",
         "amapCity": "西安",
-        "wikiTitle": "大雁塔"
+        "wikiTitle": "大雁塔",
+        "photoCredit": "实景摄影 · Alexey Komarov (CC BY-SA 4.0)"
       },
       {
         "name": "西安碑林博物馆（含北区新馆 & 书院门）",
@@ -294,10 +303,11 @@
         "bestTime": "09:00 开馆首批进入，先看北区新馆专题展厅再逛老馆孔庙古建碑林",
         "photoSpot": "北区新馆清水混凝土挑高几何大厅与多媒体光影碑廊；老馆孔庙大成殿前红墙古柏影、棂星门与《石台孝经》亭檐。",
         "description": "2025 年 5 月北区新馆全面开放后实现体验飞跃：颜真卿、柳公权名碑与昭陵六骏等国宝得以“住上单间”，配合现代灯光与数字化交互，告别昔日拥挤通铺观感。出馆便是书院门青石板老街，墨香浓郁。",
-        "image": "assets/images/xian-redwalls.jpg",
+        "image": "assets/images/real/xian-beilin.jpg",
         "amapKeyword": "西安碑林博物馆",
         "amapCity": "西安",
-        "wikiTitle": "西安碑林"
+        "wikiTitle": "西安碑林",
+        "photoCredit": "实景摄影 · Hiroshi Miyazaki from Tokyo, Japan (CC BY 2.0)"
       },
       {
         "name": "西安钟鼓楼（及开元商城夜景机位）",
@@ -309,10 +319,11 @@
         "bestTime": "18:30–20:30（日落蓝调过渡到全城亮灯，车流与飞檐最迷人）",
         "photoSpot": "开元商城（钟楼店）5 楼至 8 楼露台/天台（地铁钟楼站 C 口直达），免费平视无遮挡拍钟楼全景；钟楼邮局旁红色廊柱框景，切勿站在机动车道中央危险抢拍。",
         "description": "始建于明初的“姊妹楼”是西安地理中心。相比买票登楼后有限的展陈空间，老玩家更推崇在开元商城高层露台免费俯瞰钟楼与环岛流光，再向西穿过鼓楼洞门步入北院门与大皮院寻味。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-belltower.jpg",
         "amapKeyword": "西安钟楼 开元商城",
         "amapCity": "西安",
-        "wikiTitle": "西安钟楼"
+        "wikiTitle": "西安钟楼",
+        "photoCredit": "实景摄影 · This image was produced by me, David Castor (user:dcastor).  (Public domain)"
       },
       {
         "name": "小雁塔 & 西安博物院（荐福寺园林）",
@@ -324,10 +335,11 @@
         "bestTime": "工作日上午 09:30–11:30（古树参天、偶遇松鼠，极少旅游大团）",
         "photoSpot": "荐福寺银杏林道尽头仰拍唐代密檐式砖塔“神合”裂隙；白衣阁红墙倒影与西安博物院下沉式唐代建筑中庭。",
         "description": "被大雁塔盛名掩盖的宝藏去处。历经数次大地震仍屹立的唐代小雁塔自带沧桑美感，园区绿荫如盖宛若闹市净土；毗邻的西安博物院馆藏唐三彩与历代官印极精，且预约难度远低于陕历博本馆。",
-        "image": "assets/images/xian-dayanta.jpg",
+        "image": "assets/images/real/xian-xiaoyanta.jpg",
         "amapKeyword": "西安博物院 小雁塔",
         "amapCity": "西安",
-        "wikiTitle": "小雁塔"
+        "wikiTitle": "小雁塔",
+        "photoCredit": "实景摄影 · xiquinhosilva (CC BY 4.0)"
       },
       {
         "name": "广仁寺（西北唯一藏传佛教古刹）",
@@ -339,10 +351,11 @@
         "bestTime": "晴天下午 15:00–17:00（柔和侧光打在朱砂红墙与金顶上最柔和）",
         "photoSpot": "山门外百米干净朱砂红墙（穿素色黑白或民族风极出片）；寺内西侧转经筒长廊纵深感特写；莲花白塔与五彩经幡仰拍。",
         "description": "清康熙年间敕建的陕西唯一藏传佛教格鲁派寺院与绿度母主道场。紧邻明城墙西北角，不出市区就能见到红墙、金顶、白塔、经幡与转经筒，香火清净而庄严，是避开拥挤人潮的绝佳机位。",
-        "image": "assets/images/xian-redwalls.jpg",
+        "image": "assets/images/real/xian-guangren.jpg",
         "amapKeyword": "广仁寺 西安",
         "amapCity": "西安",
-        "wikiTitle": "广仁寺"
+        "wikiTitle": "广仁寺",
+        "photoCredit": "实景摄影 · 沈澄心 (CC0)"
       },
       {
         "name": "建国门老菜场市井文化创意街区",
@@ -354,10 +367,11 @@
         "bestTime": "09:30–11:00 看楼下菜市场早市烟火，或 16:30–18:30 上天台拍城墙落日与亮灯",
         "photoSpot": "改造后的屋顶天台平视明代东南城墙青砖与文艺涂鸦同框；原平绒厂工业风老楼梯与霓虹灯牌；一层菜摊与二楼咖啡厅的反差构图。",
         "description": "由老旧厂房与建国门菜市场微更新而成的市井创意空间，完美诠释“左手咖啡、右手菜篮子”的松弛西安。从和平门站步行约 600 米可达，适合串起碑林、书院门与顺城巷咖啡小店一同慢逛。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-oldstreet.jpg",
         "amapKeyword": "老菜场市井文化创意街区 西安",
         "amapCity": "西安",
-        "wikiTitle": "西安城墙"
+        "wikiTitle": "西安城墙",
+        "photoCredit": "实景摄影 · Qianeal (CC BY-SA 4.0)"
       },
       {
         "name": "大明宫国家遗址公园（丹凤门 & 含元殿遗址）",
@@ -369,10 +383,11 @@
         "bestTime": "16:00–18:30（傍晚散步看超广角日落，暑日白天暴晒且极空旷）",
         "photoSpot": "丹凤门城楼正南御道广场对称大广角仰拍；含元殿夯土高台遗址暮色剪影与夕阳下的微缩宫殿群。",
         "description": "面积相当于三个多紫禁城的盛唐“千宫之宫”。地面宫殿已随战火消逝，留给现代人的是极度震撼的城市尺度和考古夯土台基——对历史考据党与看日落散步者而言气魄非凡，若只想看实体金碧辉煌古建则可仅逛免费外围。",
-        "image": "assets/images/xian-dayanta.jpg",
+        "image": "assets/images/real/xian-daming.jpg",
         "amapKeyword": "大明宫国家遗址公园 丹凤门",
         "amapCity": "西安",
-        "wikiTitle": "大明宫"
+        "wikiTitle": "大明宫",
+        "photoCredit": "实景摄影 · xiquinhosilva (CC BY 2.0)"
       }
     ]
   },
@@ -385,39 +400,54 @@
         "type": "老字号腊汁肉夹馍",
         "district": "雁塔区翠华路（近陕历博）",
         "avgPrice": "¥20–35 / 人",
-        "mustOrder": ["肥瘦相间腊汁肉夹馍", "生汆丸子汤", "凉皮"],
+        "mustOrder": [
+          "肥瘦相间腊汁肉夹馍",
+          "生汆丸子汤",
+          "凉皮"
+        ],
         "description": "西安传统白吉馍腊汁肉夹馍的代表老字号之一，白吉馍打得钢圈虎背菊花心、外酥里软，炖得酥烂的腊汁肉剁碎夹入馍中油脂渗润而不干柴。",
         "localVerdict": "大众点评与本地食客普遍认可其出餐稳定、离陕历博近；高峰时段需排队，部分食客提示点“肥瘦”比“纯瘦”多汁得多。",
         "tip": "逛完陕历博本馆步行可达；点肉夹馍记得补一碗生汆丸子汤或冰峰汽水组成经典“三秦套餐”，解腻又舒服。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-roujiamo.jpg",
         "amapKeyword": "子午路张记肉夹馍 翠华路",
-        "amapCity": "西安"
+        "amapCity": "西安",
+        "photoCredit": "实景摄影 · KQuhen (CC BY-SA 4.0)"
       },
       {
         "name": "洒金桥早市 & 胖子甑糕",
         "type": "市井传统早点片区",
         "district": "莲湖区洒金桥（地铁 1 号线洒金桥站）",
         "avgPrice": "¥15–40 / 人",
-        "mustOrder": ["红枣芸豆糯米甑糕", "牛肉水煎包", "蛋菜夹馍（尝鲜向）"],
+        "mustOrder": [
+          "红枣芸豆糯米甑糕",
+          "牛肉水煎包",
+          "蛋菜夹馍（尝鲜向）"
+        ],
         "description": "相比商业化严重的回民街北院门主街，清晨的洒金桥仍保留着热气腾腾的老城早市气息。胖子甑糕用大铁甑整夜慢蒸糯米、红枣与红芸豆，挖出来红亮软糯甜香。",
         "localVerdict": "小红书“糯叽叽天花板”人气极高，但大众点评与本地人提醒：洒金桥正午后日渐游客化拥挤，胖子甑糕通常上午卖完即收摊，吃市井早点务必趁早。",
         "tip": "建议 08:00–10:00 乘地铁到洒金桥站吃早市，主街外超过 20 分钟的长队网红店可果断换巷口老铺。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-zenggao.jpg",
         "amapKeyword": "洒金桥美食街 西安",
-        "amapCity": "西安"
+        "amapCity": "西安",
+        "photoCredit": "实景摄影 · chensiyuan (CC BY-SA 4.0)"
       },
       {
         "name": "马洪小炒泡馍馆（及老孙家/回坊泡馍片区）",
         "type": "清真手掰牛羊肉泡馍",
         "district": "莲湖区红埠街 / 庙后街一带",
         "avgPrice": "¥40–65 / 人",
-        "mustOrder": ["生肉小炒泡馍", "传统水盆/优质羊肉泡馍", "糖蒜配油泼辣子"],
+        "mustOrder": [
+          "生肉小炒泡馍",
+          "传统水盆/优质羊肉泡馍",
+          "糖蒜配油泼辣子"
+        ],
         "description": "外地游客极易在主街泡馍馆踩雷，而钻进红埠街等本地街巷点一碗“小炒泡馍”往往更惊艳——保留手掰饦饦馍的筋道灵魂，再以猛火加入牛肉丁、西红柿、木耳、黄花菜与酸辣汤底快炒，香辣开胃。",
         "localVerdict": "大众点评与知乎食客普遍认为“小炒”比清汤羊肉泡馍对初尝外地人更友好；务必自己耐心把馍掰成黄豆大小，切勿图省事机器切块。",
         "tip": "馍一定要掰成“黄豆大”才能吸饱高汤且外润内韧；配两瓣糖蒜一口辣子一口馍才最解腻。",
-        "image": "assets/images/xian-hero.jpg",
+        "image": "assets/images/real/xian-paomo.jpg",
         "amapKeyword": "马洪小炒泡馍馆 西安",
-        "amapCity": "西安"
+        "amapCity": "西安",
+        "photoCredit": "实景摄影 · Danielinblue (CC BY-SA 3.0)"
       }
     ]
   },

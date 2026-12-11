@@ -309,9 +309,9 @@
       container.innerHTML = `
         <section class="subapp-hero">
           <div>
-            <span class="subapp-domain-pill">MAP.YUYOUJI.APP · 3D CARTOGRAPHY</span>
-            <h1>山海 3D 舆图与足迹档案</h1>
-            <p>可自由拖拽旋转的东方三维球面航图，纵览中国大陆与港澳 32 座城市坐标、立体航线与个人旅行足迹点亮进度。</p>
+            <span class="subapp-domain-pill">MAP.YUYOUJI.APP · NASA 3D EARTH</span>
+            <h1>山海 3D 卫星地球与足迹档案</h1>
+            <p>基于 NASA 高清卫星地形与夜间万家灯火贴图的写实三维地球仪，支持自由旋转、飞镜聚焦 32 座中国与港澳城市、立体航线与个人足迹海报生成。</p>
           </div>
           <div class="subapp-kpis">
             <div class="stat-kpi">
@@ -362,10 +362,10 @@
           <div class="map-stage-box">
             <div id="mapCanvasStage" class="map-canvas-stage">正在初始化三维舆图…</div>
             <div class="map-legend">
-              <span><i style="background:#245b52;"></i>已完结</span>
-              <span><i style="background:#a63426;"></i>连载中 / 活跃航线</span>
-              <span><i style="background:#847e74;"></i>路线图待解锁</span>
-              <span><i style="background:#9a6c27;"></i>已点亮足迹</span>
+              <span><i style="background:#34d399;"></i>已完结</span>
+              <span><i style="background:#ff5a3c;"></i>连载中 / 活跃航线</span>
+              <span><i style="background:#93c5fd;"></i>路线图待解锁</span>
+              <span><i style="background:#f6c453;"></i>已点亮足迹</span>
             </div>
           </div>
           <aside id="mapCityInspector" class="map-inspector"></aside>
@@ -550,7 +550,7 @@
                     return `
                       <div class="place-card">
                         <div class="place-media">
-                          ${img ? `<img class="lightbox-trigger" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.cityName)} · ${esc(food.name)}" />` : ""}
+                          ${img ? `<img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.cityName)} · ${esc(food.name)}${food.photoCredit ? ` · ${esc(food.photoCredit)}` : ""}" />` : ""}
                           <span class="media-badge-tl">${esc(food.cityName)} · ${esc(food.type || "食肆")}</span>
                           ${food.avgPrice ? `<span class="media-badge-tr">${esc(food.avgPrice)}</span>` : ""}
                         </div>
