@@ -12,8 +12,27 @@ on:
         required: false
         default: "瑜游记"
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "vendor/**"
+      - "data/guides/**"
+      - "data/roadmap.json"
+      - "assets/icons/**"
+      - "assets/textures/**"
+      - "assets/images/real/**"
+      - "mobile-app/**"
+      - ".github/workflows/build-mobile-apps.yml"
+
+concurrency:
+  group: mobile-apps-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   build-android-apk:
@@ -78,16 +97,17 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../YuYouJi-Android.apk
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ShanHai-Android-APK
-          path: mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: YuYouJi-Android-APK
+          path: YuYouJi-Android.apk
           retention-days: 30
 
   build-ios-project:
-    name: Build iOS Native Project & Unsigned App
+    name: Build iOS Unsigned IPA & Xcode Project
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -124,6 +144,7 @@ jobs:
           rc["remoteBaseUrl"] = f"https://{domain}"
           rc["brandName"] = app_name
           rc_path.write_text(json.dumps(rc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Configured mobile app:", rev_id, app_name, rc["remoteBaseUrl"])
           PY
           python3 scripts/build_site.py
           python3 mobile-app/scripts/sync_web_assets.py
@@ -136,26 +157,89 @@ jobs:
           npx capacitor-assets generate --ios --iconBackgroundColor '#F7F4EC' --splashBackgroundColor '#F7F4EC'
           npx cap sync ios
 
-      - name: Verify iOS Xcode build (unsigned)
+      - name: Compile iOS App bundle (unsigned) & package .ipa
         working-directory: mobile-app/ios/App
         run: |
-          xcodebuild \
-            -workspace App.xcworkspace \
-            -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            build
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build_out \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          else
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build_out \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          fi
+          mkdir -p Payload
+          cp -R build_out/Build/Products/Release-iphoneos/App.app Payload/App.app
+          zip -rq ../../../YuYouJi-iOS-Unsigned.ipa Payload
+          rm -rf Payload build_out
 
       - name: Archive iOS Xcode project for signing / TestFlight upload
         working-directory: mobile-app
         run: |
-          zip -rq ../ShanHai-iOS-XcodeProject.zip ios capacitor.config.json package.json www
+          zip -rq ../YuYouJi-iOS-XcodeProject.zip ios capacitor.config.json package.json www
+
+      - name: Upload iOS Unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YuYouJi-iOS-Unsigned-IPA
+          path: YuYouJi-iOS-Unsigned.ipa
+          retention-days: 30
 
       - name: Upload iOS Xcode Project artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ShanHai-iOS-XcodeProject
-          path: ShanHai-iOS-XcodeProject.zip
+          name: YuYouJi-iOS-XcodeProject
+          path: YuYouJi-iOS-XcodeProject.zip
           retention-days: 30
+
+  publish-latest-release:
+    name: Publish Latest Android & iOS Downloads
+    needs: [build-android-apk, build-ios-project]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish rolling 'latest' GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUILT_AT=$(python3 -c 'import json; m=json.load(open("data/manifest.json")); s=m["stats"]; print(f"{s[\"builtAt\"]} · 已完结 {s[\"completedCount\"]} 城 / 地标 {s[\"totalLandmarks\"]} / 美食 {s[\"totalFoods\"]}")')
+          NOTES="## 瑜游记 · 山海行纪 最新移动端安装包
+
+- **构建内容**：${BUILT_AT}（含 NASA 3D 卫星地球、单城 3D 标志地标微缩馆、交互式路线动线地图与全量本地实景摄影）
+- **后续自动更新**：已安装的 App 每次联网打开都会自动从 \`https://yuyouji.app\` 热更新最新 5 小时新增城市与攻略，无需频繁重装；每次主站大更新时此处安装包也会同步自动重打。
+
+### 下载说明
+- **Android 手机**：下载 \`YuYouJi-Android.apk\` 直接点击安装即可。
+- **iPhone / iPad（自签侧载，无需 Xcode）**：下载 \`YuYouJi-iOS-Unsigned.ipa\`，用 **AltStore / SideStore / Sideloadly / 爱思助手** 签名安装到苹果设备；或直接用 Safari 打开 \`https://yuyouji.app\` 点「分享 → 添加到主屏幕」即可免签体验全屏版。
+- **iOS 开发者上架 / TestFlight**：下载 \`YuYouJi-iOS-XcodeProject.zip\`，在 Xcode 中打开签名即可上传。"
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest --title "瑜游记 App 最新版（Android APK + iOS IPA）" --notes "$NOTES"
+            gh release upload latest release-assets/YuYouJi-Android.apk release-assets/YuYouJi-iOS-Unsigned.ipa release-assets/YuYouJi-iOS-XcodeProject.zip --clobber
+          else
+            gh release create latest release-assets/YuYouJi-Android.apk release-assets/YuYouJi-iOS-Unsigned.ipa release-assets/YuYouJi-iOS-XcodeProject.zip \
+              --title "瑜游记 App 最新版（Android APK + iOS IPA）" \
+              --notes "$NOTES"
+          fi

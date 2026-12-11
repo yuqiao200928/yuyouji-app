@@ -1,26 +1,84 @@
 /**
- * 山海行纪 · Android / iOS 原生桥接与云端攻略热更新引擎
+ * 瑜游记 · Android / iOS 原生桥接、云端 API 转发与 5 小时自动热更新引擎
  *
  * 核心能力：
- * 1. 启动时立即读取随包内置的离线攻略数据，0 延迟秒开（飞机/高铁完全可用）。
- * 2. 联网时在后台静默检查公网域名（如 https://qiaoyou.app/data/manifest.json）的 builtAt 版本；
- *    若检测到每日 9:00 自动化发布了新城市或新阶段攻略，自动拉取并缓存至本机，提示一键刷新，
- *    无需重新上架审核 App Store 或重装安卓 APK！
- * 3. 在 Capacitor 原生容器内，自动增强状态栏配色、外部链接浏览器打开、安卓物理返回键与原生系统分享。
+ * 1. 启动秒开离线包：随包内置最新攻略数据、42+ 实景照片、本地 Three.js 3D 地球与 3D 建筑模型，飞机/高铁无网也能畅游。
+ * 2. 原生 API 透明云端转发：在 Capacitor 原生壳内，自动将相对路径 `/api/*` 与 `/api/wiki/image` 转发至
+ *    `https://yuyouji.app/api/*`，免填 Key 即享云端高德评分/商户实拍、Unsplash 摄影、实时天气/AQI 与汇率。
+ * 3. 自动云端内容热更新：每次启动及从后台切回前台时，静默检查 `https://yuyouji.app/data/manifest.json`；
+ *    只要每 5 小时定时任务发布了新城市（宏村/澳门/成都…）或新阶段，自动拉取最新攻略数据并提示一键刷新，无需重装 App！
+ * 4. 原生交互增强：Android 物理返回键支持、外部链接调用系统浏览器打开。
  */
 
 (function () {
   const HOT_DATA_KEY = "shanhai_hot_atlas_bundle_v1";
   const HOT_VERSION_KEY = "shanhai_hot_atlas_built_at_v1";
 
-  // 1. 启动前优先应用已缓存的云端热更新数据包（若比内置包更新）
+  const cfg = window.SHANHAI_MOBILE_CONFIG || {
+    remoteBaseUrl: "https://yuyouji.app",
+    enableDailyHotUpdate: true,
+  };
+  const REMOTE_BASE = (cfg.remoteBaseUrl || "https://yuyouji.app").replace(/\/+$/, "");
+
+  const isNativeShell =
+    Boolean(window.Capacitor?.isNativePlatform?.()) ||
+    window.location.protocol === "capacitor:" ||
+    (window.location.hostname === "localhost" && !window.location.port);
+
+  // 1. 原生壳内自动将相对 /api/* 请求转发至 https://yuyouji.app/api/*（解锁高德/Unsplash/天气/维基边缘代理）
+  if (isNativeShell && REMOTE_BASE && typeof window.fetch === "function") {
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      if (typeof input === "string" && input.startsWith("/api/")) {
+        return origFetch(`${REMOTE_BASE}${input}`, init);
+      }
+      if (input && typeof input === "object" && typeof input.url === "string") {
+        try {
+          const u = new URL(input.url);
+          if (u.origin === window.location.origin && u.pathname.startsWith("/api/")) {
+            return origFetch(`${REMOTE_BASE}${u.pathname}${u.search}`, init);
+          }
+        } catch {}
+      }
+      return origFetch(input, init);
+    };
+
+    // 自动修正动态插入的 <img src="/api/wiki/image?..."> 为绝对云端地址
+    const rewriteApiImages = (root) => {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll('img[src^="/api/"]').forEach((img) => {
+        const raw = img.getAttribute("src");
+        if (raw && raw.startsWith("/api/")) {
+          img.setAttribute("src", `${REMOTE_BASE}${raw}`);
+        }
+      });
+    };
+    window.addEventListener("DOMContentLoaded", () => {
+      const obs = new MutationObserver((muts) => {
+        for (const m of muts) {
+          m.addedNodes.forEach((n) => {
+            if (n.nodeType === 1) {
+              if (n.tagName === "IMG" && (n.getAttribute("src") || "").startsWith("/api/")) {
+                n.setAttribute("src", `${REMOTE_BASE}${n.getAttribute("src")}`);
+              } else {
+                rewriteApiImages(n);
+              }
+            }
+          });
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+
+  // 2. 启动前优先应用已缓存的云端热更新数据包（若比随包内置版本更新）
   try {
     const cachedRaw = localStorage.getItem(HOT_DATA_KEY);
     if (cachedRaw) {
       const parsed = JSON.parse(cachedRaw);
       const localBuilt = window.TRAVEL_ATLAS_DATA?.manifest?.stats?.builtAt || "";
       const cachedBuilt = parsed?.manifest?.stats?.builtAt || "";
-      if (parsed?.manifest && parsed?.guides && cachedBuilt >= localBuilt) {
+      if (parsed?.manifest && parsed?.guides && cachedBuilt > localBuilt) {
         window.TRAVEL_ATLAS_DATA = parsed;
       }
     }
@@ -28,38 +86,31 @@
     // 缓存异常时自动回退随包内置数据
   }
 
-  // 2. 注入远程云端 API 基址，确保原生 App 内也能访问你的公网 /api/* 代理
-  const cfg = window.SHANHAI_MOBILE_CONFIG || {
-    remoteBaseUrl: "https://yuyouji.app",
-    enableDailyHotUpdate: true,
-  };
-
+  let checking = false;
   async function checkDailyHotUpdate() {
-    if (!cfg.enableDailyHotUpdate || !cfg.remoteBaseUrl) return;
+    if (checking || !cfg.enableDailyHotUpdate || !REMOTE_BASE) return;
     if (navigator.onLine === false) return;
+    checking = true;
 
-    const base = cfg.remoteBaseUrl.replace(/\/+$/, "");
     try {
-      const res = await fetch(`${base}/data/manifest.json?ts=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`${REMOTE_BASE}/data/manifest.json?ts=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const remoteManifest = await res.json();
       const remoteBuilt = remoteManifest?.stats?.builtAt || "";
       const currentBuilt = window.TRAVEL_ATLAS_DATA?.manifest?.stats?.builtAt || "";
       if (!remoteBuilt || remoteBuilt <= currentBuilt) return;
 
-      // 拉取已上线目的地的最新攻略 JSON
       const unlocked = (remoteManifest.destinations || []).filter((d) => d.status !== "planned");
       const guides = {};
       await Promise.all(
         unlocked.map(async (d) => {
-          const gRes = await fetch(`${base}/data/guides/${encodeURIComponent(d.id)}.json?ts=${Date.now()}`, {
+          const gRes = await fetch(`${REMOTE_BASE}/data/guides/${encodeURIComponent(d.id)}.json?ts=${Date.now()}`, {
             cache: "no-store",
           });
           if (gRes.ok) {
             const gData = await gRes.json();
-            // 将相对图片路径补全为公网绝对路径，保证新城市图片在旧版 App 中也能直接显示
             if (gData.hero?.image && !/^https?:\/\//.test(gData.hero.image)) {
-              gData.hero.image = `${base}/${gData.hero.image.replace(/^\/+/, "")}`;
+              gData.hero.image = `${REMOTE_BASE}/${gData.hero.image.replace(/^\/+/, "")}`;
             }
             for (const list of [
               gData.historyAndCulture?.culturalThemes || [],
@@ -68,7 +119,7 @@
             ]) {
               for (const item of list) {
                 if (item.image && !/^https?:\/\//.test(item.image)) {
-                  item.image = `${base}/${item.image.replace(/^\/+/, "")}`;
+                  item.image = `${REMOTE_BASE}/${item.image.replace(/^\/+/, "")}`;
                 }
               }
             }
@@ -81,10 +132,12 @@
         const nextBundle = { manifest: remoteManifest, guides };
         localStorage.setItem(HOT_DATA_KEY, JSON.stringify(nextBundle));
         localStorage.setItem(HOT_VERSION_KEY, remoteBuilt);
-        showHotUpdateBanner(remoteManifest.changelog?.[0]?.cityName || "新城市");
+        showHotUpdateBanner(remoteManifest.changelog?.[0]?.cityName || "新城市攻略");
       }
     } catch {
-      // 网络不可达或域名尚未绑定上线时静默忽略
+      // 网络不可达时静默忽略
+    } finally {
+      checking = false;
     }
   }
 
@@ -97,7 +150,7 @@
       "padding:12px 16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;" +
       "gap:10px;box-shadow:0 12px 30px rgba(0,0,0,0.22);font-size:13px;";
     bar.innerHTML =
-      `<span>✨ 已同步每日最新攻略（${String(cityName).replace(/[<>&"]/g, "")}）</span>` +
+      `<span>✨ 已同步云端最新攻略（${String(cityName).replace(/[<>&"]/g, "")}）</span>` +
       `<button id="reloadHotUpdateBtn" style="border:none;background:#fffdf8;color:#b33a2b;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;">立即查看</button>`;
     document.body.appendChild(bar);
     document.getElementById("reloadHotUpdateBtn")?.addEventListener("click", () => window.location.reload());
@@ -108,7 +161,6 @@
     if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
 
     const plugins = cap.Plugins || {};
-    // Android 物理返回键支持：优先关闭弹窗/灯箱，否则返回或最小化
     if (plugins.App?.addListener) {
       plugins.App.addListener("backButton", ({ canGoBack }) => {
         const lb = document.getElementById("lightbox");
@@ -120,9 +172,13 @@
         else if (canGoBack) window.history.back();
         else plugins.App.minimizeApp?.();
       });
+
+      // 从后台切回 App 时自动检查最新 5 小时攻略热更新
+      plugins.App.addListener("appStateChange", ({ isActive }) => {
+        if (isActive) checkDailyHotUpdate();
+      });
     }
 
-    // 拦截外链并用系统原生 SFSafariViewController / Chrome Custom Tabs 打开
     if (plugins.Browser?.open) {
       document.addEventListener("click", (e) => {
         const a = e.target.closest("a[href^='http']");
@@ -135,6 +191,6 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     initCapacitorPlugins();
-    setTimeout(checkDailyHotUpdate, 2500);
+    setTimeout(checkDailyHotUpdate, 2200);
   });
 })();
