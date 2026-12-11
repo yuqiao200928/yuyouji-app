@@ -1363,7 +1363,7 @@
               const srcUrl = safeUrl(p.sourceUrl);
               return `
                 <div class="gallery-tile">
-                  <img class="lightbox-trigger" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(imgUrl)}" alt="${esc(p.label)}" data-full="${esc(safeUrl(p.fullUrl) || imgUrl)}" data-caption="${esc(p.label)} · ${esc(p.credit)}" onerror="this.closest('.gallery-tile').remove()" />
+                  <img class="lightbox-trigger" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(imgUrl)}" alt="${esc(p.label)}" data-full="${esc(safeUrl(p.fullUrl) || imgUrl)}" data-caption="${esc(p.label)} · ${esc(p.credit)}" onerror="this.closest('.gallery-tile')?.remove()" />
                   <div class="gallery-tile-meta">
                     <div class="gallery-tile-title">${esc(p.label)}</div>
                     <div class="gallery-tile-source">
@@ -1376,12 +1376,43 @@
             .join("");
           bindLightboxTriggers();
         } else {
-          statusEl.textContent = errors[0] || "当前网络未获取到在线实景照片";
-          grid.innerHTML = `
-            <div class="empty-live-box" style="grid-column:1/-1;">
-              未能连接至在线实景图接口（${esc(errors.join("；") || "可能处于离线或受限网络")}）。<br/>
-              本地精选视觉与攻略正文不受影响；若在国内直连网络下需要实时地标评分与商户实拍，可在右上角「API 数据源」填入免费<strong>高德地图 Web 服务 Key</strong>。
-            </div>`;
+          // Graceful fallback: showcase curated local real photography archive so Section 08 is never empty
+          const localArchive = [
+            ...(guide.landmarks?.items || []).map((x) => ({
+              label: x.name,
+              url: safeUrl(x.image),
+              credit: x.photoCredit || "实景摄影档案",
+              provider: "本地实景档案",
+            })),
+            ...(guide.foods?.items || []).map((x) => ({
+              label: x.name,
+              url: safeUrl(x.image),
+              credit: x.photoCredit || "实景摄影档案",
+              provider: "本地寻味实拍",
+            })),
+          ].filter((x) => x.url);
+          if (localArchive.length) {
+            statusEl.textContent = `当前已展示本站收录的 ${localArchive.length} 张真实高清实景档案（联网后自动混排更多在线实拍）`;
+            grid.innerHTML = localArchive
+              .map(
+                (p) => `
+                <div class="gallery-tile">
+                  <img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(p.url)}" alt="${esc(p.label)}" data-full="${esc(p.url)}" data-caption="${esc(p.label)} · ${esc(p.credit)}" />
+                  <div class="gallery-tile-meta">
+                    <div class="gallery-tile-title">${esc(p.label)}</div>
+                    <div class="gallery-tile-source"><span>${esc(p.provider)}</span></div>
+                  </div>
+                </div>`
+              )
+              .join("");
+            bindLightboxTriggers();
+          } else {
+            statusEl.textContent = errors[0] || "当前网络未获取到在线实景照片";
+            grid.innerHTML = `
+              <div class="empty-live-box" style="grid-column:1/-1;">
+                未能连接至在线实景图接口（${esc(errors.join("；") || "可能处于离线或受限网络")}）。
+              </div>`;
+          }
         }
       }
     }

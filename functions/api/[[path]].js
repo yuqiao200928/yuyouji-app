@@ -532,8 +532,15 @@ export async function onRequest(context) {
 
     if (subPath === "wiki/image") {
       const targetUrl = q.get("url") || "";
-      if (!targetUrl.startsWith("https://upload.wikimedia.org/")) {
-        return new Response("Only upload.wikimedia.org images are allowed", { status: 400 });
+      let parsed = null;
+      try {
+        parsed = new URL(targetUrl);
+      } catch {
+        parsed = null;
+      }
+      const allowedHosts = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
+      if (!parsed || parsed.protocol !== "https:" || !allowedHosts.has(parsed.hostname)) {
+        return new Response("Only Wikimedia image hosts are allowed", { status: 400 });
       }
       const upstream = await fetch(targetUrl, {
         headers: {
