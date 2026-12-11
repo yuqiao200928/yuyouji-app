@@ -6,12 +6,12 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261211-2327";
+const CACHE_VERSION = "shanhai-v20261212-walks";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/styles.css",
+  "./css/styles.css?v=917bcbd",
   "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",
@@ -20,7 +20,7 @@ const PRECACHE_ASSETS = [
   "./js/route-map.js",
   "./js/interactive.js",
   "./js/subapps.js",
-  "./js/app.js",
+  "./js/app.js?v=917bcbd",
   "./data/bundle.js",
   "./assets/textures/earth-day.jpg",
   "./assets/textures/earth-night.jpg",
