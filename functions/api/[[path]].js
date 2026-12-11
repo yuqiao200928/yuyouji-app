@@ -293,7 +293,10 @@ async function handleAmapPoi(keyword, city, key) {
       openTime: typeof biz.open_time === "string" ? biz.open_time : "",
       tel: typeof poi.tel === "string" ? poi.tel : "",
       location: poi.location || "",
-      photos: (poi.photos || []).map((p) => p?.url).filter(Boolean).slice(0, 3),
+      photos: (poi.photos || [])
+        .map((p) => (typeof p?.url === "string" ? p.url.replace(/^http:\/\//i, "https://") : ""))
+        .filter(Boolean)
+        .slice(0, 3),
     },
   };
 }
