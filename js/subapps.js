@@ -1,6 +1,6 @@
 /**
- * 瑜游记 (yuyouji.app) · 多级域名子站模块（东方纸媒极简版 + 3D 舆图默认首屏）
- * - map.yuyouji.app  : 3D 东方山海地球与动态航线（默认）+ 高德/国际平面图 + 足迹点亮与海报
+ * 瑜游记 (yuyouji.app) · 多级域名子站功能模块
+ * - map.yuyouji.app  : 中国大陆与港澳交互地图 + 我的旅行足迹点亮
  * - food.yuyouji.app : 跨城寻味美食图鉴 + 想吃/已打卡清单
  * - plan.yuyouji.app : 多日行程排期 + 智能打包清单 + 实时汇率预算计算器
  * - api.yuyouji.app  : 开放数据 API 网关与在线试调控制台
@@ -10,25 +10,6 @@
   const VISITED_KEY = "yuyouji_visited_cities_v1";
   const FOOD_STATE_KEY = "yuyouji_food_checklist_v1";
   const PLAN_STATE_KEY = "yuyouji_trip_plans_v1";
-
-  let activeLeafletMap = null;
-  let activeGlobeCtrl = null;
-  let leafletLoadingPromise = null;
-
-  function cleanupMapEngines() {
-    if (activeLeafletMap) {
-      try {
-        activeLeafletMap.remove();
-      } catch {}
-      activeLeafletMap = null;
-    }
-    if (activeGlobeCtrl) {
-      try {
-        activeGlobeCtrl.destroy();
-      } catch {}
-      activeGlobeCtrl = null;
-    }
-  }
 
   function esc(str) {
     return String(str ?? "")
@@ -58,6 +39,24 @@
     localStorage.setItem(key, JSON.stringify(val));
   }
 
+  // =========================================================================
+  // 1. MAP SUBAPP (map.yuyouji.app)
+  // =========================================================================
+  let leafletLoadingPromise = null;
+  let activeLeafletMap = null;
+  let activeGlobeCtrl = null;
+
+  function cleanupMapEngines() {
+    if (activeLeafletMap) {
+      try { activeLeafletMap.remove(); } catch {}
+      activeLeafletMap = null;
+    }
+    if (activeGlobeCtrl) {
+      try { activeGlobeCtrl.destroy(); } catch {}
+      activeGlobeCtrl = null;
+    }
+  }
+
   function loadLeafletAssets() {
     if (window.L) return Promise.resolve(window.L);
     if (leafletLoadingPromise) return leafletLoadingPromise;
@@ -77,6 +76,7 @@
   }
 
   function renderSvgChinaAtlas(destinations, visitedSet, selectedId) {
+    // Simple equirectangular projection covering China Mainland + HK/Macau (lng 73..136, lat 18..54)
     const minLng = 73, maxLng = 136, minLat = 17.5, maxLat = 54.5;
     const W = 760, H = 460;
     const project = (lat, lng) => {
@@ -88,11 +88,11 @@
     const gridLines = [];
     for (let lng = 80; lng <= 130; lng += 10) {
       const [x] = project(35, lng);
-      gridLines.push(`<line x1="${x}" y1="15" x2="${x}" y2="${H - 15}" stroke="#dcd5c6" stroke-dasharray="2 4" />`);
+      gridLines.push(`<line x1="${x}" y1="15" x2="${x}" y2="${H - 15}" stroke="#e4dccb" stroke-dasharray="3 4" />`);
     }
     for (let lat = 20; lat <= 50; lat += 10) {
       const [, y] = project(lat, 105);
-      gridLines.push(`<line x1="20" y1="${y}" x2="${W - 20}" y2="${y}" stroke="#dcd5c6" stroke-dasharray="2 4" />`);
+      gridLines.push(`<line x1="20" y1="${y}" x2="${W - 20}" y2="${y}" stroke="#e4dccb" stroke-dasharray="3 4" />`);
     }
 
     const pins = destinations
@@ -105,32 +105,29 @@
           d.status === "completed"
             ? "#245b52"
             : d.status === "in-progress"
-            ? "#a63426"
+            ? "#b33a2b"
             : isVisited
-            ? "#9a6c27"
-            : "#9c958a";
-        const r = isSelected ? 8.5 : d.status !== "planned" ? 6.5 : 4.5;
+            ? "#b07a28"
+            : "#a8a29e";
+        const r = isSelected ? 9 : d.status !== "planned" ? 7 : 5;
         return `
           <g class="svg-city-pin" data-map-city="${esc(d.id)}" style="cursor:pointer;">
-            ${isVisited ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="#a63426" stroke-width="1.5" />` : ""}
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#faf8f3" stroke-width="1.8" />
-            <text x="${cx + r + 5}" y="${cy + 4}" font-size="${d.status !== "planned" || isSelected ? 12 : 10}" font-weight="${d.status !== "planned" || isSelected ? 600 : 400}" fill="#161412">${esc(d.name)}</text>
+            ${isVisited ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="#b07a28" stroke-width="2" />` : ""}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#fffdf8" stroke-width="2" />
+            <text x="${cx + r + 4}" y="${cy + 4}" font-size="${d.status !== "planned" || isSelected ? 12 : 10.5}" font-weight="${d.status !== "planned" || isSelected ? 700 : 500}" fill="#1c1917">${esc(d.name)}</text>
           </g>`;
       })
       .join("");
 
     return `
-      <svg viewBox="0 0 ${W} ${H}" class="svg-fallback-map" role="img" aria-label="中国大陆与港澳经纬度坐标图">
-        <rect x="0" y="0" width="${W}" height="${H}" fill="#f1ede4" />
+      <svg viewBox="0 0 ${W} ${H}" class="svg-fallback-map" role="img" aria-label="中国大陆与港澳坐标地图">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#f4efe4" rx="12" />
         ${gridLines.join("")}
-        <text x="26" y="34" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#847e74">CHINA &amp; HK-MACAU COORDINATE ARCHIVE · OFFLINE VECTOR</text>
+        <text x="26" y="34" font-size="11" fill="#78716c">中国大陆与港澳 32 城经纬度交互坐标图（离线与弱网全兼容）</text>
         ${pins}
       </svg>`;
   }
 
-  // =========================================================================
-  // 1. 3D GLOBE & MAP SUBAPP (map.yuyouji.app)
-  // =========================================================================
   function renderMapSubapp(container, ctx) {
     cleanupMapEngines();
     const { manifest, guides, onOpenGuide, showToast } = ctx;
@@ -138,8 +135,9 @@
     const visited = new Set(loadJson(VISITED_KEY, []));
 
     const mapState = {
-      filter: "all",
-      tileMode: "globe3d", // globe3d (default!) | amap | carto | svg
+      filter: "all", // all | unlocked | visited | unvisited
+      region: "全部",
+      tileMode: "globe3d", // globe3d | amap | carto | svg
       selectedId:
         destinations.find((d) => d.status === "in-progress")?.id ||
         destinations.find((d) => d.status === "completed")?.id ||
@@ -148,6 +146,7 @@
 
     function getFiltered() {
       return destinations.filter((d) => {
+        if (mapState.region !== "全部" && d.region !== mapState.region) return false;
         if (mapState.filter === "unlocked" && d.status === "planned") return false;
         if (mapState.filter === "visited" && !visited.has(d.id)) return false;
         if (mapState.filter === "unvisited" && visited.has(d.id)) return false;
@@ -164,34 +163,34 @@
       const isVisited = visited.has(d.id);
       const heroImg = safeUrl(g?.hero?.image);
       const amapUrl = `https://www.amap.com/search?query=${encodeURIComponent(d.name)}`;
-      const coordTxt = d.geo ? `${d.geo.lat.toFixed(2)}°N · ${d.geo.lng.toFixed(2)}°E` : "";
 
       panel.innerHTML = `
         <div class="map-inspector-card">
           ${heroImg ? `<img class="inspector-hero" src="${esc(heroImg)}" alt="${esc(d.name)}" />` : ""}
           <div class="inspector-body">
             <div class="inspector-badges">
-              <span class="dest-region-tag">NO.${String(d.order).padStart(2, "0")} · ${esc(d.region)} · ${esc(d.province)}</span>
+              <span class="dest-region-tag">${esc(d.region)} · ${esc(d.province)}</span>
               <span class="dest-status-badge ${d.status}">${
-                d.status === "completed" ? "已完结" : d.status === "in-progress" ? `连载 ${d.currentStage}/${d.totalStages}` : "路线图"
+                d.status === "completed" ? "✓ 已完结" : d.status === "in-progress" ? `连载 ${d.currentStage}/${d.totalStages}` : "路线图待解锁"
               }</span>
             </div>
             <h3>${esc(d.name)} ${g?.englishName ? `<small>${esc(g.englishName)}</small>` : ""}</h3>
             <p class="inspector-tagline">${esc(d.tagline || "")}</p>
-            <div class="inspector-metrics">
-              <span>${esc(coordTxt)}</span>
-              ${
-                g
-                  ? `<span>${(g.landmarks?.items || []).length} 地标 · ${(g.foods?.items || []).length} 寻味 · ${(g.reviews?.items || []).length} 口碑</span>`
-                  : `<span>${d.mode === "single-day" ? "单轮成篇计划" : "三轮深度计划"}</span>`
-              }
-            </div>
+            ${
+              g
+                ? `<div class="inspector-metrics">
+                    <span>📍 ${(g.landmarks?.items || []).length} 打卡点</span>
+                    <span>🍜 ${(g.foods?.items || []).length} 美食</span>
+                    <span>💬 ${(g.reviews?.items || []).length} 口碑</span>
+                  </div>`
+                : `<div class="inspector-metrics"><span>📅 ${d.mode === "single-day" ? "1天成篇计划" : "3天深度计划"}</span><span>🧭 坐标 ${d.geo?.lat}, ${d.geo?.lng}</span></div>`
+            }
             <div class="inspector-actions">
               <button class="btn ${isVisited ? "ghost" : "primary"}" id="toggleVisitedBtn">
-                ${isVisited ? "已点亮足迹 · 点击取消" : "点亮足迹 — 我去过这里"}
+                ${isVisited ? "✅ 已点亮足迹（点击取消）" : "👣 点亮「我去过这里」"}
               </button>
-              <button class="btn ghost" id="jumpCityGuideBtn">${g ? "阅读城市完整行纪" : "查看路线蓝图"}</button>
-              <a class="btn ghost" style="text-align:center;text-decoration:none;" href="${esc(amapUrl)}" target="_blank" rel="noopener noreferrer">在高德地图中定位 ↗</a>
+              <button class="btn primary" id="jumpCityGuideBtn">${g ? "📖 阅读完整攻略" : "📋 查看路线蓝图"}</button>
+              <a class="btn ghost" style="text-align:center;text-decoration:none;" href="${esc(amapUrl)}" target="_blank" rel="noopener noreferrer">🧭 在高德地图打开 ↗</a>
             </div>
           </div>
         </div>`;
@@ -202,7 +201,7 @@
           showToast(`已取消点亮「${d.name}」`);
         } else {
           visited.add(d.id);
-          showToast(`已点亮足迹：${d.name}`);
+          showToast(`👣 已点亮旅行足迹：${d.name}！`);
         }
         saveJson(VISITED_KEY, [...visited]);
         renderWholeMap();
@@ -211,13 +210,14 @@
       document.getElementById("jumpCityGuideBtn")?.addEventListener("click", () => onOpenGuide(d.id));
     }
 
-    async function mountStage() {
+    async function mountInteractiveMap() {
       const stage = document.getElementById("mapCanvasStage");
       if (!stage) return;
       cleanupMapEngines();
       const filtered = getFiltered();
 
       if (mapState.tileMode === "globe3d" && window.TravelGlobe3D) {
+        stage.classList.add("globe-space");
         stage.innerHTML = "";
         activeGlobeCtrl = await window.TravelGlobe3D.mountGlobe(stage, {
           destinations: filtered,
@@ -230,10 +230,12 @@
         });
         const hint = document.createElement("div");
         hint.className = "globe-overlay-hint";
-        hint.textContent = "DRAG TO ROTATE · SCROLL TO ZOOM · CLICK BEACON TO INSPECT";
+        hint.textContent = "拖拽旋转 3D 地球 · 滚轮缩放 · 点击城市标签飞镜定位";
         stage.appendChild(hint);
         return;
       }
+
+      stage.classList.remove("globe-space");
 
       if (mapState.tileMode === "svg") {
         stage.innerHTML = renderSvgChinaAtlas(filtered, visited, mapState.selectedId);
@@ -241,7 +243,7 @@
           el.addEventListener("click", () => {
             mapState.selectedId = el.dataset.mapCity;
             renderDetailDrawer();
-            mountStage();
+            mountInteractiveMap();
           });
         });
         return;
@@ -250,10 +252,16 @@
       const L = await loadLeafletAssets();
       if (!L || !document.getElementById("mapCanvasStage")) {
         stage.innerHTML = renderSvgChinaAtlas(filtered, visited, mapState.selectedId);
+        stage.querySelectorAll("[data-map-city]").forEach((el) => {
+          el.addEventListener("click", () => {
+            mapState.selectedId = el.dataset.mapCity;
+            renderDetailDrawer();
+          });
+        });
         return;
       }
 
-      stage.innerHTML = '<div id="leafletMapMount" style="width:100%;height:100%;"></div>';
+      stage.innerHTML = '<div id="leafletMapMount" style="width:100%;height:100%;border-radius:12px;"></div>';
       const selectedDest = destinations.find((d) => d.id === mapState.selectedId);
       const center = selectedDest?.geo ? [selectedDest.geo.lat, selectedDest.geo.lng] : [31.5, 108.5];
       const map = L.map("leafletMapMount", { zoomControl: true, scrollWheelZoom: true }).setView(center, 4);
@@ -278,20 +286,23 @@
           d.status === "completed"
             ? "#245b52"
             : d.status === "in-progress"
-            ? "#a63426"
+            ? "#b33a2b"
             : isVisited
-            ? "#9a6c27"
-            : "#847e74";
+            ? "#b07a28"
+            : "#78716c";
 
         const marker = L.circleMarker([d.geo.lat, d.geo.lng], {
-          radius: isSel ? 10 : d.status !== "planned" ? 8 : 5.5,
+          radius: isSel ? 11 : d.status !== "planned" ? 9 : 6,
           fillColor: color,
-          color: isVisited ? "#a63426" : "#faf8f3",
-          weight: isVisited ? 2.5 : 1.5,
+          color: isVisited ? "#f5c542" : "#fffdf8",
+          weight: isVisited ? 3 : 2,
           fillOpacity: 0.94,
         }).addTo(map);
 
-        marker.bindTooltip(`${d.name}${isVisited ? " · 已点亮" : ""}`, { direction: "top", offset: [0, -6] });
+        marker.bindTooltip(`${d.name}${isVisited ? " 👣" : ""}`, {
+          direction: "top",
+          offset: [0, -6],
+        });
         marker.on("click", () => {
           mapState.selectedId = d.id;
           renderDetailDrawer();
@@ -302,29 +313,31 @@
 
     function renderWholeMap() {
       const visitedCount = visited.size;
-      const visitedProvinces = new Set(destinations.filter((d) => visited.has(d.id)).map((d) => d.province)).size;
+      const visitedProvinces = new Set(
+        destinations.filter((d) => visited.has(d.id)).map((d) => d.province)
+      ).size;
       const unlockedCount = destinations.filter((d) => d.status !== "planned").length;
       const pct = destinations.length ? Math.round((visitedCount / destinations.length) * 100) : 0;
 
       container.innerHTML = `
-        <section class="subapp-hero">
+        <section class="subapp-hero map-hero">
           <div>
-            <span class="subapp-domain-pill">MAP.YUYOUJI.APP · NASA 3D EARTH</span>
-            <h1>山海 3D 卫星地球与足迹档案</h1>
-            <p>基于 NASA 高清卫星地形与夜间万家灯火贴图的写实三维地球仪，支持自由旋转、飞镜聚焦 32 座中国与港澳城市、立体航线与个人足迹海报生成。</p>
+            <span class="subapp-domain-pill">map.yuyouji.app</span>
+            <h1>瑜游记 · 中国与港澳互动旅行地图</h1>
+            <p>一图纵览 32 座中国大陆与港澳目的地进度，点亮你亲身走过的城市足迹，一键直达深度攻略与导航。</p>
           </div>
           <div class="subapp-kpis">
             <div class="stat-kpi">
               <div class="stat-kpi-num">${visitedCount} / ${destinations.length}</div>
-              <div class="stat-kpi-label">已点亮足迹 (${pct}%)</div>
+              <div class="stat-kpi-label">已点亮足迹（${pct}%）</div>
             </div>
             <div class="stat-kpi">
               <div class="stat-kpi-num">${visitedProvinces}</div>
-              <div class="stat-kpi-label">覆盖省 / 特区</div>
+              <div class="stat-kpi-label">已解锁省级行政区</div>
             </div>
             <div class="stat-kpi">
               <div class="stat-kpi-num">${unlockedCount}</div>
-              <div class="stat-kpi-label">已上线城市</div>
+              <div class="stat-kpi-label">攻略已上线城市</div>
             </div>
           </div>
         </section>
@@ -333,9 +346,9 @@
           <div class="filter-row" style="margin:0;">
             ${[
               ["all", "全部 32 城"],
-              ["unlocked", "已上线"],
-              ["visited", `已点亮 (${visitedCount})`],
-              ["unvisited", "未点亮"],
+              ["unlocked", "已上线攻略"],
+              ["visited", `我已点亮 (${visitedCount})`],
+              ["unvisited", "尚未去过"],
             ]
               .map(
                 ([k, label]) =>
@@ -345,10 +358,10 @@
           </div>
           <div class="filter-row" style="margin:0;">
             ${[
-              ["globe3d", "3D 地球航线"],
-              ["amap", "高德平面图"],
-              ["carto", "国际平面图"],
-              ["svg", "离线矢量图"],
+              ["globe3d", "🌍 3D 卫星地球"],
+              ["amap", "🇨🇳 高德中文底图"],
+              ["carto", "🌐 国际底图"],
+              ["svg", "✈️ 离线矢量图"],
             ]
               .map(
                 ([k, label]) =>
@@ -360,24 +373,24 @@
 
         <div class="map-workspace">
           <div class="map-stage-box">
-            <div id="mapCanvasStage" class="map-canvas-stage">正在初始化三维舆图…</div>
+            <div id="mapCanvasStage" class="map-canvas-stage">正在加载交互地图…</div>
             <div class="map-legend">
-              <span><i style="background:#34d399;"></i>已完结</span>
-              <span><i style="background:#ff5a3c;"></i>连载中 / 活跃航线</span>
-              <span><i style="background:#93c5fd;"></i>路线图待解锁</span>
-              <span><i style="background:#f6c453;"></i>已点亮足迹</span>
+              <span><i style="background:#245b52;"></i>攻略已完结</span>
+              <span><i style="background:#b33a2b;"></i>连载更新中</span>
+              <span><i style="background:#78716c;"></i>路线图待解锁</span>
+              <span><i style="background:#b07a28;border:2px solid #f5c542;"></i>我已点亮足迹</span>
             </div>
           </div>
           <aside id="mapCityInspector" class="map-inspector"></aside>
         </div>
 
-        <section class="guide-section" style="margin-top:40px;">
+        <section class="guide-section" style="margin-top:32px;">
           <div class="section-header">
             <div>
-              <div class="section-kicker">FOOTPRINT ARCHIVE &amp; POSTER</div>
-              <h2>点亮足迹名录</h2>
+              <div class="section-kicker">FOOTPRINT CHECKLIST &amp; POSTER</div>
+              <h2>快速点亮我的中国与港澳旅行足迹</h2>
             </div>
-            <button class="btn primary btn-sm" id="generatePosterBtn">生成高清足迹海报 PNG</button>
+            <button class="btn primary btn-sm" id="generatePosterBtn">🎨 生成我的足迹海报 PNG</button>
           </div>
           <div id="posterPreviewBox" class="poster-preview-box" hidden></div>
           <div class="footprint-grid">
@@ -386,8 +399,8 @@
                 const isV = visited.has(d.id);
                 return `
                   <button class="footprint-chip ${isV ? "visited" : ""} ${d.id === mapState.selectedId ? "selected" : ""}" data-fp-toggle="${esc(d.id)}">
-                    <span><strong>${esc(d.name)}</strong></span>
-                    <small>${isV ? "已点亮" : esc(d.region)}</small>
+                    <span>${isV ? "👣" : "○"} <strong>${esc(d.name)}</strong></span>
+                    <small>${esc(d.region)}</small>
                   </button>`;
               })
               .join("")}
@@ -395,18 +408,18 @@
         </section>
       `;
 
-      container.querySelectorAll("[data-mfilter]").forEach((btn) =>
+      container.querySelectorAll("[data-mfilter]").forEach((btn) => {
         btn.addEventListener("click", () => {
           mapState.filter = btn.dataset.mfilter;
           renderWholeMap();
-        })
-      );
-      container.querySelectorAll("[data-mtile]").forEach((btn) =>
+        });
+      });
+      container.querySelectorAll("[data-mtile]").forEach((btn) => {
         btn.addEventListener("click", () => {
           mapState.tileMode = btn.dataset.mtile;
           renderWholeMap();
-        })
-      );
+        });
+      });
       container.querySelectorAll("[data-fp-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.fpToggle;
@@ -428,10 +441,10 @@
             <div class="poster-preview-inner">
               <img src="${dataUrl}" alt="瑜游记旅行足迹海报" />
               <div class="poster-preview-actions">
-                <h4>瑜游记 · 山海足迹海报（1080×1440 PNG）</h4>
-                <p>宣纸朱砂印章版式，支持直接保存分享至朋友圈或小红书；继续点亮城市后可随时重新生成。</p>
+                <h4>🎨 你的专属「瑜游记」山海足迹海报（1080×1440 高清 PNG）</h4>
+                <p>可直接保存发朋友圈或小红书，点亮更多城市后可随时重新生成！</p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <a class="btn primary" style="text-decoration:none;" href="${dataUrl}" download="yuyouji-footprint-${new Date().toISOString().slice(0, 10)}.png">下载高清 PNG</a>
+                  <a class="btn primary" style="text-decoration:none;" href="${dataUrl}" download="yuyouji-footprint-${new Date().toISOString().slice(0, 10)}.png">📥 下载高清 PNG 海报</a>
                   <button class="btn ghost" id="closePosterPreviewBtn">收起预览</button>
                 </div>
               </div>
@@ -440,11 +453,11 @@
             box.hidden = true;
           });
         }
-        showToast("已生成高清足迹海报");
+        showToast("🎨 已生成高清足迹分享海报！");
       });
 
       renderDetailDrawer();
-      mountStage();
+      mountInteractiveMap();
     }
 
     renderWholeMap();
@@ -454,9 +467,8 @@
   // 2. FOOD SUBAPP (food.yuyouji.app)
   // =========================================================================
   function renderFoodSubapp(container, ctx) {
-    cleanupMapEngines();
     const { manifest, guides, onOpenGuide, showToast, bindLightboxTriggers } = ctx;
-    const foodChecks = loadJson(FOOD_STATE_KEY, {});
+    const foodChecks = loadJson(FOOD_STATE_KEY, {}); // { "cityId::name": "want" | "eaten" }
 
     const allFoods = [];
     (manifest.destinations || []).forEach((d) => {
@@ -473,7 +485,12 @@
       });
     });
 
-    const fState = { city: "全部城市", bucket: "all", query: "" };
+    const fState = {
+      city: "全部城市",
+      bucket: "all", // all | want | eaten
+      query: "",
+    };
+
     const cityNames = ["全部城市", ...new Set(allFoods.map((f) => f.cityName))];
 
     function render() {
@@ -492,24 +509,24 @@
       });
 
       container.innerHTML = `
-        <section class="subapp-hero">
+        <section class="subapp-hero food-hero">
           <div>
-            <span class="subapp-domain-pill">FOOD.YUYOUJI.APP · GASTRONOMY</span>
-            <h1>寻味食志 · 跨城老店图鉴</h1>
-            <p>跨城收录已上线目的地的茶餐厅、老字号面家、烧味大排档与地方小吃，记录你的想吃清单与实测打卡。</p>
+            <span class="subapp-domain-pill">food.yuyouji.app</span>
+            <h1>瑜游记 · 中国与港澳寻味美食图鉴</h1>
+            <p>跨城聚合每日攻略中的口碑老字号、茶餐厅、面家与地道小吃；标记你的「想吃清单」与「已吃打卡」，吃遍大江南北。</p>
           </div>
           <div class="subapp-kpis">
             <div class="stat-kpi">
               <div class="stat-kpi-num">${allFoods.length}</div>
-              <div class="stat-kpi-label">收录食肆</div>
+              <div class="stat-kpi-label">已收录精选口碑店</div>
             </div>
             <div class="stat-kpi">
               <div class="stat-kpi-num">${wantCount}</div>
-              <div class="stat-kpi-label">想吃清单</div>
+              <div class="stat-kpi-label">⭐ 我的想吃清单</div>
             </div>
             <div class="stat-kpi">
               <div class="stat-kpi-num">${eatenCount}</div>
-              <div class="stat-kpi-label">已打卡尝过</div>
+              <div class="stat-kpi-label">✅ 已打卡吃过</div>
             </div>
           </div>
         </section>
@@ -526,8 +543,8 @@
           <div class="filter-row" style="margin:0;">
             ${[
               ["all", "全部"],
-              ["want", `想吃 (${wantCount})`],
-              ["eaten", `已吃 (${eatenCount})`],
+              ["want", `⭐ 想吃 (${wantCount})`],
+              ["eaten", `✅ 已吃 (${eatenCount})`],
             ]
               .map(
                 ([k, label]) =>
@@ -535,12 +552,12 @@
               )
               .join("")}
           </div>
-          <input type="search" id="foodSearchInput" class="api-input" style="max-width:240px;margin:0;" placeholder="检索店名或招牌菜…" value="${esc(fState.query)}" />
+          <input type="search" id="foodSearchInput" class="api-input" style="max-width:260px;margin:0;" placeholder="搜店名、菜品（如烧鹅、肉夹馍）…" value="${esc(fState.query)}" />
         </div>
 
         ${
           !filtered.length
-            ? `<div class="empty-live-box">当前筛选条件下暂无店铺，请切换城市或清空搜索词。</div>`
+            ? `<div class="empty-live-box">当前筛选条件下暂无店铺，试试切换城市或清空搜索词。</div>`
             : `<div class="cards-grid">
                 ${filtered
                   .map((food) => {
@@ -550,29 +567,29 @@
                     return `
                       <div class="place-card">
                         <div class="place-media">
-                          ${img ? `<img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.cityName)} · ${esc(food.name)}${food.photoCredit ? ` · ${esc(food.photoCredit)}` : ""}" />` : ""}
-                          <span class="media-badge-tl">${esc(food.cityName)} · ${esc(food.type || "食肆")}</span>
+                          ${img ? `<img class="lightbox-trigger" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(food.name)}" data-caption="${esc(food.cityName)} · ${esc(food.name)}" />` : ""}
+                          <span class="media-badge-tl">${esc(food.cityName)} · ${esc(food.type || "美食")}</span>
                           ${food.avgPrice ? `<span class="media-badge-tr">${esc(food.avgPrice)}</span>` : ""}
                         </div>
                         <div class="place-body">
                           <div class="place-head">
                             <h3>${esc(food.name)}</h3>
-                            <div class="place-sub">${esc(food.cityName)} · ${esc(food.district || "")}</div>
+                            <div class="place-sub">📍 ${esc(food.cityName)} · ${esc(food.district || "")}</div>
                           </div>
                           <div class="dish-tags">
-                            ${(food.mustOrder || []).map((d) => `<span class="dish-tag">${esc(d)}</span>`).join("")}
+                            ${(food.mustOrder || []).map((d) => `<span class="dish-tag">必点 · ${esc(d)}</span>`).join("")}
                           </div>
                           <p class="place-desc">${esc(food.description || "")}</p>
-                          ${food.localVerdict ? `<div class="verdict-box"><strong>口碑：</strong>${esc(food.localVerdict)}</div>` : ""}
-                          ${food.tip ? `<div class="tip-inline">贴士：${esc(food.tip)}</div>` : ""}
+                          ${food.localVerdict ? `<div class="verdict-box"><strong>真实口碑：</strong>${esc(food.localVerdict)}</div>` : ""}
+                          ${food.tip ? `<div class="tip-inline">💡 ${esc(food.tip)}</div>` : ""}
                           <div class="food-action-row">
                             <button class="btn ${status === "want" ? "primary" : "ghost"} btn-xs" data-fmark="${esc(food.key)}" data-fval="want">
-                              ${status === "want" ? "已在想吃" : "加入想吃"}
+                              ${status === "want" ? "⭐ 已在想吃" : "☆ 加入想吃"}
                             </button>
                             <button class="btn ${status === "eaten" ? "primary" : "ghost"} btn-xs" data-fmark="${esc(food.key)}" data-fval="eaten">
-                              ${status === "eaten" ? "已打卡" : "标记吃过"}
+                              ${status === "eaten" ? "✅ 已吃过" : "○ 打卡吃过"}
                             </button>
-                            <button class="btn ghost btn-xs" data-fgoto="${esc(food.cityId)}">${esc(food.cityName)}专题</button>
+                            <button class="btn ghost btn-xs" data-fgoto="${esc(food.cityId)}">看${esc(food.cityName)}攻略</button>
                           </div>
                           <div class="card-platform-links">
                             <a class="ext-chip-link" href="https://www.xiaohongshu.com/search_result?keyword=${q}" target="_blank" rel="noopener noreferrer">小红书 ↗</a>
@@ -581,7 +598,7 @@
                                 ? `<a class="ext-chip-link" href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(food.name)}" target="_blank" rel="noopener noreferrer">OpenRice ↗</a>`
                                 : ""
                             }
-                            <a class="ext-chip-link" href="https://www.amap.com/search?query=${q}" target="_blank" rel="noopener noreferrer">高德定位 ↗</a>
+                            <a class="ext-chip-link" href="https://www.amap.com/search?query=${q}" target="_blank" rel="noopener noreferrer">高德导航 ↗</a>
                           </div>
                         </div>
                       </div>`;
@@ -620,7 +637,7 @@
             showToast("已取消标记");
           } else {
             foodChecks[key] = val;
-            showToast(val === "want" ? "已加入想吃清单" : "已打卡吃过");
+            showToast(val === "want" ? "⭐ 已加入想吃清单" : "✅ 已打卡吃过！");
           }
           saveJson(FOOD_STATE_KEY, foodChecks);
           render();
@@ -641,26 +658,25 @@
   function defaultPackingList(region) {
     if (region === "港澳") {
       return [
-        { text: "港澳通行证与有效签注", done: false },
-        { text: "手机电子八达通 / 实体八达通", done: false },
-        { text: "HK$300–500 港币现金（老字号与小巴备用）", done: false },
-        { text: "英标三脚转换插头与充电宝", done: false },
-        { text: "跨境流量包或港澳 eSIM", done: false },
-        { text: "防滑步行鞋（中上环斜坡徒步）", done: false },
-        { text: "折叠晴雨伞与轻薄外套", done: false },
+        { text: "港澳通行证 + 确认签注在有效期内", done: false },
+        { text: "手机开通电子八达通 / 实体八达通", done: false },
+        { text: "兑换 HK$300–500 港币现金（老字号与小巴备用）", done: false },
+        { text: "英标三脚电源转换插头 + 充电宝", done: false },
+        { text: "开通跨境流量包或港澳 eSIM", done: false },
+        { text: "舒适防滑运动鞋（中上环斜坡日均两万步）", done: false },
+        { text: "折叠晴雨伞 + 薄外套（商场与地铁冷气较足）", done: false },
       ];
     }
     return [
-      { text: "居民身份证（高铁、酒店与博物馆核验）", done: false },
-      { text: "热门博物馆实名预约凭证", done: false },
-      { text: "当地地铁公交乘车码", done: false },
-      { text: "舒适步行鞋、充电宝与晴雨伞", done: false },
-      { text: "学生证或优待证件（按需）", done: false },
+      { text: "中国居民身份证（高铁、酒店与博物馆实名核验）", done: false },
+      { text: "提前预约热门博物馆门票（如陕历博、故宫等）", done: false },
+      { text: "支付宝/微信开通当地地铁公交乘车码", done: false },
+      { text: "舒适步行鞋 + 充电宝 + 折叠伞", done: false },
+      { text: "学生证 / 优待证件（部分景区享门票折扣）", done: false },
     ];
   }
 
   function renderPlanSubapp(container, ctx) {
-    cleanupMapEngines();
     const { manifest, guides, showToast } = ctx;
     const unlockedDests = (manifest.destinations || []).filter((d) => guides[d.id]);
     const savedPlans = loadJson(PLAN_STATE_KEY, {});
@@ -680,6 +696,7 @@
               time: s.time || "10:00",
               place: s.place,
               note: s.detail || "",
+              type: "路线推荐",
             }));
           });
         } else {
@@ -724,8 +741,7 @@
       const nights = Math.max(0, plan.numDays - 1);
       const hotelTotal = (Number(b.hotelPerNight) || 0) * nights;
       const foodTotal = (Number(b.foodPerDay) || 0) * plan.numDays * plan.travelers;
-      const perPersonVariable =
-        (Number(b.transport) || 0) + (Number(b.tickets) || 0) + (Number(b.localTransit) || 0) + (Number(b.shopping) || 0);
+      const perPersonVariable = (Number(b.transport) || 0) + (Number(b.tickets) || 0) + (Number(b.localTransit) || 0) + (Number(b.shopping) || 0);
       const grandTotalCny = hotelTotal + foodTotal + perPersonVariable * plan.travelers;
       const perPersonCny = Math.round(grandTotalCny / Math.max(1, plan.travelers));
       const code = g?.geo?.currencyCode || "CNY";
@@ -734,25 +750,31 @@
       box.innerHTML = `
         <div class="budget-total-row">
           <div>
-            <div class="budget-lbl">预估总预算（${plan.numDays} 天 ${nights} 晚 · ${plan.travelers} 人）</div>
+            <div class="budget-lbl">预估总花费（${plan.numDays} 天 ${nights} 晚 · ${plan.travelers} 人）</div>
             <div class="budget-big">¥${grandTotalCny.toLocaleString()} <small>CNY</small></div>
-            ${localEq ? `<div class="budget-sub">约合 ${localEq.toLocaleString()} ${esc(code)} · 实时汇率 1 ${esc(code)} ≈ ¥${liveRateCnyPerLocal}</div>` : ""}
+            ${localEq ? `<div class="budget-sub">约合 ${localEq.toLocaleString()} ${esc(code)}（实时参考汇率 1 ${esc(code)} ≈ ¥${liveRateCnyPerLocal}）</div>` : ""}
           </div>
           <div style="text-align:right;">
             <div class="budget-lbl">折合人均</div>
             <div class="budget-big" style="color:var(--jade);">¥${perPersonCny.toLocaleString()}</div>
           </div>
-        </div>`;
+        </div>
+      `;
     }
 
     function buildExportMarkdown() {
       const g = guides[selectedCityId];
       const plan = getOrInitPlan(selectedCityId);
-      const lines = [`# 瑜游记行程单 · ${g.name}（${plan.numDays} 天 · ${plan.travelers} 人）`, "", "> plan.yuyouji.app", ""];
+      const lines = [
+        `# 瑜游记行程单 · ${g.name}（${plan.numDays} 天 · ${plan.travelers} 人）`,
+        "",
+        `> 生成自 https://plan.yuyouji.app`,
+        "",
+      ];
       for (let d = 1; d <= plan.numDays; d++) {
         lines.push(`## Day ${d}`);
         const stops = plan.days[d] || [];
-        if (!stops.length) lines.push("- 自由探索");
+        if (!stops.length) lines.push("- 自由探索 / 尚未安排");
         stops.forEach((s) => lines.push(`- **${s.time}** ${s.place}${s.note ? ` — ${s.note}` : ""}`));
         lines.push("");
       }
@@ -770,24 +792,24 @@
       const donePack = (plan.packing || []).filter((p) => p.done).length;
 
       container.innerHTML = `
-        <section class="subapp-hero">
+        <section class="subapp-hero plan-hero">
           <div>
-            <span class="subapp-domain-pill">PLAN.YUYOUJI.APP · ITINERARY</span>
-            <h1>行程编排与预算台</h1>
-            <p>调用攻略库中的真实地标与食肆编排每日动线，自动关联实时汇率核算预算并支持导出打印。</p>
+            <span class="subapp-domain-pill">plan.yuyouji.app</span>
+            <h1>瑜游记 · 行程排期与预算工作台</h1>
+            <p>直接调用攻略库中的真实打卡点与地道美食排期，配套多币种实时汇率预算估算与行前清单，自动保存并支持一键导出。</p>
           </div>
           <div class="plan-top-controls">
-            <label>DESTINATION
+            <label>目的地
               <select id="planCitySelect" class="plan-select">
                 ${unlockedDests.map((d) => `<option value="${esc(d.id)}" ${d.id === selectedCityId ? "selected" : ""}>${esc(d.name)}（${esc(d.region)}）</option>`).join("")}
               </select>
             </label>
-            <label>DURATION
+            <label>天数
               <select id="planDaysSelect" class="plan-select">
                 ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === plan.numDays ? "selected" : ""}>${n} 天</option>`).join("")}
               </select>
             </label>
-            <label>TRAVELERS
+            <label>同行人数
               <select id="planTravelersSelect" class="plan-select">
                 ${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${n === plan.travelers ? "selected" : ""}>${n} 人</option>`).join("")}
               </select>
@@ -805,21 +827,23 @@
               .join("")}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn ghost btn-sm" id="copyPlanMdBtn">复制 Markdown</button>
-            <button class="btn primary btn-sm" id="printPlanBtn">导出 PDF 行程单</button>
+            <button class="btn ghost btn-sm" id="copyPlanMdBtn">📋 复制 Markdown 行程单</button>
+            <button class="btn primary btn-sm" id="printPlanBtn">🖨️ 导出 PDF 行程单</button>
           </div>
         </div>
 
         <div class="plan-grid">
+          <!-- Left: Active Day Schedule -->
           <div class="plan-card">
             <div class="plan-card-head">
-              <h3>${esc(g.name)} · Day ${activeDay} 行程单</h3>
+              <h3>📅 ${esc(g.name)} · Day ${activeDay} 行程安排</h3>
               <button class="btn ghost btn-xs" id="clearDayBtn">清空当日</button>
             </div>
+
             <div class="plan-stops-list">
               ${
                 !dayStops.length
-                  ? `<div class="empty-live-box" style="padding:20px;">当日尚未安排，可从右侧一键加入地标或食肆。</div>`
+                  ? `<div class="empty-live-box" style="padding:20px;">今天还没有安排，点击右侧打卡点/美食一键加入，或在下方手动添加。</div>`
                   : dayStops
                       .map(
                         (s, idx) => `
@@ -829,50 +853,55 @@
                         <strong>${esc(s.place)}</strong>
                         ${s.note ? `<p>${esc(s.note)}</p>` : ""}
                       </div>
-                      <button class="icon-btn" style="width:26px;height:26px;font-size:11px;" data-del-stop="${idx}" title="移除">✕</button>
+                      <button class="icon-btn" style="width:28px;height:28px;font-size:12px;" data-del-stop="${idx}" title="移除">✕</button>
                     </div>`
                       )
                       .join("")
               }
             </div>
+
             <form class="plan-add-form" id="customStopForm">
-              <input type="text" id="customStopTime" class="api-input" style="width:84px;margin:0;" value="14:00" placeholder="时间" />
-              <input type="text" id="customStopPlace" class="api-input" style="flex:1;margin:0;" placeholder="手动添加航班、酒店或自定义行程…" required />
-              <button type="submit" class="btn primary btn-sm">加入</button>
+              <input type="text" id="customStopTime" class="api-input" style="width:88px;margin:0;" value="14:00" placeholder="时间" />
+              <input type="text" id="customStopPlace" class="api-input" style="flex:1;margin:0;" placeholder="手动添加航班、酒店或自定义去处…" required />
+              <button type="submit" class="btn primary btn-sm">+ 加入</button>
             </form>
           </div>
 
+          <!-- Right: Pick from City Guide Library -->
           <div class="plan-card">
             <div class="plan-card-head">
-              <h3>从「${esc(g.name)}」攻略库快速加入 Day ${activeDay}</h3>
+              <h3>✨ 从「${esc(g.name)}」攻略库一键加入 Day ${activeDay}</h3>
             </div>
-            <div class="picker-group-label">LANDMARKS · 核心地标</div>
+            <div class="picker-group-label">📍 核心打卡点</div>
             <div class="picker-chips">
               ${(g.landmarks?.items || [])
                 .map(
                   (lm) =>
-                    `<button class="picker-chip" data-quick-add-place="${esc(lm.name)}" data-quick-add-note="${esc(lm.district || "")} · ${esc(lm.recommendedDuration || "")}">+ ${esc(lm.name)}</button>`
+                    `<button class="picker-chip" data-quick-add-place="${esc(lm.name)}" data-quick-add-note="${esc(lm.district || "")} · 建议 ${esc(lm.recommendedDuration || "")}">+ ${esc(lm.name)}</button>`
                 )
                 .join("")}
             </div>
-            <div class="picker-group-label" style="margin-top:16px;">GASTRONOMY · 地道食肆</div>
+            <div class="picker-group-label" style="margin-top:14px;">🍜 地道美食老店</div>
             <div class="picker-chips">
               ${(g.foods?.items || [])
                 .map(
                   (fd) =>
-                    `<button class="picker-chip" data-quick-add-place="${esc(fd.name)}" data-quick-add-note="${esc(fd.avgPrice || "")} · ${esc((fd.mustOrder || []).slice(0, 2).join("、"))}">+ ${esc(fd.name)}</button>`
+                    `<button class="picker-chip food" data-quick-add-place="${esc(fd.name)}" data-quick-add-note="${esc(fd.avgPrice || "")} · 必点：${esc((fd.mustOrder || []).slice(0, 2).join("、"))}">+ ${esc(fd.name)}</button>`
                 )
                 .join("")}
             </div>
           </div>
         </div>
 
+        <!-- Bottom: Budget Calculator + Packing Checklist -->
         <div class="plan-grid" style="margin-top:20px;">
           <div class="plan-card">
-            <div class="plan-card-head"><h3>多币种预算核算</h3></div>
+            <div class="plan-card-head">
+              <h3>💰 预算估算与实时汇率换算</h3>
+            </div>
             <div id="budgetSummaryCard" class="budget-summary-box"></div>
             <div class="budget-inputs-grid">
-              <label>往返大交通（元/人）<input type="number" data-budget="transport" class="api-input" value="${plan.budget.transport}" /></label>
+              <label>往返机票/高铁（元/人）<input type="number" data-budget="transport" class="api-input" value="${plan.budget.transport}" /></label>
               <label>住宿标准（元/晚）<input type="number" data-budget="hotelPerNight" class="api-input" value="${plan.budget.hotelPerNight}" /></label>
               <label>每日餐饮（元/人/天）<input type="number" data-budget="foodPerDay" class="api-input" value="${plan.budget.foodPerDay}" /></label>
               <label>门票与体验（元/人）<input type="number" data-budget="tickets" class="api-input" value="${plan.budget.tickets}" /></label>
@@ -882,7 +911,9 @@
           </div>
 
           <div class="plan-card">
-            <div class="plan-card-head"><h3>行前打包清单 (${donePack}/${(plan.packing || []).length})</h3></div>
+            <div class="plan-card-head">
+              <h3>🎒 行前打包清单（${donePack}/${(plan.packing || []).length}）</h3>
+            </div>
             <div class="packing-list">
               ${(plan.packing || [])
                 .map(
@@ -896,7 +927,7 @@
             </div>
             <form class="plan-add-form" id="addPackForm" style="margin-top:12px;">
               <input type="text" id="newPackInput" class="api-input" style="flex:1;margin:0;" placeholder="添加自定义必带物品…" required />
-              <button type="submit" class="btn ghost btn-sm">添加</button>
+              <button type="submit" class="btn ghost btn-sm">+ 添加</button>
             </form>
           </div>
         </div>
@@ -918,24 +949,29 @@
         saveJson(PLAN_STATE_KEY, savedPlans);
         updateBudgetSummary();
       });
+
       container.querySelectorAll("[data-pday]").forEach((btn) =>
         btn.addEventListener("click", () => {
           activeDay = Number(btn.dataset.pday);
           render();
         })
       );
+
       document.getElementById("clearDayBtn")?.addEventListener("click", () => {
         plan.days[activeDay] = [];
         saveJson(PLAN_STATE_KEY, savedPlans);
         render();
       });
+
       container.querySelectorAll("[data-del-stop]").forEach((btn) =>
         btn.addEventListener("click", () => {
-          (plan.days[activeDay] || []).splice(Number(btn.dataset.delStop), 1);
+          const idx = Number(btn.dataset.delStop);
+          (plan.days[activeDay] || []).splice(idx, 1);
           saveJson(PLAN_STATE_KEY, savedPlans);
           render();
         })
       );
+
       document.getElementById("customStopForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const time = document.getElementById("customStopTime").value.trim() || "12:00";
@@ -946,6 +982,7 @@
         saveJson(PLAN_STATE_KEY, savedPlans);
         render();
       });
+
       container.querySelectorAll("[data-quick-add-place]").forEach((btn) =>
         btn.addEventListener("click", () => {
           if (!plan.days[activeDay]) plan.days[activeDay] = [];
@@ -960,6 +997,7 @@
           render();
         })
       );
+
       container.querySelectorAll("[data-budget]").forEach((inp) =>
         inp.addEventListener("input", () => {
           plan.budget[inp.dataset.budget] = Number(inp.value) || 0;
@@ -967,13 +1005,16 @@
           updateBudgetSummary();
         })
       );
+
       container.querySelectorAll("[data-pack-idx]").forEach((cb) =>
         cb.addEventListener("change", () => {
-          plan.packing[Number(cb.dataset.packIdx)].done = cb.checked;
+          const idx = Number(cb.dataset.packIdx);
+          plan.packing[idx].done = cb.checked;
           saveJson(PLAN_STATE_KEY, savedPlans);
           render();
         })
       );
+
       document.getElementById("addPackForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const txt = document.getElementById("newPackInput").value.trim();
@@ -982,14 +1023,17 @@
         saveJson(PLAN_STATE_KEY, savedPlans);
         render();
       });
+
       document.getElementById("copyPlanMdBtn")?.addEventListener("click", async () => {
+        const md = buildExportMarkdown();
         try {
-          await navigator.clipboard.writeText(buildExportMarkdown());
-          showToast("已复制 Markdown 行程单");
+          await navigator.clipboard.writeText(md);
+          showToast("✅ 已复制 Markdown 行程单到剪贴板！");
         } catch {
-          showToast("请使用右侧导出 PDF");
+          showToast("复制失败，请使用右侧导出 PDF");
         }
       });
+
       document.getElementById("printPlanBtn")?.addEventListener("click", () => window.print());
 
       updateBudgetSummary();
@@ -1003,42 +1047,41 @@
   // 4. OPEN API PORTAL SUBAPP (api.yuyouji.app)
   // =========================================================================
   function renderApiSubapp(container, ctx) {
-    cleanupMapEngines();
     const { openApiModal, showToast } = ctx;
     const isApiSubdomain = window.location.hostname.toLowerCase() === "api.yuyouji.app";
     const apiBase = isApiSubdomain ? "https://api.yuyouji.app" : window.location.origin;
 
     const endpoints = [
-      { id: "status", label: "服务健康状态", path: "/api/status", publicPath: "https://api.yuyouji.app/status", desc: "返回边缘代理运行状态、开放端点列表与云端密钥就绪情况。" },
-      { id: "guides", label: "全国 32 城路线图与日志", path: "/api/guides", publicPath: "https://api.yuyouji.app/guides", desc: "返回全站路线图、经纬度坐标、上线状态与迭代日志。" },
-      { id: "hk", label: "香港完整攻略 JSON", path: "/api/guides/hong-kong", publicPath: "https://api.yuyouji.app/guides/hong-kong", desc: "结构化输出香港人文历史、9 处机位、10 家老店与 10 组口碑。" },
-      { id: "xian", label: "西安连载攻略 JSON", path: "/api/guides/xian", publicPath: "https://api.yuyouji.app/guides/xian", desc: "结构化输出西安最新攻略内容，每 5 小时自动同步。" },
-      { id: "foods", label: "跨城寻味食肆索引", path: "/api/foods", publicPath: "https://api.yuyouji.app/foods", desc: "支持 ?city=hong-kong 筛选，返回全站老字号与必点菜品。" },
-      { id: "landmarks", label: "全国打卡点与机位索引", path: "/api/landmarks", publicPath: "https://api.yuyouji.app/landmarks", desc: "支持 ?city=xian 筛选，返回全站打卡点、门票与出片机位。" },
-      { id: "weather", label: "实时气象与空气质量 AQI", path: "/api/weather?lat=22.3193&lng=114.1694", publicPath: "https://api.yuyouji.app/weather?lat=22.3193&lng=114.1694", desc: "聚合 Open-Meteo 实时天气、PM2.5/AQI、UV 与 5 日预报。" },
-      { id: "fx", label: "港澳实时汇率接口", path: "/api/fx?base=HKD&target=CNY", publicPath: "https://api.yuyouji.app/fx?base=HKD&target=CNY", desc: "实时返回 HKD / MOP ⇄ CNY 汇率。" },
+      { id: "status", label: "服务健康状态", path: "/api/status", publicPath: "https://api.yuyouji.app/status", desc: "返回边缘代理运行状态、开放接口列表与服务端密钥就绪情况。" },
+      { id: "guides", label: "全国 32 城总览与日志", path: "/api/guides", publicPath: "https://api.yuyouji.app/guides", desc: "返回全站路线图、经纬度坐标、已上线状态与每日自动更新日志。" },
+      { id: "hk", label: "香港完整攻略 JSON", path: "/api/guides/hong-kong", publicPath: "https://api.yuyouji.app/guides/hong-kong", desc: "结构化输出香港人文历史、9 处打卡机位、10 家美食与 10 组口碑。" },
+      { id: "xian", label: "西安最新攻略 JSON", path: "/api/guides/xian", publicPath: "https://api.yuyouji.app/guides/xian", desc: "结构化输出西安最新连载攻略内容，随每日 9:00 自动化实时刷新。" },
+      { id: "foods", label: "跨城寻味美食汇总", path: "/api/foods", publicPath: "https://api.yuyouji.app/foods", desc: "支持 ?city=hong-kong 筛选，返回全站老字号与必点菜品。" },
+      { id: "landmarks", label: "全国打卡点与机位汇总", path: "/api/landmarks", publicPath: "https://api.yuyouji.app/landmarks", desc: "支持 ?city=xian 筛选，返回全站打卡点、门票与出片机位。" },
+      { id: "weather", label: "实时天气与 5 日预报", path: "/api/weather?lat=22.3193&lng=114.1694", publicPath: "https://api.yuyouji.app/weather?lat=22.3193&lng=114.1694", desc: "代理 Open-Meteo 返回实时气温、未来 5 天预报与中文穿衣建议。" },
+      { id: "fx", label: "港澳实时汇率接口", path: "/api/fx?base=HKD&target=CNY", publicPath: "https://api.yuyouji.app/fx?base=HKD&target=CNY", desc: "实时返回 HKD / MOP ⇄ CNY 双源汇率，自动缓存防限流。" },
     ];
 
     container.innerHTML = `
-      <section class="subapp-hero">
+      <section class="subapp-hero api-hero">
         <div>
-          <span class="subapp-domain-pill">API.YUYOUJI.APP · EDGE GATEWAY</span>
-          <h1>开放数据接口与状态监控台</h1>
-          <p>由 Cloudflare Pages Functions 驱动的全球边缘只读 JSON 网关，支持跨域 CORS，为多级域名与未来客户端提供统一数据底座。</p>
+          <span class="subapp-domain-pill">api.yuyouji.app</span>
+          <h1>瑜游记 · 开放数据 API 网关与监控台</h1>
+          <p>为全站多级域名、未来原生 App 与微信小程序提供统一的高速边缘 JSON 接口（Cloudflare Pages Functions · 支持跨域 CORS）。</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn primary btn-sm" id="openKeyDrawerFromPortal">配置第三方 API Key</button>
-          <button class="btn ghost btn-sm" id="runQuickHealthBtn">测试核心端点</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn primary" id="openKeyDrawerFromPortal">🔑 配置高德 / Google / TripAdvisor Key</button>
+          <button class="btn ghost" style="background:rgba(255,253,248,.12);color:#fffdf8;border-color:rgba(255,253,248,.28);" id="runQuickHealthBtn">⚡ 测试核心接口</button>
         </div>
       </section>
 
       <section class="guide-section">
         <div class="section-header">
           <div>
-            <div class="section-kicker">OPEN REST ENDPOINTS</div>
-            <h2>开放端点与在线试调</h2>
+            <div class="section-kicker">INTERACTIVE ENDPOINTS</div>
+            <h2>开放接口列表与在线试调</h2>
           </div>
-          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">BASE: ${esc(apiBase)}</span>
+          <span style="font-size:12.5px;color:var(--ink-muted);">Base URL: <code>${esc(apiBase)}</code></span>
         </div>
 
         <div class="api-endpoints-list">
@@ -1054,7 +1097,7 @@
                 </div>
                 <div style="display:flex;gap:6px;">
                   <button class="btn ghost btn-xs" data-copy-ep="${esc(ep.publicPath)}">复制</button>
-                  <button class="btn primary btn-xs" data-try-ep="${esc(ep.id)}" data-try-path="${esc(ep.path)}">试调</button>
+                  <button class="btn primary btn-xs" data-try-ep="${esc(ep.id)}" data-try-path="${esc(ep.path)}">▶ 试调</button>
                 </div>
               </div>
               <p class="endpoint-desc">${esc(ep.desc)}</p>
@@ -1072,16 +1115,16 @@
       const out = document.getElementById(`ep-out-${id}`);
       if (!out) return;
       out.hidden = false;
-      out.textContent = "Requesting edge endpoint…";
+      out.textContent = "正在请求边缘接口…";
       const t0 = performance.now();
       try {
         const res = await fetch(path);
         const data = await res.json();
         const ms = Math.round(performance.now() - t0);
         const pretty = JSON.stringify(data, null, 2);
-        out.textContent = `// HTTP ${res.status} · ${ms}ms\n${pretty.slice(0, 1600)}${pretty.length > 1600 ? "\n... (truncated)" : ""}`;
+        out.textContent = `// HTTP ${res.status} · ${ms}ms\n${pretty.slice(0, 1600)}${pretty.length > 1600 ? "\n... (已截断预览，完整 JSON 请直接访问接口 URL)" : ""}`;
       } catch (err) {
-        out.textContent = `// Request failed: ${err.message}`;
+        out.textContent = `// 请求失败：${err.message}\n// 提示：直接双击 file:// 打开时无 /api 路由，请通过 https://api.yuyouji.app 或 ./start.sh 访问`;
       }
     }
 
@@ -1092,7 +1135,7 @@
       btn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(btn.dataset.copyEp);
-          showToast("已复制端点 URL");
+          showToast("已复制接口地址");
         } catch {
           showToast(btn.dataset.copyEp);
         }
@@ -1105,10 +1148,10 @@
   }
 
   window.TravelSubapps = {
-    cleanupMapEngines,
     renderMapSubapp,
     renderFoodSubapp,
     renderPlanSubapp,
     renderApiSubapp,
+    cleanupMapEngines,
   };
 })();
