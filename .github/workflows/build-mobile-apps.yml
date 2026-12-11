@@ -225,21 +225,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          BUILT_AT=$(python3 -c 'import json; m=json.load(open("data/manifest.json")); s=m["stats"]; print(f"{s[\"builtAt\"]} · 已完结 {s[\"completedCount\"]} 城 / 地标 {s[\"totalLandmarks\"]} / 美食 {s[\"totalFoods\"]}")')
-          NOTES="## 瑜游记 · 山海行纪 最新移动端安装包
-
-- **构建内容**：${BUILT_AT}（含 NASA 3D 卫星地球、单城 3D 标志地标微缩馆、交互式路线动线地图与全量本地实景摄影）
-- **后续自动更新**：已安装的 App 每次联网打开都会自动从 \`https://yuyouji.app\` 热更新最新 5 小时新增城市与攻略，无需频繁重装；每次主站大更新时此处安装包也会同步自动重打。
-
-### 下载说明
-- **Android 手机**：下载 \`YuYouJi-Android.apk\` 直接点击安装即可。
-- **iPhone / iPad（自签侧载，无需 Xcode）**：下载 \`YuYouJi-iOS-Unsigned.ipa\`，用 **AltStore / SideStore / Sideloadly / 爱思助手** 签名安装到苹果设备；或直接用 Safari 打开 \`https://yuyouji.app\` 点「分享 → 添加到主屏幕」即可免签体验全屏版。
-- **iOS 开发者上架 / TestFlight**：下载 \`YuYouJi-iOS-XcodeProject.zip\`，在 Xcode 中打开签名即可上传。"
+          BUILT_AT=$(python3 -c 'import json; m=json.load(open("data/manifest.json")); s=m["stats"]; print(s["builtAt"], "· 已完结", s["completedCount"], "城 / 地标", s["totalLandmarks"], "/ 美食", s["totalFoods"])')
+          {
+            echo "## 瑜游记 · 山海行纪 最新移动端安装包"
+            echo ""
+            echo "- **构建内容**：${BUILT_AT}（含 NASA 3D 卫星地球、单城 3D 标志地标微缩馆、交互式路线动线地图与全量本地实景摄影）"
+            echo "- **后续自动更新**：已安装的 App 每次联网打开都会自动从 https://yuyouji.app 热更新最新 5 小时新增城市与攻略，无需频繁重装；每次主站大更新时此处安装包也会同步自动重打。"
+            echo ""
+            echo "### 下载说明"
+            echo "- **Android 手机**：下载 \`YuYouJi-Android.apk\` 直接点击安装即可。"
+            echo "- **iPhone / iPad（自签侧载，无需 Xcode）**：下载 \`YuYouJi-iOS-Unsigned.ipa\`，用 **AltStore / SideStore / Sideloadly / 爱思助手** 签名安装到苹果设备；或直接用 Safari 打开 https://yuyouji.app 点「分享 → 添加到主屏幕」即可免签体验全屏版。"
+            echo "- **iOS 开发者上架 / TestFlight**：下载 \`YuYouJi-iOS-XcodeProject.zip\`，在 Xcode 中打开签名即可上传。"
+          } > release_notes.md
           if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --title "瑜游记 App 最新版（Android APK + iOS IPA）" --notes "$NOTES"
+            gh release edit latest --title "瑜游记 App 最新版（Android APK + iOS IPA）" --notes-file release_notes.md
             gh release upload latest release-assets/YuYouJi-Android.apk release-assets/YuYouJi-iOS-Unsigned.ipa release-assets/YuYouJi-iOS-XcodeProject.zip --clobber
           else
             gh release create latest release-assets/YuYouJi-Android.apk release-assets/YuYouJi-iOS-Unsigned.ipa release-assets/YuYouJi-iOS-XcodeProject.zip \
               --title "瑜游记 App 最新版（Android APK + iOS IPA）" \
-              --notes "$NOTES"
+              --notes-file release_notes.md
           fi
