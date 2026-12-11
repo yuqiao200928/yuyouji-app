@@ -341,22 +341,22 @@
       let x = 96, y = 1058;
       ctx.font = '24px "PingFang SC", sans-serif';
       visitedCities.slice(0, 20).forEach((d) => {
-        const label = `👣 ${d.name}`;
-        const w = ctx.measureText(label).width + 36;
+        const label = d.name;
+        const w = ctx.measureText(label).width + 38;
         if (x + w > 980) {
           x = 96;
-          y += 58;
+          y += 56;
         }
         if (y > 1250) return;
-        ctx.fillStyle = "#FAF2E2";
-        roundRect(ctx, x, y, w, 44, 22);
+        ctx.fillStyle = "#FAF8F3";
+        roundRect(ctx, x, y, w, 42, 4);
         ctx.fill();
-        ctx.strokeStyle = "#D8B372";
+        ctx.strokeStyle = "#A63426";
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.fillStyle = "#6B450D";
-        ctx.fillText(label, x + 18, y + 30);
-        x += w + 14;
+        ctx.fillStyle = "#161412";
+        ctx.fillText(label, x + 19, y + 29);
+        x += w + 12;
       });
     }
 
@@ -437,7 +437,7 @@
         const w = await window.TravelApiConnectors.fetchWeather(d.geo.lat, d.geo.lng);
         if (w && document.getElementById(`pk-weather-${idx}`)) {
           const aq = w.airQuality ? ` · AQI ${w.airQuality.aqi}(${w.airQuality.level})` : "";
-          document.getElementById(`pk-weather-${idx}`).textContent = `${w.current.icon} ${w.current.temp}°C ${w.current.label}${aq}`;
+          document.getElementById(`pk-weather-${idx}`).textContent = `${w.current.temp}°C ${w.current.label}${aq}`;
         }
       });
     }
@@ -454,25 +454,24 @@
 
       mountEl.innerHTML = `
         <div class="interactive-duo-grid">
-          <!-- 1. Smart Destination Matchmaker + Lucky Spin -->
           <div class="interactive-panel">
             <div class="interactive-panel-head">
               <div>
-                <span class="section-kicker">INTERACTIVE MATCHMAKER</span>
-                <h3>🎯 下一站去哪？智能选城与盲盒摇一站</h3>
+                <span class="section-kicker">DESTINATION MATCHMAKER</span>
+                <h3>下一站去哪 · 灵感匹配</h3>
               </div>
-              <button class="btn primary btn-sm" id="luckySpinBtn">🎲 盲盒摇一站</button>
+              <button class="btn primary btn-sm" id="luckySpinBtn">随机摇一站</button>
             </div>
 
             <div class="matcher-controls">
               <div class="matcher-row">
-                <span class="matcher-label">想看什么氛围：</span>
+                <span class="matcher-label">氛围倾向</span>
                 ${[
-                  ["history", "🏛️ 人文历史"],
-                  ["food", "🍜 碳水美食"],
-                  ["city", "🌃 摩登夜景"],
-                  ["nature", "🏔️ 山海慢游"],
-                  ["town", "🏮 古镇发呆"],
+                  ["history", "人文历史"],
+                  ["food", "碳水寻味"],
+                  ["city", "摩登夜景"],
+                  ["nature", "山海慢游"],
+                  ["town", "古镇静游"],
                 ]
                   .map(
                     ([k, lbl]) =>
@@ -481,11 +480,11 @@
                   .join("")}
               </div>
               <div class="matcher-row">
-                <span class="matcher-label">假期时长：</span>
+                <span class="matcher-label">假期时长</span>
                 ${[
-                  ["1-2", "周末 1–2 天"],
-                  ["3-4", "小长假 3–4 天"],
-                  ["5+", "深度 5 天+"],
+                  ["1-2", "1–2 天"],
+                  ["3-4", "3–4 天"],
+                  ["5+", "5 天以上"],
                 ]
                   .map(
                     ([k, lbl]) =>
@@ -502,8 +501,8 @@
             ${
               mState.luckyPick
                 ? `<div class="lucky-result-banner">
-                    <div>🎲 <strong>盲盒摇中：${esc(mState.luckyPick.name)}</strong>（${esc(mState.luckyPick.region)} · ${esc(mState.luckyPick.tagline)}）</div>
-                    <button class="btn primary btn-xs" data-match-go="${esc(mState.luckyPick.id)}">立刻查看 →</button>
+                    <div>随机推荐：<strong>${esc(mState.luckyPick.name)}</strong>（${esc(mState.luckyPick.region)} · ${esc(mState.luckyPick.tagline)}）</div>
+                    <button class="btn primary btn-xs" data-match-go="${esc(mState.luckyPick.id)}">前往查看 →</button>
                   </div>`
                 : ""
             }
@@ -513,28 +512,27 @@
                 .map(
                   ({ dest, score }, i) => `
                 <div class="match-row">
-                  <div class="match-rank">#${i + 1}</div>
+                  <div class="match-rank">0${i + 1}</div>
                   <div class="match-info">
                     <div class="match-title">
                       <strong>${esc(dest.name)}</strong>
                       <span class="dest-region-tag">${esc(dest.region)}</span>
-                      <span class="match-score">契合度 ${score}%</span>
+                      <span class="match-score">${score}% MATCH</span>
                     </div>
                     <div class="match-tag">${esc(dest.tagline)}</div>
                   </div>
-                  <button class="btn ghost btn-xs" data-match-go="${esc(dest.id)}">${guides[dest.id] ? "读攻略" : "看蓝图"}</button>
+                  <button class="btn ghost btn-xs" data-match-go="${esc(dest.id)}">${guides[dest.id] ? "读行纪" : "看蓝图"}</button>
                 </div>`
                 )
                 .join("")}
             </div>
           </div>
 
-          <!-- 2. City vs City Live PK -->
           <div class="interactive-panel">
             <div class="interactive-panel-head">
               <div>
-                <span class="section-kicker">LIVE CITY VS CITY</span>
-                <h3>⚔️ 双城实时 PK 对比器</h3>
+                <span class="section-kicker">CITY COMPARISON</span>
+                <h3>双城实时对比</h3>
               </div>
             </div>
 
@@ -553,32 +551,31 @@
               </div>
 
               <div class="pk-table">
-                <div class="pk-row"><span>实时天气 / 空气</span><strong id="pk-weather-0">加载中…</strong><strong id="pk-weather-1">加载中…</strong></div>
-                <div class="pk-row"><span>连载进度</span><span>${leftG.status === "completed" ? "✅ 已完结" : `✍️ ${leftG.currentStage}/${leftG.totalStages}`}</span><span>${rightG.status === "completed" ? "✅ 已完结" : `✍️ ${rightG.currentStage}/${rightG.totalStages}`}</span></div>
-                <div class="pk-row"><span>参考日均预算</span><span>${esc((leftG.quickFacts?.budgetPerDay || "").split("（")[0])}</span><span>${esc((rightG.quickFacts?.budgetPerDay || "").split("（")[0])}</span></div>
-                <div class="pk-row"><span>核心打卡点</span><strong>${(leftG.landmarks?.items || []).length} 处</strong><strong>${(rightG.landmarks?.items || []).length} 处</strong></div>
-                <div class="pk-row"><span>地道美食老店</span><strong>${(leftG.foods?.items || []).length} 家</strong><strong>${(rightG.foods?.items || []).length} 家</strong></div>
-                <div class="pk-row"><span>多平台真实口碑</span><strong>${(leftG.reviews?.items || []).length} 组</strong><strong>${(rightG.reviews?.items || []).length} 组</strong></div>
+                <div class="pk-row"><span>实时气象</span><strong id="pk-weather-0">加载中…</strong><strong id="pk-weather-1">加载中…</strong></div>
+                <div class="pk-row"><span>连载进度</span><span>${leftG.status === "completed" ? "已完结" : `连载 ${leftG.currentStage}/${leftG.totalStages}`}</span><span>${rightG.status === "completed" ? "已完结" : `连载 ${rightG.currentStage}/${rightG.totalStages}`}</span></div>
+                <div class="pk-row"><span>日均预算</span><span>${esc((leftG.quickFacts?.budgetPerDay || "").split("（")[0])}</span><span>${esc((rightG.quickFacts?.budgetPerDay || "").split("（")[0])}</span></div>
+                <div class="pk-row"><span>核心地标</span><strong>${(leftG.landmarks?.items || []).length} 处</strong><strong>${(rightG.landmarks?.items || []).length} 处</strong></div>
+                <div class="pk-row"><span>地道食肆</span><strong>${(leftG.foods?.items || []).length} 家</strong><strong>${(rightG.foods?.items || []).length} 家</strong></div>
+                <div class="pk-row"><span>真实口碑</span><strong>${(leftG.reviews?.items || []).length} 组</strong><strong>${(rightG.reviews?.items || []).length} 组</strong></div>
                 <div class="pk-row"><span>最佳季节</span><span>${esc((leftG.quickFacts?.bestSeason || "").split("（")[0])}</span><span>${esc((rightG.quickFacts?.bestSeason || "").split("（")[0])}</span></div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-                <button class="btn ghost btn-sm" data-match-go="${esc(leftG.id)}">打开 ${esc(leftG.name)} →</button>
-                <button class="btn ghost btn-sm" data-match-go="${esc(rightG.id)}">打开 ${esc(rightG.name)} →</button>
+                <button class="btn ghost btn-sm" data-match-go="${esc(leftG.id)}">阅读 ${esc(leftG.name)}</button>
+                <button class="btn ghost btn-sm" data-match-go="${esc(rightG.id)}">阅读 ${esc(rightG.name)}</button>
               </div>`
             }
           </div>
         </div>
 
-        <!-- 3. Portable Personal Data Backup Bar -->
         <div class="backup-bar">
           <div>
-            <strong>💾 个人旅行资产同步（收藏、足迹、想吃清单、行程与自写点评）</strong>
-            <div style="font-size:12px;color:var(--ink-muted);">支持一键导出 JSON 文件，在 iPhone 和电脑之间随时无损迁移你的旅行记录。</div>
+            <strong>个人旅行数据备份与迁移</strong>
+            <div style="font-size:12px;color:var(--ink-muted);">导出或恢复你的收藏、足迹点亮、想吃清单、排期行程与个人实测点评（JSON 格式）。</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn ghost btn-sm" id="exportPersonalDataBtn">📤 导出备份 JSON</button>
+            <button class="btn ghost btn-sm" id="exportPersonalDataBtn">导出备份 JSON</button>
             <label class="btn ghost btn-sm" style="cursor:pointer;">
-              📥 导入恢复
+              导入恢复
               <input type="file" id="importPersonalDataInput" accept="application/json" hidden />
             </label>
           </div>
@@ -604,7 +601,7 @@
       document.getElementById("luckySpinBtn")?.addEventListener("click", () => {
         const list = mState.onlyUnlocked ? unlocked : destinations;
         mState.luckyPick = list[Math.floor(Math.random() * list.length)];
-        showToast(`🎲 盲盒摇中：${mState.luckyPick.name}！`);
+        showToast(`随机推荐：${mState.luckyPick.name}`);
         render();
       });
       mountEl.querySelectorAll("[data-match-go]").forEach((btn) =>
@@ -620,13 +617,13 @@
       });
       document.getElementById("exportPersonalDataBtn")?.addEventListener("click", () => {
         exportUserDataJson();
-        showToast("✅ 已导出个人旅行数据备份 JSON");
+        showToast("已导出个人旅行数据备份 JSON");
       });
       document.getElementById("importPersonalDataInput")?.addEventListener("change", (e) => {
         const f = e.target.files?.[0];
         if (!f) return;
         importUserDataJson(f, (ok, count) => {
-          showToast(ok ? `✅ 成功恢复 ${count} 项旅行数据，正在刷新…` : "⚠️ 备份文件格式无效");
+          showToast(ok ? `已恢复 ${count} 项旅行数据，正在刷新…` : "备份文件格式无效");
           if (ok) setTimeout(() => window.location.reload(), 800);
         });
       });
