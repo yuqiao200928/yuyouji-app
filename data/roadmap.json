@@ -97,10 +97,10 @@
       "province": "四川省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "茶馆竹椅、古蜀文明与沸腾红油的安逸之城",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-13",
       "geo": {
         "lat": 30.5728,
         "lng": 104.0668,

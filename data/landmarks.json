@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-12 21:24",
-  "count": 36,
+  "builtAt": "2026-12-13 01:28",
+  "count": 40,
   "items": [
     {
       "cityId": "hong-kong",
@@ -901,6 +901,106 @@
       "amapCity": "澳门",
       "wikiTitle": "澳門旅遊塔",
       "photoCredit": "实景摄影 · Jayden Chao (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "chengdu",
+      "cityName": "成都",
+      "region": "西南",
+      "cityGeo": {
+        "lat": 30.5728,
+        "lng": 104.0668,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "CNY"
+      },
+      "name": "成都大熊猫繁育研究基地",
+      "district": "成华区 · 北郊斧头山（南门 / 西门双入口）",
+      "category": "自然生态地标",
+      "rating": 4.9,
+      "recommendedDuration": "3.5–4.5 小时",
+      "ticketInfo": "全价票 ¥55 / 人、学生半价 ¥27 / 人，60 岁以上老人与 6 岁/1.3 米以下儿童免票；全面实行全网实名分时段预约（上午场/下午场以 12:00 为界），现场不售票。夏令（3–10 月）07:30–18:00，冬令（11–2 月）08:00–17:30",
+      "bestTime": "务必赶早上 07:30–09:00 第一波入园！熊猫上午吃竹子、爬树最活跃，午后气温升高大多进室内睡觉",
+      "photoSpot": "① 月亮产房与太阳产房室外活动区拍幼年熊猫攀爬；② 幼年大熊猫别墅（6 号别墅排队看“和花/花花”请做好 1 小时以上预期或选西区新区分流）；③ 新扩建西区高空栈道与熊猫塔俯瞰翠竹山谷。",
+      "description": "全球最知名的非盈利大熊猫繁育科研机构之一。园区绿竹成海，现分为老园区（南大门进，距太阳/月亮产房及热门“花花”所在的 6 号别墅最近）与新扩建西区（西大门进，视野开阔人少，含熊猫塔，与南区之间有观光车衔接）。",
+      "image": "assets/images/real/chengdu-panda.jpg",
+      "amapKeyword": "成都大熊猫繁育研究基地 南大门",
+      "amapCity": "成都",
+      "wikiTitle": "成都大熊猫繁育研究基地",
+      "photoCredit": "实景摄影 · CEphoto, Uwe Aranas (CC BY-SA 3.0)"
+    },
+    {
+      "cityId": "chengdu",
+      "cityName": "成都",
+      "region": "西南",
+      "cityGeo": {
+        "lat": 30.5728,
+        "lng": 104.0668,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "CNY"
+      },
+      "name": "成都武侯祠博物馆 & 锦里古街",
+      "district": "武侯区 · 武侯祠大街",
+      "category": "人文古迹",
+      "rating": 4.8,
+      "recommendedDuration": "2.5–3 小时（武侯祠 + 锦里连逛）",
+      "ticketInfo": "武侯祠文物区全价票 ¥50 / 人、学生半价 ¥25 / 人（60 岁以上及 6 岁以下免票），需提前在官方公众号实名预约，开放时间 09:00–18:00（17:00 停止入馆）；紧邻的锦里古街全天免费免预约",
+      "bestTime": "上午 09:00 开园入武侯祠避开旅行团；或下午 15:30 逛武侯祠、18:00 左右出西门无缝进入锦里看千盏红灯笼亮灯",
+      "photoSpot": "① 武侯祠经典“红墙竹影”夹道（串联惠陵与三义庙的弧形红墙，上午 09:00 或傍晚斜光最干净）；② 锦里入口大牌坊与戏台莲花池夜景倒影。",
+      "description": "中国唯一一座君臣合祀祠庙，最负盛名的三国圣地，由汉昭烈庙、惠陵、武侯祠、三义庙及园林区组成，杜甫“丞相祠堂何处寻，锦官城外柏森森”即咏此处。一墙之隔的锦里古街则是清末民初川西古街风貌，夜景极佳但不建议正餐消费。",
+      "image": "assets/images/real/chengdu-wuhou.jpg",
+      "amapKeyword": "成都武侯祠博物馆",
+      "amapCity": "成都",
+      "wikiTitle": "成都武侯祠",
+      "photoCredit": "实景摄影 · Daderot (CC0)"
+    },
+    {
+      "cityId": "chengdu",
+      "cityName": "成都",
+      "region": "西南",
+      "cityGeo": {
+        "lat": 30.5728,
+        "lng": 104.0668,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "CNY"
+      },
+      "name": "成都杜甫草堂博物馆",
+      "district": "青羊区 · 浣花溪畔青华路",
+      "category": "人文园林",
+      "rating": 4.8,
+      "recommendedDuration": "2–2.5 小时",
+      "ticketInfo": "成人票 ¥50 / 人、学生半价 ¥25 / 人（60 岁以上老人与 6 岁/1.3 米以下儿童免票），官方微信可提前 14 天预约；常规开放 09:00–18:00（17:00 停入，节假日旺季常延时至 08:30–18:30）",
+      "bestTime": "上午 09:00–11:00 或阴雨细雨天（“晓看红湿处”的雨中楠木林与青苔茅屋最见诗圣风骨）",
+      "photoSpot": "① 复建唐代茅屋故居与柴门溪桥（顺光拍摄竹林掩映的茅草屋顶）；② “花径”红墙夹道（比武侯祠人更少、纵深感极好）；③ 大雅堂与工部祠古树光影。",
+      "description": "唐代大诗人杜甫流寓成都时修筑并居住近四年的故居遗址，《茅屋为秋风所破歌》《春夜喜雨》等传世绝唱皆诞生于此。全园亭台溪桥、梅园翠竹幽静深邃，堪称闹市之中最具文人清气的古典园林。",
+      "image": "assets/images/real/chengdu-dufu.jpg",
+      "amapKeyword": "成都杜甫草堂博物馆",
+      "amapCity": "成都",
+      "wikiTitle": "杜甫草堂",
+      "photoCredit": "实景摄影 · Kcx36 (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "chengdu",
+      "cityName": "成都",
+      "region": "西南",
+      "cityGeo": {
+        "lat": 30.5728,
+        "lng": 104.0668,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "CNY"
+      },
+      "name": "宽窄巷子历史文化街区（及邻接奎星楼街）",
+      "district": "青羊区 · 长顺街",
+      "category": "历史街区",
+      "rating": 4.4,
+      "recommendedDuration": "1–1.5 小时（只逛拍，用餐去隔壁小巷）",
+      "ticketInfo": "街区全天免费开放免门票；地铁 4 号线【宽窄巷子站】B 口直达",
+      "bestTime": "清晨 08:00–09:30（人最少、可从容看清代青砖院门雕花与栓马石）或傍晚 18:30–20:00 看华灯初上",
+      "photoSpot": "① 井巷子青砖文化墙与浮雕老成都街景；② 宽巷子川西门头“栓马石”与竹叶窗影；③ 拍完后步行 5 分钟至奎星楼街/泡桐树街拍文艺涂鸦墙与地道小馆烟火。",
+      "description": "清代康熙年间八旗驻防成都所建“少城”的遗存胡同，由宽巷子、窄巷子、井巷子三条平行老街组成，保留了北方胡同肌理与川西青砖四合院建筑。如今主街商业化程度较高，建议以欣赏建筑与拍照为主，把胃口留给一街之隔的奎星楼街与吉祥街。",
+      "image": "assets/images/real/chengdu-kuanzhai.jpg",
+      "amapKeyword": "宽窄巷子 成都",
+      "amapCity": "成都",
+      "wikiTitle": "宽窄巷子",
+      "photoCredit": "实景摄影 · AlexHe34 (CC BY-SA 3.0)"
     }
   ]
 }

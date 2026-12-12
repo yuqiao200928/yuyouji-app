@@ -18,15 +18,15 @@
   ],
   "stats": {
     "totalPlanned": 32,
-    "unlockedCount": 4,
+    "unlockedCount": 5,
     "completedCount": 4,
-    "inProgressCount": 0,
-    "plannedCount": 28,
-    "totalLandmarks": 36,
-    "totalFoods": 36,
-    "totalReviews": 37,
-    "totalUpdates": 10,
-    "builtAt": "2026-12-12 21:24"
+    "inProgressCount": 1,
+    "plannedCount": 27,
+    "totalLandmarks": 40,
+    "totalFoods": 40,
+    "totalReviews": 42,
+    "totalUpdates": 11,
+    "builtAt": "2026-12-13 01:28"
   },
   "destinations": [
     {
@@ -109,10 +109,10 @@
       "province": "四川省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "茶馆竹椅、古蜀文明与沸腾红油的安逸之城",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-13",
       "geo": {
         "lat": 30.5728,
         "lng": 104.0668,
@@ -607,6 +607,22 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-13 01:25（凌晨 00:00 轮次 · 深度连载 1/3）",
+      "cityId": "chengdu",
+      "cityName": "成都",
+      "region": "西南",
+      "stage": "第 1/3 天 · 城市名片、古蜀三千年文脉与先导体验",
+      "mode": "multi-day",
+      "summary": "开启西南开篇 NO.05【成都】Stage 1/3 深度连载：系统梳理古蜀宝墩—三星堆—金沙太阳神鸟、张若筑城与李冰父子修筑都江堰“天府之国”、蜀汉锦官城、唐宋“扬一益二”与世界首张纸币“交子”、湖广填四川与抗战大后方至今日公园城市 6 节点历史轴、四大文化密码（太阳神鸟、都江堰无坝治水、茶馆竹椅采耳、川剧与红油江湖）与四大核心片区格局；上线最新天府机场 18 号线 / 双流 19 号线跨场轨道与熊猫基地 3 号线接驳（408/409 微巴）贴士、4 处先导地标（大熊猫基地、武侯祠与锦里、杜甫草堂、宽窄巷子）、4 类先导地道风味（社区牛油老火锅、玉林串串与钵钵鸡、老字号钟水饺、铜锅现烤蛋烘糕）、1 条 5 站带精准经纬度的古蜀诗意先导漫游线与 5 组多平台真实口碑（知乎、小红书、大众点评、马蜂窝）；全量从 Wikimedia Commons 抓取核验 13 张独立高清实景摄影并署名。下一轮 5 小时定时任务将推进成都 Stage 2/3。",
+      "addedSections": [
+        "古蜀至公园城市 6 节点历史脉络、四大文化密码与四大核心片区解析",
+        "4 处先导地标（含 2025/2026 分时段预约及最新开放规则）+ 4 类代表风味（13 张独立真实实景摄影）",
+        "5 站带坐标互动先导路线（金沙遗址 → 杜甫草堂 → 人民公园鹤鸣茶社 → 宽窄/奎星楼 → 武侯祠/锦里）",
+        "5 条双机场 18/19 号线、熊猫基地微巴接驳与景区防坑贴士 + 5 组多平台真实口碑",
+        "10 组精准中文维基百科与 Wikimedia Commons 词条 + Google/TripAdvisor 外部检索配置"
+      ]
+    },
     {
       "date": "2026-12-12 21:25（夜间 20:00 补跑轮次 · 深度完结）",
       "cityId": "macau",
