@@ -70,6 +70,17 @@
         ],
       };
     }
+    if (cityId === "macau") {
+      return {
+        title: "澳门 · 大三巴牌坊与东望洋灯塔微缩馆",
+        subtitle: "五层巴洛克花岗岩立面与石阶 · 葡式波浪碎石广场 · 恋爱巷粉彩骑楼 · 东望洋灯塔旋转光束",
+        presets: [
+          { id: "overview", label: "世遗全景", theta: 0.52, phi: 1.0, dist: 15.2, target: [0, 1.6, 0.1] },
+          { id: "stpauls", label: "大三巴牌坊", theta: 0.12, phi: 1.06, dist: 9.6, target: [-1.15, 2.25, -0.55] },
+          { id: "guia", label: "东望洋灯塔", theta: -0.42, phi: 1.04, dist: 9.8, target: [2.25, 2.15, -0.75] },
+        ],
+      };
+    }
     return {
       title: `${cityName || "山海"} · 东方山水亭台等高线微缩沙盘`,
       subtitle: "层叠山水地形浮雕 · 溪流水脉 · 八角重檐观景亭 · 石拱桥建筑白模",
@@ -757,7 +768,192 @@
   }
 
   // =========================================================================
-  // MODEL 4: UNIVERSAL ORIENTAL PAVILION & MOUNTAIN CONTOUR DIORAMA (FUTURE CITIES)
+  // MODEL 4: MACAU — RUINS OF ST. PAUL'S, PORTUGUESE SQUARE & GUIA LIGHTHOUSE
+  // =========================================================================
+  function buildMacauDiorama(root, THREE, matReg) {
+    const animators = [];
+    const labels = [];
+
+    const plinthMat = matReg.reg({
+      editorial: { color: 0x3b312a, roughness: 0.8 },
+      night: { color: 0x161922, roughness: 0.84 },
+      plaster: { color: 0xd8d1c5, roughness: 0.9 },
+    });
+    const plazaMat = matReg.reg({
+      editorial: { color: 0xebe4d6, roughness: 0.86 },
+      night: { color: 0x262c38, roughness: 0.86 },
+      plaster: { color: 0xf4efe6, roughness: 0.92 },
+    });
+    const waveTileMat = matReg.reg({
+      editorial: { color: 0x454a54, roughness: 0.82 },
+      night: { color: 0x151922, roughness: 0.85 },
+      plaster: { color: 0xd9d2c7, roughness: 0.9 },
+    });
+    const graniteMat = matReg.reg({
+      editorial: { color: 0xc9b89c, roughness: 0.72 },
+      night: { color: 0x9e8c72, roughness: 0.68, emissive: 0x4a3418, emissiveIntensity: 0.42 },
+      plaster: { color: 0xeee8dd, roughness: 0.9 },
+    });
+    const darkArchMat = matReg.reg({
+      editorial: { color: 0x3b352e, roughness: 0.85 },
+      night: { color: 0x181514, roughness: 0.8 },
+      plaster: { color: 0xc5bdb0, roughness: 0.9 },
+    });
+    const ochreMat = matReg.reg({
+      editorial: { color: 0xe6be68, roughness: 0.76 },
+      night: { color: 0x8c703b, roughness: 0.74 },
+      plaster: { color: 0xf2ece1, roughness: 0.9 },
+    });
+    const mintMat = matReg.reg({
+      editorial: { color: 0x7cb8a4, roughness: 0.76 },
+      night: { color: 0x335c54, roughness: 0.78 },
+      plaster: { color: 0xe9e4da, roughness: 0.9 },
+    });
+    const hillMat = matReg.reg({
+      editorial: { color: 0x62856d, roughness: 0.88 },
+      night: { color: 0x1d342c, roughness: 0.9 },
+      plaster: { color: 0xe4ddd0, roughness: 0.92 },
+    });
+    const whiteMat = matReg.reg({
+      editorial: { color: 0xf9f6ef, roughness: 0.74 },
+      night: { color: 0xc5cedb, roughness: 0.7 },
+      plaster: { color: 0xfaf7f0, roughness: 0.9 },
+    });
+    const terraMat = matReg.reg({
+      editorial: { color: 0xb84635, roughness: 0.66 },
+      night: { color: 0x943628, roughness: 0.68 },
+      plaster: { color: 0xd2cabd, roughness: 0.9 },
+    });
+    const beaconMat = matReg.reg({
+      editorial: { color: 0xffd275, roughness: 0.25, emissive: 0xffb830, emissiveIntensity: 0.9 },
+      night: { color: 0xffe49e, roughness: 0.15, emissive: 0xffbf38, emissiveIntensity: 2.6 },
+      plaster: { color: 0xede6d9, roughness: 0.9 },
+    });
+    const beamMat = matReg.reg({
+      editorial: { color: 0xffe7a8, roughness: 0.3, emissive: 0xffcf60, emissiveIntensity: 0.5, opacity: 0.14 },
+      night: { color: 0xffe9a6, roughness: 0.2, emissive: 0xffc84a, emissiveIntensity: 1.4, opacity: 0.34 },
+      plaster: { color: 0xffffff, roughness: 0.5, opacity: 0.08 },
+      transparent: true,
+    });
+
+    // Plinth & Portuguese calcada mosaic square
+    addBox(root, THREE, 10.6, 0.42, 7.6, plinthMat, 0, -0.21, 0, false);
+    addBox(root, THREE, 10.1, 0.16, 7.1, plazaMat, 0, 0.06, 0, false);
+
+    // Wavy Portuguese mosaic bands across foreground square
+    for (let row = 0; row < 5; row++) {
+      const rz = 1.15 + row * 0.44;
+      for (let seg = -4; seg <= 4; seg++) {
+        const sx = seg * 0.95;
+        const waveZ = rz + Math.sin(seg * 0.9 + row * 0.6) * 0.12;
+        addBox(root, THREE, 0.72, 0.025, 0.14, waveTileMat, sx, 0.15, waveZ, false);
+      }
+    }
+
+    // Grand stepped staircase & Ruins of St. Paul's Baroque Facade
+    const stGroup = new THREE.Group();
+    stGroup.position.set(-1.15, 0.14, -0.55);
+    // 6-tier terraced staircase
+    for (let s = 0; s < 6; s++) {
+      addBox(stGroup, THREE, 2.9 - s * 0.06, 0.13, 0.34, plazaMat, 0, 0.065 + s * 0.12, 1.55 - s * 0.26);
+    }
+    // Upper stone platform
+    addBox(stGroup, THREE, 3.1, 0.72, 1.3, graniteMat, 0, 0.36, -0.35);
+
+    const baseY = 0.72;
+    // Tier 1 & 2 main granite facade slab
+    const f1 = addBox(stGroup, THREE, 2.75, 1.35, 0.34, graniteMat, 0, baseY + 0.68, -0.32);
+    addEdges(f1, THREE, 0x6e5f4b, 0.26);
+    // Three dark arched portals on Tier 1
+    [-0.82, 0, 0.82].forEach((px, idx) => {
+      const pw = idx === 1 ? 0.56 : 0.38;
+      const ph = idx === 1 ? 0.78 : 0.62;
+      addBox(stGroup, THREE, pw, ph, 0.37, darkArchMat, px, baseY + ph / 2, -0.32, false);
+    });
+    // Cornice molding
+    addBox(stGroup, THREE, 2.92, 0.1, 0.44, graniteMat, 0, baseY + 1.38, -0.32);
+    // Tier 3 narrower baroque wall with side scroll buttresses
+    const f2 = addBox(stGroup, THREE, 2.15, 0.95, 0.3, graniteMat, 0, baseY + 1.88, -0.32);
+    addEdges(f2, THREE, 0x6e5f4b, 0.24);
+    addBox(stGroup, THREE, 0.32, 0.65, 0.24, graniteMat, -1.24, baseY + 1.72, -0.32);
+    addBox(stGroup, THREE, 0.32, 0.65, 0.24, graniteMat, 1.24, baseY + 1.72, -0.32);
+    // Tier 3 arched niche windows
+    [-0.62, 0, 0.62].forEach((wx) => {
+      addBox(stGroup, THREE, 0.28, 0.48, 0.33, darkArchMat, wx, baseY + 1.86, -0.32, false);
+    });
+    addBox(stGroup, THREE, 2.28, 0.09, 0.4, graniteMat, 0, baseY + 2.38, -0.32);
+    // Tier 4 & 5 triangular baroque pediment + bronze cross
+    const ped = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.88, 4), graniteMat);
+    ped.rotation.y = Math.PI / 4;
+    ped.scale.set(1.15, 1, 0.26);
+    ped.position.set(0, baseY + 2.86, -0.32);
+    ped.castShadow = true;
+    stGroup.add(ped);
+    addBox(stGroup, THREE, 0.06, 0.42, 0.06, darkArchMat, 0, baseY + 3.45, -0.32);
+    addBox(stGroup, THREE, 0.26, 0.06, 0.06, darkArchMat, 0, baseY + 3.52, -0.32);
+    // Warm architectural uplight glow strip at facade foot
+    addBox(stGroup, THREE, 2.4, 0.05, 0.08, beaconMat, 0, baseY + 0.04, -0.05, false);
+    root.add(stGroup);
+
+    // Pastel Portuguese colonial shophouses (Travessa da Paixao / Senado vibe)
+    addBox(root, THREE, 1.35, 1.05, 1.15, ochreMat, -3.55, 0.66, 0.2);
+    addBox(root, THREE, 1.45, 0.1, 1.24, terraMat, -3.55, 1.22, 0.2);
+    addBox(root, THREE, 1.25, 0.92, 1.05, mintMat, -3.45, 0.6, -1.25);
+    addBox(root, THREE, 1.34, 0.1, 1.15, terraMat, -3.45, 1.1, -1.25);
+
+    // Guia Hill & Guia Lighthouse (东望洋山与灯塔) on east side
+    const guiaGroup = new THREE.Group();
+    guiaGroup.position.set(2.35, 0.14, -0.75);
+    const hill1 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 2.05, 0.55, 10), hillMat);
+    hill1.position.y = 0.275;
+    hill1.receiveShadow = true;
+    guiaGroup.add(hill1);
+    const hill2 = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.42, 0.5, 10), hillMat);
+    hill2.position.y = 0.78;
+    hill2.receiveShadow = true;
+    guiaGroup.add(hill2);
+    // Chapel beside lighthouse
+    addBox(guiaGroup, THREE, 0.72, 0.52, 0.56, whiteMat, -0.45, 1.28, 0.2);
+    addBox(guiaGroup, THREE, 0.78, 0.1, 0.62, terraMat, -0.45, 1.56, 0.2);
+    // Cylindrical Guia Lighthouse tower
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 1.55, 16), whiteMat);
+    tower.position.set(0.22, 1.8, -0.1);
+    tower.castShadow = true;
+    guiaGroup.add(tower);
+    const gallery = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.3, 0.1, 16), terraMat);
+    gallery.position.set(0.22, 2.58, -0.1);
+    guiaGroup.add(gallery);
+    const lanternGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.3, 14), beaconMat);
+    lanternGlass.position.set(0.22, 2.78, -0.1);
+    guiaGroup.add(lanternGlass);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), terraMat);
+    dome.position.set(0.22, 2.93, -0.1);
+    guiaGroup.add(dome);
+
+    // Rotating golden lighthouse beam
+    const beamPivot = new THREE.Group();
+    beamPivot.position.set(0.22, 2.78, -0.1);
+    const beamGeo = new THREE.ConeGeometry(0.65, 3.6, 14, 1, true);
+    beamGeo.translate(0, -1.8, 0);
+    beamGeo.rotateZ(Math.PI / 2);
+    const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+    beamPivot.add(beamMesh);
+    guiaGroup.add(beamPivot);
+    root.add(guiaGroup);
+
+    labels.push({ name: "大三巴牌坊 · 世遗立面", pos: new THREE.Vector3(-1.15, 4.45, -0.85), preset: "stpauls" });
+    labels.push({ name: "东望洋灯塔 · 远东最古", pos: new THREE.Vector3(2.57, 3.6, -0.85), preset: "guia" });
+    labels.push({ name: "葡式波浪碎石前地", pos: new THREE.Vector3(-0.3, 0.9, 2.0), preset: "overview" });
+
+    animators.push((t) => {
+      beamPivot.rotation.y = t * 0.85;
+    });
+
+    return { animators, labels };
+  }
+
+  // =========================================================================
+  // MODEL 5: UNIVERSAL ORIENTAL PAVILION & MOUNTAIN CONTOUR DIORAMA (FUTURE CITIES)
   // =========================================================================
   function buildUniversalDiorama(root, THREE, matReg, cityName) {
     const animators = [];
@@ -970,6 +1166,8 @@
         ? buildXianDiorama(dioramaRoot, THREE, matReg)
         : cityId === "hongcun"
         ? buildHongcunDiorama(dioramaRoot, THREE, matReg)
+        : cityId === "macau"
+        ? buildMacauDiorama(dioramaRoot, THREE, matReg)
         : buildUniversalDiorama(dioramaRoot, THREE, matReg, cityName);
 
     // Create interactive floating 3D callout labels

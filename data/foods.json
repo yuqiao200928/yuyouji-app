@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-12 06:54",
-  "count": 26,
+  "builtAt": "2026-12-12 15:53",
+  "count": 30,
   "items": [
     {
       "cityId": "hong-kong",
@@ -581,6 +581,94 @@
       "amapKeyword": "月沼书局 宏村",
       "amapCity": "黄山",
       "photoCredit": "实景摄影 · HCCB3947 (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "currencyCode": "MOP",
+      "name": "安德鲁饼店（Lord Stow's Bakery · 路环总店 / 官也街 / 威尼斯人店）",
+      "type": "澳门葡式蛋挞鼻祖",
+      "district": "路环市区戴绅礼街 1 号总店（另设官也街及威尼斯人分店）",
+      "avgPrice": "MOP 11–13 / 个 · 一盒 6 个约 MOP 65",
+      "mustOrder": [
+        "现烤招牌葡式蛋挞",
+        "牛油酥皮牛角包"
+      ],
+      "description": "1989 年由英国药剂师 Andrew Stow 改良葡萄牙配方创立的澳门葡挞鼻祖。千层酥皮轻盈酥脆到一碰掉渣，嫩滑蛋浆表面烤出焦香微苦的焦糖虎斑，甜度克制不腻，刚出炉热吃堪称封神。",
+      "localVerdict": "OpenRice 与大众点评罕见一致高分口碑：路环总店出品与现烤香气最稳，威尼斯人店排队虽长但翻台快；若不想专程跑路环，官也街分店也能买到热出炉版本。",
+      "tip": "认准刚出炉温热状态当场吃第一口最惊艳；对比半岛的玛嘉烈蛋挞（奶香略重但排队与服务常被吐槽），安德鲁整体体验更稳定友好。",
+      "image": "assets/images/real/macau-eggtart.jpg",
+      "amapKeyword": "安德鲁饼店 澳门",
+      "amapCity": "澳门",
+      "photoCredit": "实景摄影 · Dietmar Rabich (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "currencyCode": "MOP",
+      "name": "世记咖啡 / 大利来记（猪扒包配瓦煲炭烧奶茶）",
+      "type": "经典澳式茶档与猪扒包",
+      "district": "半岛卖草地里 / 氹仔官也街周边",
+      "avgPrice": "MOP 45–75 / 人",
+      "mustOrder": [
+        "现炸猪扒包（或酥皮菠萝猪扒包）",
+        "瓦煲炭烧樽装奶茶 / 冰咖啡",
+        "花生酱厚蛋多士"
+      ],
+      "description": "澳门茶档最经典的碳水组合：酥脆猪仔包夹着整块腌制入味现炸猪扒，配上一支炭火瓦煲慢煮、带着独特焦香回甘的冰镇樽装奶茶或咖啡，逛累世遗斜坡坐下来咬一口瞬间回血。",
+      "localVerdict": "OpenRice 与小红书反馈两极很真实：传统硬猪仔包表皮很脆但偏硬、肉偶偏干，牙口怕累或喜欢软酥口感的建议选“菠萝猪扒包”；茶档多为街边老铺，不要对环境与服务抱酒店预期。",
+      "tip": "部分老茶档更偏好 MOP 现金或本地 MPay，随身带几十块零钱最稳；避开正午 12:30–13:30 排队峰值。",
+      "image": "assets/images/real/macau-porkchopbun.jpg",
+      "amapKeyword": "世记咖啡 澳门",
+      "amapCity": "澳门",
+      "photoCredit": "实景摄影 · K.Y.K.Z.K. (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "currencyCode": "MOP",
+      "name": "船屋葡国餐厅 / 蕃茄屋（土生葡菜代表）",
+      "type": "地道土生葡国菜（Macanese）",
+      "district": "妈阁庙前地（船屋） / 史山斜巷及大三巴旁（蕃茄屋）",
+      "avgPrice": "蕃茄屋 MOP 110–160 / 人 · 船屋 MOP 220–320 / 人",
+      "mustOrder": [
+        "葡式海鲜饭（Arroz de Marisco）",
+        "马介休球（咸鳕鱼薯蓉球）",
+        "澳门非洲鸡 / 葡国鸡",
+        "木糠布甸"
+      ],
+      "description": "来澳门不可错过的世界级“混血菜系”。瓦煲滚烫端上桌的葡式海鲜饭汤汁浓郁、大虾青口铺满锅面；外酥里绵的马介休球咸香微韧，再配上一份香料浓郁的非洲鸡与丝滑木糠布甸，完整读懂澳门四百年味觉史。",
+      "localVerdict": "OpenRice 食客给出的选店攻略极实用：船屋（A Lorcha）位置就在妈阁庙旁、船舱装潢氛围极好但偏贵且周末必预约；追求高性价比与地道家常味优先选本地人常去的蕃茄屋或氹仔小山餐厅（O Santos）。",
+      "tip": "葡国菜是西餐分享大盘份量极其扎实！2 人点 1 份海鲜饭 + 1 份肉类主菜 + 1 份前菜/甜品绝对够饱，切忌按一人一主菜乱点。",
+      "image": "assets/images/real/macau-macanese.jpg",
+      "amapKeyword": "船屋葡国餐厅 澳门",
+      "amapCity": "澳门",
+      "photoCredit": "实景摄影 · Cayetano Delgado (CC BY-SA 2.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "currencyCode": "MOP",
+      "name": "官也街老字号小吃集群（莫义记、晃记饼家与咖喱牛杂）",
+      "type": "百年老街小吃与手信街",
+      "district": "氹仔官也街（全长约 115 米）",
+      "avgPrice": "MOP 35–85 / 人",
+      "mustOrder": [
+        "晃记百年手工炭烧杏仁饼 / 肉切酥",
+        "莫义记木糠布甸 / 大菜糕",
+        "咖喱牛杂（点小份尝鲜）"
+      ],
+      "description": "短短百米却挤满百年老字的氹仔美食地标：八十年历史的莫义记招牌大菜糕与榴莲雪糕、只做一家不设连锁的百年晃记饼家，以及香气飘满整条街的咖喱鱼蛋牛杂，边走边吃烟火气十足。",
+      "localVerdict": "大众点评与 OpenRice 避坑提示非常中肯：莫义记榴莲雪糕单价偏高属于打卡尝鲜型，咖喱牛杂按串/按克计价很容易一剪刀破百；反而是晃记饼家的传统老婆饼、肉切酥与老派杏仁饼最受港澳本地人认可。",
+      "tip": "买手信与吃牛杂前一定看清标价单位（按磅/斤/份）；想吃平价正餐推荐拐出官也街主道走两步去旁边地堡街或半岛三盏灯。",
+      "image": "assets/images/real/macau-coffee.jpg",
+      "amapKeyword": "莫义记 官也街 澳门",
+      "amapCity": "澳门",
+      "photoCredit": "实景摄影 · Abasaa (Public domain)"
     }
   ]
 }

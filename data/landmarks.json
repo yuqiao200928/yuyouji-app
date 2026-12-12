@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-12 06:54",
-  "count": 26,
+  "builtAt": "2026-12-12 15:53",
+  "count": 30,
   "items": [
     {
       "cityId": "hong-kong",
@@ -651,6 +651,106 @@
       "amapCity": "黄山",
       "wikiTitle": "宏村",
       "photoCredit": "实景摄影 · Montblanc.tins (CC BY 2.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "cityGeo": {
+        "lat": 22.1987,
+        "lng": 113.5439,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "MOP"
+      },
+      "name": "大三巴牌坊 & 大炮台花园",
+      "district": "澳门半岛 · 花王堂区",
+      "category": "世界文化遗产",
+      "rating": 4.9,
+      "recommendedDuration": "1.5–2 小时",
+      "ticketInfo": "牌坊立面及大炮台花园全天免费开放（大炮台 07:00–19:00）；大三巴后方天主教艺术博物馆与墓室免费（09:00–18:00，周二 14:00 后休馆）；大炮台顶部澳门博物馆约 MOP 15（逢周一休馆）",
+      "bestTime": "清晨 07:30–08:45 拍空无一人的石阶全景，或傍晚 18:30–20:00 看柔和暖光打亮花岗岩浮雕",
+      "photoSpot": "① 牌坊右侧走下“恋爱巷”斜坡，用粉黄欧式小楼作前景框住大三巴；② 牌坊左侧一墙之隔的哪吒庙同框中西合璧；③ 乘电梯上大炮台平台拍古炮口直指新葡京大楼的魔幻古今对撞。",
+      "description": "圣保禄学院天主之母教堂历经 1835 年大火后幸存的花岗岩前壁，五层立面融合欧洲文艺复兴巴洛克建筑风格与东方牡丹、菊花、中文汉字石雕，堪称澳门最具辨识度的城市图腾。",
+      "image": "assets/images/real/macau-hero.jpg",
+      "amapKeyword": "大三巴牌坊 澳门",
+      "amapCity": "澳门",
+      "wikiTitle": "大三巴牌坊",
+      "photoCredit": "实景摄影 · Abasaa (Public domain)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "cityGeo": {
+        "lat": 22.1987,
+        "lng": 113.5439,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "MOP"
+      },
+      "name": "议事亭前地 & 玫瑰圣母堂",
+      "district": "澳门半岛 · 新马路核心区",
+      "category": "世界文化遗产",
+      "rating": 4.8,
+      "recommendedDuration": "1–1.5 小时",
+      "ticketInfo": "广场与玫瑰圣母堂均免费开放（玫瑰圣母堂参考 10:00–18:00，市政署大楼 09:00–21:00）",
+      "bestTime": "上午 08:30–10:00（商铺刚开、人流尚疏）或 12 月圣诞季/节庆亮灯后的夜晚",
+      "photoSpot": "① 市政署大楼二楼走廊或仁慈堂旁高处俯拍黑白波浪碎石地砖与南欧骑楼；② 鹅黄白边、绿百叶窗的玫瑰圣母堂正面广场低角度仰拍。",
+      "description": "自开埠以来便是澳门城市中心广场。脚下是经典的黑白波浪葡式碎石路，四周被市政署大楼、仁慈堂、邮政总局与明黄色巴洛克风格的玫瑰圣母堂温柔环抱，步入其中仿佛一秒瞬移南欧里斯本。",
+      "image": "assets/images/real/macau-senado.jpg",
+      "amapKeyword": "议事亭前地 澳门",
+      "amapCity": "澳门",
+      "wikiTitle": "議事亭前地",
+      "photoCredit": "实景摄影 · Steven Sun (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "cityGeo": {
+        "lat": 22.1987,
+        "lng": 113.5439,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "MOP"
+      },
+      "name": "妈阁庙（妈祖阁）& 轻轨妈阁站",
+      "district": "澳门半岛西南端 · 妈阁前地",
+      "category": "世界文化遗产",
+      "rating": 4.7,
+      "recommendedDuration": "1 小时",
+      "ticketInfo": "免费开放参拜（07:00–18:00）；庙门外即是澳门轻轨氹仔线终点【妈阁站】，可直接乘轻轨跨海直达路氹与横琴口岸",
+      "bestTime": "清晨 08:00–10:00（晨光斜射进香炉青烟、石狮与摩崖石刻光影极具禅意）",
+      "photoSpot": "正门“妈祖阁”金字牌坊与葡式碎石前地同框；依山拾级而上拍红灯笼、巨型盘香、海觉石与古老明清题刻。",
+      "description": "始建于明成化年间（1488 年），是澳门现存最古老的庙宇，也是英文地名“Macau”的历史渊源。依山面海的四座古殿藏于花岗岩巨石与古榕之间，香火五百年不断，如今门前便是现代轻轨妈阁枢纽。",
+      "image": "assets/images/real/macau-ama.jpg",
+      "amapKeyword": "妈阁庙 澳门",
+      "amapCity": "澳门",
+      "wikiTitle": "媽閣廟",
+      "photoCredit": "实景摄影 · Bahnfrend (CC BY-SA 4.0)"
+    },
+    {
+      "cityId": "macau",
+      "cityName": "澳门",
+      "region": "港澳",
+      "cityGeo": {
+        "lat": 22.1987,
+        "lng": 113.5439,
+        "timezone": "Asia/Shanghai",
+        "currencyCode": "MOP"
+      },
+      "name": "龙环葡韵（住宅式博物馆）& 官也街",
+      "district": "氹仔岛 · 海边马路 / 官也街",
+      "category": "葡式街区",
+      "rating": 4.8,
+      "recommendedDuration": "2 小时",
+      "ticketInfo": "海边马路与官也街免费全天开放；龙环葡韵五栋薄荷绿住宅博物馆免费入馆（10:00–19:00，18:30 停入，逢周一休馆）",
+      "bestTime": "下午 15:30–17:30（柔和斜阳洒在薄荷绿别墅与白色百叶窗上，顺路步行 5 分钟逛官也街吃小吃，傍晚无缝衔接路氹亮灯）",
+      "photoSpot": "① 薄荷绿葡式别墅外长廊圆拱与白色百叶窗极出片；② 沿石阶上行至嘉模圣母堂前地，拍百年淡黄欧式教堂与远方威尼斯人/巴黎人铁塔古今同框。",
+      "description": "“澳门八景”之一，五栋建于 1921 年的薄荷绿土生葡人海滨住宅排成一列，面朝湿地荷塘与辉煌的路氹度假城天际线；翻过小山坡便是烟火鼎盛的官也街，一站打包葡风文艺与市井碳水。",
+      "image": "assets/images/real/macau-taipa.jpg",
+      "amapKeyword": "龙环葡韵住宅式博物馆 澳门",
+      "amapCity": "澳门",
+      "wikiTitle": "龍環葡韻住宅式博物館",
+      "photoCredit": "实景摄影 · LN9267 (CC BY-SA 4.0)"
     }
   ]
 }

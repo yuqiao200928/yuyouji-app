@@ -79,10 +79,10 @@
       "province": "澳门特别行政区",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "中西世遗老城区与土生葡菜的慢时光",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-12",
       "geo": {
         "lat": 22.1987,
         "lng": 113.5439,
