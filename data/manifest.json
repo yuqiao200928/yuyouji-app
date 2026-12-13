@@ -22,11 +22,11 @@
     "completedCount": 6,
     "inProgressCount": 1,
     "plannedCount": 25,
-    "totalLandmarks": 58,
+    "totalLandmarks": 64,
     "totalFoods": 58,
-    "totalReviews": 59,
-    "totalUpdates": 15,
-    "builtAt": "2026-12-13 21:24"
+    "totalReviews": 62,
+    "totalUpdates": 16,
+    "builtAt": "2026-12-14 01:26"
   },
   "destinations": [
     {
@@ -145,10 +145,10 @@
       "province": "北京市",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 1,
+      "currentStage": 2,
       "status": "in-progress",
       "tagline": "中轴线红墙琉璃瓦与胡同烟火气",
-      "lastUpdated": "2026-12-13",
+      "lastUpdated": "2026-12-14",
       "geo": {
         "lat": 39.9042,
         "lng": 116.4074,
@@ -607,6 +607,21 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-14 01:25（凌晨 00:00 轮次 · 深度连载 2/3）",
+      "cityId": "beijing",
+      "cityName": "北京",
+      "region": "华北",
+      "stage": "第 2/3 天 · 核心打卡点扩充至 10 处与 3 条完整漫游路线",
+      "mode": "multi-day",
+      "summary": "推进华北开篇 NO.07【北京】Stage 2/3 深度内容：核心打卡点与机位由 4 处扩充至 10 处，新增慕田峪长城（含八达岭京张高铁/缆车滑车对比）、景山公园万春亭中轴日落全景、北海公园与什刹海（白塔/银锭桥/钟鼓楼）、恭王府博物馆（含提前 10 天 20:00 抢票与防捆绑黄牛提示）、雍和宫与孔庙国子监（含五道营胡同、周一开放差异与法物流通处提示）及 798 艺术区与首钢园冬奥滑雪大跳台工业双地标；全量从 Wikimedia Commons 抓取核验 6 张全新独立高清实景摄影并压缩署名；将互动路线扩充至 3 条全带精准经纬度漫游动线（共 17 站，覆盖中轴皇城闭环、北城王府胡同与西山园林/长城/首钢园两日延伸线）；同步扩充至 16 组精准中文维基百科与 Wikimedia Commons 词条、14 组 Google/TripAdvisor 检索配置及 8 组多平台真实口碑（新增马蜂窝长城选段对比、小红书景山/恭王府/雍和宫避坑、知乎 798 与首钢园实测）。下一轮 5 小时定时任务将推进北京 Stage 3/3 完结归档。",
+      "addedSections": [
+        "核心打卡点与机位扩充至 10 处（100% 独立 Wikimedia 实景摄影，核验 2026 预约钟点与周一闭馆差异）",
+        "3 条全带精准坐标互动漫游路线（共 17 站，覆盖中轴线、北城王府胡同祈福与西郊三山五园/长城/首钢园）",
+        "新增 3 组马蜂窝、小红书、知乎关于长城交通滑车、景山日落/恭王府/雍和宫与工业风双园真实口碑（累计 8 组）",
+        "扩充至 16 组精准中文维基百科与 Wikimedia Commons 词条 + 14 组外部检索配置"
+      ]
+    },
     {
       "date": "2026-12-13 21:25（夜间 20:00 轮次 · 深度连载 1/3）",
       "cityId": "beijing",
