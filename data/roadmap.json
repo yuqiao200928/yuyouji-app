@@ -115,10 +115,10 @@
       "province": "广东省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "广济桥畔功夫茶香与千年牌坊街的岭南活化石",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-13",
       "geo": {
         "lat": 23.657,
         "lng": 116.6226,
