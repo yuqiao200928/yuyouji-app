@@ -169,10 +169,10 @@
       "province": "浙江省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "西湖山色、宋韵遗风与龙井茶山漫游",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-14",
       "geo": {
         "lat": 30.2741,
         "lng": 120.1551,
