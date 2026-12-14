@@ -19,14 +19,14 @@
   "stats": {
     "totalPlanned": 32,
     "unlockedCount": 9,
-    "completedCount": 8,
-    "inProgressCount": 1,
+    "completedCount": 9,
+    "inProgressCount": 0,
     "plannedCount": 23,
     "totalLandmarks": 81,
-    "totalFoods": 75,
-    "totalReviews": 79,
-    "totalUpdates": 20,
-    "builtAt": "2026-12-15 01:25"
+    "totalFoods": 81,
+    "totalReviews": 81,
+    "totalUpdates": 21,
+    "builtAt": "2026-12-15 06:27"
   },
   "destinations": [
     {
@@ -181,8 +181,8 @@
       "province": "浙江省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 2,
-      "status": "in-progress",
+      "currentStage": 3,
+      "status": "completed",
       "tagline": "西湖山色、宋韵遗风与龙井茶山漫游",
       "lastUpdated": "2026-12-15",
       "geo": {
@@ -607,6 +607,21 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-15 06:25（清晨 05:00 轮次 · 深度完结 3/3）",
+      "cityId": "hangzhou",
+      "cityName": "杭州",
+      "region": "华东",
+      "stage": "第 3/3 天 · 地道美食地图、住宿片区红黑榜与全平台口碑归档",
+      "mode": "multi-day",
+      "summary": "圆满完结华东开篇 NO.09【杭州】Stage 3/3 深度归档：地道美食地图由 4 类扩充至 10 家杭州本地实测餐馆、早午点心老店、古刹素斋咖啡与夜宵美食街（新增老头儿油爆虾与好食堂 1987、米其林榜老巷德明饭店与兰边碗、城头巷宝美生煎与景芳周大姐冬笋烧麦、河东路复兴面王与运河社区老面馆、灵隐十方苑罗汉素面与永福寺慈杯咖啡、武林夜市与胜利河美食街），全量从 Wikimedia Commons 抓取核验 6 张全新独立实景美食摄影并压缩署名（全篇累计 25 张独立实景摄影，0 重复）；将行前贴士扩充至 8 条，补齐凤起路/湖滨/武林广场/定安路/西溪五大住宿片区红黑榜（含伪西湖景房避坑、1 号线外延省钱选址及老旧宾馆隔音预警）与早市生煎/老巷菜馆营业时差指南；多平台真实口碑扩充至 10 组（新增大众点评老底子美食与夜市食评及知乎五大住宿片区实住长评汇总），并扩充至 18 组精准中文维基百科与 Wikimedia Commons 词条后正式标记 completed。下一轮 10:00 定时任务将按顺序开启华中开篇 NO.10【武汉】Stage 1/3 深度连载。",
+      "addedSections": [
+        "地道美食地图扩充至 10 家（100% 独立 Wikimedia 实景摄影，核验营业时段、人均价格、必点单品与现场等位防跑空攻略）",
+        "新增凤起路/湖滨/武林广场/定安路/西溪五大住宿片区红黑榜与早市/苍蝇馆子营业时差贴士（累计 8 条）",
+        "新增 2 组大众点评老店夜市食评与知乎五大住宿片区实住对比长评（累计 10 组多平台口碑）",
+        "杭州 3/3 阶段全部完结归档（累计 10 地标 · 10 美食 · 3 条 17 站带坐标互动路线 · 8 贴士 · 10 口碑 · 18 组 Wikimedia 词条）"
+      ]
+    },
     {
       "date": "2026-12-15 01:30（凌晨 00:00 轮次 · 深度连载 2/3）",
       "cityId": "hangzhou",
