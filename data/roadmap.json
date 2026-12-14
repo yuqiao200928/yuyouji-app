@@ -151,10 +151,10 @@
       "province": "吉林省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "水上市场烟火、朝鲜族风情与双语霓虹小城",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-14",
       "geo": {
         "lat": 42.8913,
         "lng": 129.5089,
