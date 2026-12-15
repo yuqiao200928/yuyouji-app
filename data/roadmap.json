@@ -223,10 +223,10 @@
       "province": "重庆市",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "8D魔幻立体山城、防空洞与老火锅江湖",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-16",
       "geo": {
         "lat": 29.563,
         "lng": 106.5516,
