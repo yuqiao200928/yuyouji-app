@@ -205,10 +205,10 @@
       "province": "福建省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "半城烟火半城仙的宋元海上丝绸之路起点",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-16",
       "geo": {
         "lat": 24.8741,
         "lng": 118.6757,
