@@ -187,10 +187,10 @@
       "province": "湖北省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "两江三镇渡轮江风与江湖过早文化",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-15",
       "geo": {
         "lat": 30.5928,
         "lng": 114.3055,
