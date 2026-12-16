@@ -259,10 +259,10 @@
       "province": "广东省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "西关骑楼、一盅两件早茶与珠江千年商都",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-17",
       "geo": {
         "lat": 23.1291,
         "lng": 113.2644,
