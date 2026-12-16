@@ -241,10 +241,10 @@
       "province": "山西省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "明清票号汇通天下的晋商大院与青砖城楼",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-16",
       "geo": {
         "lat": 37.202,
         "lng": 112.1757,
