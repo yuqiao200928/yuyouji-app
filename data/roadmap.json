@@ -277,10 +277,10 @@
       "province": "甘肃省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "莫高窟千年壁画与鸣沙山大漠孤烟",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-17",
       "geo": {
         "lat": 40.1421,
         "lng": 94.662,
