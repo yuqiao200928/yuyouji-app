@@ -295,10 +295,10 @@
       "province": "上海市",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "梧桐区洋房、石库门弄堂与黄浦江摩登天际线",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-18",
       "geo": {
         "lat": 31.2304,
         "lng": 121.4737,
