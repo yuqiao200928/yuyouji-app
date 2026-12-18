@@ -331,10 +331,10 @@
       "province": "江西省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "千年窑火不熄的手作陶艺市集与御窑遗址",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-19",
       "geo": {
         "lat": 29.2688,
         "lng": 117.1784,
