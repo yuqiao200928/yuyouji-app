@@ -313,10 +313,10 @@
       "province": "黑龙江省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "中央大街巴洛克穹顶与松花江冰雪童话",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-18",
       "geo": {
         "lat": 45.8038,
         "lng": 126.535,
