@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "audited_at": "2026-12-19 19:41:57",
+  "images": {
+    "total_jpeg_count": 429,
+    "before_total_mb": 71.51,
+    "after_total_mb": 71.51,
+    "slimmed_count": 0,
+    "saved_mb": 0.0,
+    "overweight_before_count": 0,
+    "overweight_after_count": 0,
+    "overweight_after": []
+  },
+  "guides": {
+    "total_planned": 32,
+    "completed_count": 19,
+    "in_progress_count": 0,
+    "planned_count": 13,
+    "oldest_completed": [
+      {
+        "id": "hong-kong",
+        "name": "香港",
+        "lastUpdated": "2026-12-10"
+      },
+      {
+        "id": "xian",
+        "name": "西安",
+        "lastUpdated": "2026-12-12"
+      },
+      {
+        "id": "hongcun",
+        "name": "宏村",
+        "lastUpdated": "2026-12-12"
+      },
+      {
+        "id": "macau",
+        "name": "澳门",
+        "lastUpdated": "2026-12-12"
+      },
+      {
+        "id": "chengdu",
+        "name": "成都",
+        "lastUpdated": "2026-12-13"
+      }
+    ],
+    "missing_images": [],
+    "missing_coords": []
+  },
+  "next_evolution_recommendation": {
+    "phase": "round1_unlock",
+    "action": "unlock_city",
+    "city_id": "luoyang",
+    "city_name": "洛阳",
+    "detail": "按 order 开启下一站【洛阳】（单日完整成篇）"
+  }
+}

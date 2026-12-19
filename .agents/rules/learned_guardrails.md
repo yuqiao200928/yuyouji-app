@@ -1,0 +1,10 @@
+# 确定性防错与提效记忆（Learned Guardrails）
+
+> 由运行日志审计自动沉淀；每轮定时任务启动时自动加载免疫。
+
+1. **Python 命令行防转义报错**：禁止在 `python3 -c "..."` 的 f-string `{...}` 表达式内写反斜杠 `\`（会触发 SyntaxError）；复杂校验或审计优先调用独立脚本（如 `scripts/rsi_site_audit.py`）。
+2. **图片体积自动控制**：`assets/images/real/` 单张 JPEG 超过 `200 KB` 会显著推高 Capacitor APK/IPA 包体积。新抓图由 `fetch_real_photos.py` 双阶段 `sips` 压缩，存量超标图由 `rsi_site_audit.py --slim` 自动压回 `<= 200 KB`。
+3. **禁止跨站污染**：本仓库保持独立内容更新，自媒体项目仅单向只读本仓库 `data/guides/` 与 `assets/images/real/`；严禁在攻略站或自动化提示词中强塞自媒体营销文案。
+4. **Git 沙盒锁与干净工作区**：审计时运行 `build_site.py` 若产生非预期临时文件，务必在结束前用 `git status -s` 核对干净；若遇 `.git/index.lock` 沙盒权限拦截，仅对必要 git 命令请求沙盒外执行。
+5. **严禁伪造信息**：所有开放时间、预约规则、闭店动态与多平台口碑必须经 `search_web` 真实检索并标注来源归属，绝不编造虚构用户名或未核实链接。
+6. **抓图后必须复跑瘦身与视觉验图**：`fetch_real_photos.py` 两轮压缩后偶有高细节图仍达 `220–290 KB`，且宽泛地名+market 查询易命中非美食摊位；抓图后须执行 `rsi_site_audit.py --slim` 压回 `<= 200 KB` 并抽检图片内容与文字主题一致。

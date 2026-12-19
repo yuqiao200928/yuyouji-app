@@ -46,24 +46,30 @@ def download_file(url: str, dest: pathlib.Path, timeout: int = 30) -> bool:
     return True
 
 
-def optimize_jpeg(path: pathlib.Path, max_dim: int = 1200, quality: int = 78):
-    """Resize and compress image using macOS native `sips` for blazing-fast web loading."""
-    tmp = path.with_suffix(".opt.jpg")
-    cmd = [
-        "sips",
-        "-Z", str(max_dim),
-        "-s", "format", "jpeg",
-        "-s", "formatOptions", str(quality),
-        str(path),
-        "--out", str(tmp),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 5000:
-        tmp.replace(path)
-        return True
-    if tmp.exists():
-        tmp.unlink()
-    return False
+def optimize_jpeg(path: pathlib.Path, max_dim: int = 1200, quality: int = 76, target_bytes: int = 200 * 1024):
+    """Resize and compress image using macOS native `sips` with two-pass cap (<= 200 KB target)."""
+    def run_pass(dim: int, qual: int) -> bool:
+        tmp = path.with_suffix(".opt.jpg")
+        cmd = [
+            "sips",
+            "-Z", str(dim),
+            "-s", "format", "jpeg",
+            "-s", "formatOptions", str(qual),
+            str(path),
+            "--out", str(tmp),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 8000:
+            tmp.replace(path)
+            return True
+        if tmp.exists():
+            tmp.unlink()
+        return False
+
+    ok = run_pass(max_dim, quality)
+    if ok and path.stat().st_size > target_bytes:
+        run_pass(min(max_dim, 1080), min(quality, 66))
+    return ok
 
 
 def strip_html(s: str) -> str:
