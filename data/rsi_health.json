@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-20 00:50:31",
+  "audited_at": "2026-12-20 04:43:00",
   "images": {
-    "total_jpeg_count": 449,
-    "before_total_mb": 74.76,
-    "after_total_mb": 74.76,
+    "total_jpeg_count": 462,
+    "before_total_mb": 76.9,
+    "after_total_mb": 76.9,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -14,8 +14,8 @@
   "guides": {
     "total_planned": 32,
     "completed_count": 20,
-    "in_progress_count": 0,
-    "planned_count": 12,
+    "in_progress_count": 1,
+    "planned_count": 11,
     "oldest_completed": [
       {
         "id": "hong-kong",
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_unlock",
-    "action": "unlock_city",
+    "phase": "round1_continue",
+    "action": "advance_stage",
     "city_id": "suzhou",
     "city_name": "苏州",
-    "detail": "按 order 开启下一站【苏州】（Stage 1/3）"
+    "detail": "继续推进连载中城市【苏州】Stage 2/3"
   }
 }

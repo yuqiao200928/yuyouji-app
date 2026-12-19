@@ -385,10 +385,10 @@
       "province": "江苏省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "拙政园移步换景与平江路评弹江南",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-20",
       "geo": {
         "lat": 31.299,
         "lng": 120.5853,
