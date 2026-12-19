@@ -349,10 +349,10 @@
       "province": "云南省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "苍山雪与洱海月之间的白族村落慢生活",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-19",
       "geo": {
         "lat": 25.6065,
         "lng": 100.2676,
