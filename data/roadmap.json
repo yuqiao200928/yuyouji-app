@@ -367,10 +367,10 @@
       "province": "河南省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "龙门石窟卢舍那微笑与老城水席汤馆",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-20",
       "geo": {
         "lat": 34.6197,
         "lng": 112.454,
