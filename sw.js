@@ -6,12 +6,12 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261220-1440";
+const CACHE_VERSION = "shanhai-v20261220-1856";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/styles.css?v=917bcbd",
+  "./css/styles.css?v=20261220-s1",
   "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",

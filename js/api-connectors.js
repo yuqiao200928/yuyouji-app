@@ -293,7 +293,7 @@
           rate: Math.round(rate * 10000) / 10000,
           inverseRate: Math.round((1 / rate) * 10000) / 10000,
           updatedAt: data.time_last_update_utc || "",
-          provider: "ExchangeRate-API (免 Key)",
+          provider: "ExchangeRate-API",
         };
         cache.set(key, result);
         return result;
@@ -317,7 +317,7 @@
         rate: Math.round(rate * 10000) / 10000,
         inverseRate: Math.round((1 / rate) * 10000) / 10000,
         updatedAt: data.date || "",
-        provider: "Frankfurter ECB (免 Key)",
+        provider: "欧洲央行牌价",
       };
       cache.set(key, result);
       return result;

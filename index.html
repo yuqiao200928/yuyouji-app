@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=917bcbd" />
+  <link rel="stylesheet" href="css/styles.css?v=20261220-s1" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -60,11 +60,11 @@
       <div class="sidebar-footer">
         <button class="footer-action-btn" id="openOverviewBtn">
           <span>🗺️</span>
-          <span>路线图日志</span>
+          <span>全国总览</span>
         </button>
-        <button class="footer-action-btn" id="openApiModalFooterBtn">
-          <span>🔌</span>
-          <span>API 控制台</span>
+        <button class="footer-action-btn" id="openBookmarksSidebarBtn">
+          <span>★</span>
+          <span>收藏笔记</span>
         </button>
         <button class="footer-action-btn full-span" id="openInstallSidebarBtn">
           <span>📲</span>
@@ -87,7 +87,6 @@
           <button class="view-pill" data-view="food" data-subdomain="food.yuyouji.app" id="navFoodBtn">🍜 寻味</button>
           <button class="view-pill" data-view="plan" data-subdomain="plan.yuyouji.app" id="navPlanBtn">📅 行程</button>
           <button class="view-pill" data-view="overview" data-subdomain="yuyouji.app#overview" id="navOverviewBtn">🧭 总览</button>
-          <button class="view-pill" data-view="api" data-subdomain="api.yuyouji.app" id="navApiPortalBtn">⚡ API</button>
           <button class="view-pill" data-view="bookmarks" id="navBookmarksBtn">★ 收藏</button>
         </div>
 
@@ -96,10 +95,6 @@
           <button class="topbar-btn secondary" id="openInstallTopBtn" title="安装为手机或桌面 App">
             <span>📲</span>
             <span class="hide-sm">装 App</span>
-          </button>
-          <button class="topbar-btn" id="openApiModalBtn" title="配置免费与第三方 API">
-            <span class="status-dot" id="apiStatusDot"></span>
-            <span>API 数据源</span>
           </button>
           <button class="topbar-btn secondary" id="printGuideBtn" title="打印或另存为 PDF">
             <span>🖨️</span>
@@ -113,6 +108,19 @@
       </div>
 
       <main class="content-stage" id="mainContent" tabindex="-1"></main>
+
+      <footer class="site-footer" id="siteFooter">
+        <div class="site-footer-inner">
+          <span class="site-footer-brand">瑜游记 · 山海行纪 · 中国大陆与港澳深度旅行指南</span>
+          <div class="site-footer-links">
+            <button type="button" class="footer-text-link" id="footerOverviewLink">全国路线图</button>
+            <span aria-hidden="true">·</span>
+            <a class="footer-text-link" href="https://api.yuyouji.app/" id="footerApiPortalLink">开放数据 API</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="footer-text-link" id="footerApiDiagLink">数据源诊断</button>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -192,7 +200,7 @@
         </div>
 
         <div class="api-note-box">
-          <strong>提示：</strong>在线浏览过的攻略、图片与你的个人出行笔记都会通过 Service Worker 自动缓存。部署到你的专属 HTTPS 域名后（详见仓库内 <code>DEPLOY.md</code>），在手机打开即可随时离线翻阅。
+          <strong>提示：</strong>在线浏览过的攻略、实景图与你的个人出行笔记都会自动缓存，高铁或飞行途中也可随时离线翻阅。
         </div>
       </div>
       <div class="modal-footer">

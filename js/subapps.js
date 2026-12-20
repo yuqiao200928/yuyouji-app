@@ -1055,7 +1055,7 @@
       { id: "status", label: "服务健康状态", path: "/api/status", publicPath: "https://api.yuyouji.app/status", desc: "返回边缘代理运行状态、开放接口列表与服务端密钥就绪情况。" },
       { id: "guides", label: "全国 32 城总览与日志", path: "/api/guides", publicPath: "https://api.yuyouji.app/guides", desc: "返回全站路线图、经纬度坐标、已上线状态与每日自动更新日志。" },
       { id: "hk", label: "香港完整攻略 JSON", path: "/api/guides/hong-kong", publicPath: "https://api.yuyouji.app/guides/hong-kong", desc: "结构化输出香港人文历史、9 处打卡机位、10 家美食与 10 组口碑。" },
-      { id: "xian", label: "西安最新攻略 JSON", path: "/api/guides/xian", publicPath: "https://api.yuyouji.app/guides/xian", desc: "结构化输出西安最新连载攻略内容，随每日 9:00 自动化实时刷新。" },
+      { id: "xian", label: "西安完整攻略 JSON", path: "/api/guides/xian", publicPath: "https://api.yuyouji.app/guides/xian", desc: "结构化输出西安完整攻略（10 处地标、10 家老字号与 10 组口碑），随每 5 小时自动化实时刷新。" },
       { id: "foods", label: "跨城寻味美食汇总", path: "/api/foods", publicPath: "https://api.yuyouji.app/foods", desc: "支持 ?city=hong-kong 筛选，返回全站老字号与必点菜品。" },
       { id: "landmarks", label: "全国打卡点与机位汇总", path: "/api/landmarks", publicPath: "https://api.yuyouji.app/landmarks", desc: "支持 ?city=xian 筛选，返回全站打卡点、门票与出片机位。" },
       { id: "weather", label: "实时天气与 5 日预报", path: "/api/weather?lat=22.3193&lng=114.1694", publicPath: "https://api.yuyouji.app/weather?lat=22.3193&lng=114.1694", desc: "代理 Open-Meteo 返回实时气温、未来 5 天预报与中文穿衣建议。" },

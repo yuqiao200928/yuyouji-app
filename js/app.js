@@ -343,9 +343,10 @@
   }
 
   async function updateApiStatusDot() {
+    const dot = document.getElementById("apiStatusDot");
+    if (!dot) return;
     const cfg = window.TravelApiConnectors.getConfig();
     const pInfo = await window.TravelApiConnectors.detectProxy();
-    const dot = document.getElementById("apiStatusDot");
     const hasAny =
       cfg.enableWeather ||
       cfg.enableFx ||
@@ -359,8 +360,8 @@
     const btn = document.getElementById("openApiModalBtn");
     if (btn) {
       btn.title = pInfo.available
-        ? "本地代理已连接（全平台 API 可用）"
-        : "纯静态模式（免 Key 实时接口已就绪，运行 ./start.sh 可开启全接口代理）";
+        ? "云端/本地代理已连接"
+        : "纯静态模式（实时天气/汇率/百科已就绪）";
     }
   }
 
@@ -515,13 +516,13 @@
     const needsFx = geo.currencyCode && geo.currencyCode !== "CNY";
 
     let stageCardHtml = "";
-    if (guide.stagePlan?.length) {
+    if (guide.status !== "completed" && guide.stagePlan?.length) {
       const nextStageIdx = guide.stagePlan.findIndex((s) => s.status !== "completed");
       stageCardHtml = `
-        <section class="stage-card" aria-label="每日连载打磨进度">
+        <section class="stage-card" aria-label="连载更新进度">
           <div class="stage-card-header">
-            <h2>📅 每日迭代打磨进度（${guide.status === "completed" ? "已完结归档" : `第 ${guide.currentStage} / ${guide.totalStages} 天`}）</h2>
-            <span class="stage-card-meta">最近更新：${esc(guide.lastUpdated)} · 自动计划：${esc(manifest.strategy?.schedule || "每天 09:00")}</span>
+            <h2>📅 连载更新进度（第 ${guide.currentStage} / ${guide.totalStages} 阶段）</h2>
+            <span class="stage-card-meta">最近更新：${esc(guide.lastUpdated)}</span>
           </div>
           <div class="stage-steps">
             ${guide.stagePlan
@@ -627,7 +628,7 @@
           <div class="telemetry-card" id="weatherCard">
             <div class="telemetry-head">
               <span>🌤️ ${esc(guide.name)}实时天气与未来 5 日预报</span>
-              <span>Open-Meteo 免 Key</span>
+              <span>实时气象</span>
             </div>
             <div id="weatherCardBody" style="font-size:13px;color:var(--ink-muted);">正在拉取实时天气与穿衣建议…</div>
           </div>
@@ -638,7 +639,7 @@
             <div class="telemetry-card" id="fxCard">
               <div class="telemetry-head">
                 <span>💱 实时汇率与快速换算（${esc(geo.currencyCode)} ⇄ CNY）</span>
-                <span id="fxProviderLabel">免 Key 实时</span>
+                <span id="fxProviderLabel">实时牌价</span>
               </div>
               <div id="fxCardBody" style="font-size:13px;color:var(--ink-muted);">正在同步今日实时汇率…</div>
             </div>`
@@ -689,7 +690,7 @@
             <div class="wiki-live-card" id="wikiLiveCard">
               <div class="wiki-live-head">
                 <span>🌐 维基百科实时档案</span>
-                <span>免 Key 接口</span>
+                <span>百科档案</span>
               </div>
               <div class="wiki-live-body" id="wikiLiveBody">正在从中文维基百科加载实时摘要…</div>
             </div>
@@ -795,7 +796,7 @@
           </div>
 
           ${
-            guide.landmarks?.stageNote
+            guide.status !== "completed" && guide.landmarks?.stageNote
               ? `<div class="stage-notice"><span>✍️</span><span>${esc(guide.landmarks.stageNote)}</span></div>`
               : ""
           }
@@ -871,7 +872,7 @@
           </div>
 
           ${
-            guide.foods?.stageNote
+            guide.status !== "completed" && guide.foods?.stageNote
               ? `<div class="stage-notice"><span>🍜</span><span>${esc(guide.foods.stageNote)}</span></div>`
               : ""
           }
@@ -933,7 +934,7 @@
           </div>
 
           ${
-            guide.itineraries?.stageNote
+            guide.status !== "completed" && guide.itineraries?.stageNote
               ? `<div class="stage-notice"><span>🧭</span><span>${esc(guide.itineraries.stageNote)}</span></div>`
               : ""
           }
@@ -973,16 +974,15 @@
           </div>
 
           ${
-            guide.reviews?.stageNote
+            guide.status !== "completed" && guide.reviews?.stageNote
               ? `<div class="stage-notice"><span>💬</span><span>${esc(guide.reviews.stageNote)}</span></div>`
               : ""
           }
 
           <div class="live-reviews-bar" id="liveReviewsBar">
-            <span id="liveReviewsStatus">正在检测 Google Places / TripAdvisor 实时点评扩展…</span>
+            <span id="liveReviewsStatus">汇集小红书、大众点评、知乎、马蜂窝等多平台真实出行口碑，欢迎写下你的实地体验。</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn primary btn-xs" id="toggleComposerBtn">✍️ 写我的实测点评</button>
-              <button class="btn ghost btn-xs" id="openApiFromReviewsBtn">🔌 接入实时评论 API</button>
             </div>
           </div>
 
@@ -1026,20 +1026,19 @@
           </div>
         </section>
 
-        <!-- 8. Live Photo Gallery via Public / Optional APIs -->
+        <!-- 8. Extended City Photo Gallery -->
         <section class="guide-section" id="sec-live-gallery">
           <div class="section-header">
             <div>
-              <div class="section-kicker">08 · LIVE API PHOTO GALLERY</div>
-              <h2>实时实景图库与 API 扩展</h2>
+              <div class="section-kicker">08 · EXTENDED PHOTO GALLERY</div>
+              <h2>更多城市实景图集</h2>
             </div>
           </div>
 
           <div class="live-toolbar">
-            <div class="live-status-text" id="liveGalleryStatus">正在通过公开 API 同步「${esc(guide.name)}」实景照片…</div>
+            <div class="live-status-text" id="liveGalleryStatus">正在同步「${esc(guide.name)}」更多城市实景照片…</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn ghost" id="refreshLiveBtn">🔄 刷新实景</button>
-              <button class="btn primary" id="openApiFromGalleryBtn">🔌 API 控制台</button>
+              <button class="btn ghost btn-sm" id="refreshLiveBtn">🔄 换一批实景</button>
             </div>
           </div>
 
@@ -1056,8 +1055,6 @@
       saveCityNote(guide.id, val);
     });
     document.getElementById("refreshLiveBtn")?.addEventListener("click", () => hydrateLiveApis(guide, true));
-    document.getElementById("openApiFromGalleryBtn")?.addEventListener("click", openApiModal);
-    document.getElementById("openApiFromReviewsBtn")?.addEventListener("click", openApiModal);
 
     document.getElementById("landmarkCategoryRow")?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lm-cat]");
@@ -1202,7 +1199,7 @@
     const weatherBody = document.getElementById("weatherCardBody");
     if (weatherBody) {
       if (!cfg.enableWeather) {
-        weatherBody.innerHTML = `<span style="color:var(--ink-muted);">已在 API 控制台中关闭天气接口。</span>`;
+        weatherBody.innerHTML = `<span style="color:var(--ink-muted);">天气展示已暂停，可在页脚「数据源诊断」中重新开启。</span>`;
       } else if (geo.lat != null && geo.lng != null) {
         const w = await window.TravelApiConnectors.fetchWeather(geo.lat, geo.lng);
         if (w && document.getElementById("weatherCardBody")) {
@@ -1251,12 +1248,12 @@
     const fxBody = document.getElementById("fxCardBody");
     if (fxBody && geo.currencyCode && geo.currencyCode !== "CNY") {
       if (!cfg.enableFx) {
-        fxBody.innerHTML = `<span style="color:var(--ink-muted);">已在 API 控制台中关闭实时汇率。</span>`;
+        fxBody.innerHTML = `<span style="color:var(--ink-muted);">汇率展示已暂停，可在页脚「数据源诊断」中重新开启。</span>`;
       } else {
         const fx = await window.TravelApiConnectors.fetchFxRate(geo.currencyCode, "CNY");
         if (fx && document.getElementById("fxCardBody")) {
           const prov = document.getElementById("fxProviderLabel");
-          if (prov) prov.textContent = fx.provider || "免 Key 实时";
+          if (prov) prov.textContent = (fx.provider || "实时牌价").replace(/\s*\(免\s*Key\)/gi, "");
           document.getElementById("fxCardBody").innerHTML = `
             <div class="fx-rate-line">1 ${esc(fx.base)} ≈ ¥${esc(fx.rate)} CNY</div>
             <div class="fx-inverse">¥100 人民币 ≈ ${(100 * fx.inverseRate).toFixed(1)} ${esc(fx.base)}</div>
@@ -1306,7 +1303,7 @@
     const wikiBody = document.getElementById("wikiLiveBody");
     if (wikiBody) {
       if (!cfg.enableWiki) {
-        wikiBody.innerHTML = `<span style="color:var(--ink-muted);">已在 API 控制台中关闭 Wikipedia 免 Key 接口。</span>`;
+        wikiBody.innerHTML = `<span style="color:var(--ink-muted);">百科展示已暂停，可在页脚「数据源诊断」中重新开启。</span>`;
       } else {
         const wiki = await window.TravelApiConnectors.fetchWikiSummary(guide.wikiQueries?.cityTitle || guide.name);
         if (wiki && document.getElementById("wikiLiveBody")) {
@@ -1338,10 +1335,10 @@
 
       if (!hasGoogle && !hasTa) {
         liveRevStatus.textContent =
-          "当前展示每日联网沉淀的多平台精选口碑；填入 Google Places 或 TripAdvisor Key（搭配 ./start.sh）可实时混排全球游客原声点评。";
+          "汇集多平台真实出行口碑与本地食客反馈 · 欢迎点击右侧分享你的实测体验。";
       } else if (!pInfo.available) {
         liveRevStatus.textContent =
-          "检测到已配置 Google Places / TripAdvisor Key，请运行 ./start.sh 通过本地代理打开即可实时拉取原声评论。";
+          "当前离线/静态模式，展示本站精选多平台口碑。";
       } else {
         liveRevStatus.textContent = "正在通过本地代理实时拉取 Google Places / TripAdvisor 游客点评…";
         const [gRes, tRes] = await Promise.all([
@@ -1371,10 +1368,10 @@
         extraLivePhotos.length > 0;
 
       if (!hasAnyPhotoSource) {
-        statusEl.textContent = "当前未启用任何在线图片 API。";
-        grid.innerHTML = `<div class="empty-live-box" style="grid-column:1/-1;">点击右上角「API 数据源」开启 Wikimedia 免 Key 实景图或填入 Unsplash / Pexels Key。</div>`;
+        statusEl.textContent = "实景图集已暂停。";
+        grid.innerHTML = `<div class="empty-live-box" style="grid-column:1/-1;">实景图集已暂停，可在页脚「数据源诊断」中重新开启。</div>`;
       } else {
-        statusEl.textContent = `正在实时检索「${guide.name}」多平台实景图库…`;
+        statusEl.textContent = `正在同步「${guide.name}」更多城市实景照片…`;
         const { photos, errors } = await window.TravelApiConnectors.fetchDestinationGallery(guide);
         const allPhotos = [...extraLivePhotos, ...photos];
         if (!document.getElementById("liveGalleryGrid")) return;
@@ -1471,20 +1468,14 @@
         <p class="tagline">${esc(dest.tagline || "")}</p>
 
         <div class="planned-blueprint">
-          <strong>📋 每日自动化创作蓝图（${isMulti ? "大城市 · 3 天深度打磨模式" : "精选目的地 · 1 天完整成篇模式"}）：</strong>
-          ${
-            isMulti
-              ? `<ul>
-                  <li><strong>Day 1</strong>：城市总览、行前速览、深度人文历史时间轴、文化符号、片区格局与首批真实评价。</li>
-                  <li><strong>Day 2</strong>：扩充至 8–10 个核心与冷门打卡机位、1–3 日全景漫游路线与省时交通攻略。</li>
-                  <li><strong>Day 3</strong>：扩充至 8–10 家地道老字号/夜市美食、住宿片区对比、多平台深度避坑评价并完结归档。</li>
-                </ul>`
-              : `<ul>
-                  <li><strong>单日完整成篇</strong>：一次性完成人文历史、5–6 个必逛打卡点、5–6 家地道美食、漫游路线、行前避坑与多平台真实评价，同步接入天气/实景图库并导出 Markdown 合集。</li>
-                </ul>`
-          }
+          <strong>✨ 本站深度攻略正在采编中</strong>
+          <ul>
+            <li><strong>人文历史与片区</strong>：梳理当地历史脉络、文化符号与必懂片区格局。</li>
+            <li><strong>核心机位与动线</strong>：精选经典与小众打卡点，配套带坐标交互式漫游路线。</li>
+            <li><strong>地道寻味与口碑</strong>：整理本地老字号、避坑贴士与多平台真实出行评价。</li>
+          </ul>
           <p style="margin:10px 0 0;color:var(--ink-muted);font-size:12.5px;">
-            每日定时自动化（${esc(manifest.strategy?.schedule || "每天 09:00")}）将按路线图顺次自动解锁与更新本站内容。
+            预计随近期更新陆续上线，敬请期待。
           </p>
         </div>
 
@@ -1542,83 +1533,6 @@
       <section class="guide-section">
         <div class="section-header">
           <div>
-            <div class="section-kicker">YUYOUJI.APP ECOSYSTEM</div>
-            <h2>瑜游记 · 多级域名功能矩阵</h2>
-          </div>
-        </div>
-        <div class="subdomain-matrix">
-          <button class="subdomain-tile" data-nav-sub="map">
-            <span class="subdomain-host">map.yuyouji.app</span>
-            <strong>🗺️ 互动旅行地图 &amp; 足迹</strong>
-            <span>全屏中国+港澳地图与足迹点亮统计</span>
-          </button>
-          <button class="subdomain-tile" data-nav-sub="food">
-            <span class="subdomain-host">food.yuyouji.app</span>
-            <strong>🍜 寻味美食图鉴</strong>
-            <span>跨城老字号筛选与「想吃/已吃」打卡</span>
-          </button>
-          <button class="subdomain-tile" data-nav-sub="plan">
-            <span class="subdomain-host">plan.yuyouji.app</span>
-            <strong>📅 行程排期与预算台</strong>
-            <span>多日排期、打包清单与多币种汇率预算</span>
-          </button>
-          <a class="subdomain-tile" href="${WALKS_URL}">
-            <span class="subdomain-host">walks.yuyouji.app</span>
-            <strong>山海日行 · 街区漫游</strong>
-            <span>挑一条步行路线，逛老街、尝小吃</span>
-          </a>
-          <button class="subdomain-tile" data-nav-sub="api">
-            <span class="subdomain-host">api.yuyouji.app</span>
-            <strong>⚡ 开放数据 API 网关</strong>
-            <span>攻略/美食/天气/汇率实时 JSON 与在线试调</span>
-          </button>
-          <button class="subdomain-tile" data-jump-city="hong-kong">
-            <span class="subdomain-host">hk.yuyouji.app</span>
-            <strong>🇭🇰 香港直达专题</strong>
-            <span>3/3 完结篇：人文历史、9 机位与 10 老店</span>
-          </button>
-          <button class="subdomain-tile" data-jump-city="xian">
-            <span class="subdomain-host">xian.yuyouji.app</span>
-            <strong>🏯 西安直达专题</strong>
-            <span>十三朝古都连载专题，每日自动迭代</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="guide-section">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">DAILY CHANGELOG</div>
-            <h2>每日自动更新日志</h2>
-          </div>
-          <span style="font-size:12.5px;color:var(--ink-muted);">最近编译：${esc(s.builtAt)}</span>
-        </div>
-        <div class="changelog-list">
-          ${changelog
-            .map(
-              (log) => `
-            <div class="changelog-item">
-              <div class="changelog-top">
-                <div>
-                  <button class="changelog-city-btn" data-jump-city="${esc(log.cityId)}">${esc(log.cityName)}</button>
-                  <span class="dest-region-tag" style="margin-left:6px;">${esc(log.region || "")}</span>
-                  <span class="dest-status-badge in-progress" style="margin-left:6px;">${esc(log.stage || "")}</span>
-                </div>
-                <span class="changelog-date">${esc(log.date)}</span>
-              </div>
-              <p class="changelog-summary">${esc(log.summary)}</p>
-              <div class="dish-tags">
-                ${(log.addedSections || []).map((sec) => `<span class="dish-tag">+ ${esc(sec)}</span>`).join("")}
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </section>
-
-      <section class="guide-section">
-        <div class="section-header">
-          <div>
             <div class="section-kicker">CHINA &amp; HK-MACAU ATLAS</div>
             <h2>中国大陆与港澳八大区域路线图</h2>
           </div>
@@ -1647,7 +1561,97 @@
             .join("")}
         </div>
       </section>
+
+      <section class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">YUYOUJI.APP ECOSYSTEM</div>
+            <h2>瑜游记 · 专题频道入口</h2>
+          </div>
+        </div>
+        <div class="subdomain-matrix">
+          <button class="subdomain-tile" data-nav-sub="map">
+            <span class="subdomain-host">map.yuyouji.app</span>
+            <strong>🗺️ 互动旅行地图 &amp; 足迹</strong>
+            <span>全屏中国+港澳地图与足迹点亮统计</span>
+          </button>
+          <button class="subdomain-tile" data-nav-sub="food">
+            <span class="subdomain-host">food.yuyouji.app</span>
+            <strong>🍜 寻味美食图鉴</strong>
+            <span>跨城老字号筛选与「想吃/已吃」打卡</span>
+          </button>
+          <button class="subdomain-tile" data-nav-sub="plan">
+            <span class="subdomain-host">plan.yuyouji.app</span>
+            <strong>📅 行程排期与预算台</strong>
+            <span>多日排期、打包清单与多币种汇率预算</span>
+          </button>
+          <a class="subdomain-tile" href="${WALKS_URL}">
+            <span class="subdomain-host">walks.yuyouji.app</span>
+            <strong>山海日行 · 街区漫游</strong>
+            <span>挑一条步行路线，逛老街、尝小吃</span>
+          </a>
+          <button class="subdomain-tile" data-jump-city="hong-kong">
+            <span class="subdomain-host">hk.yuyouji.app</span>
+            <strong>🇭🇰 香港直达专题</strong>
+            <span>3/3 完结篇：人文历史、9 机位与 10 老店</span>
+          </button>
+          <button class="subdomain-tile" data-jump-city="xian">
+            <span class="subdomain-host">xian.yuyouji.app</span>
+            <strong>🏯 西安直达专题</strong>
+            <span>3/3 完结篇：十三朝古都、10 地标与 10 老店</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">RECENT UPDATES</div>
+            <h2>近期内容更新日志</h2>
+          </div>
+          <span style="font-size:12.5px;color:var(--ink-muted);">最近更新：${esc(s.builtAt)}</span>
+        </div>
+        <div class="changelog-list" id="changelogList">
+          ${changelog
+            .map(
+              (log, idx) => `
+            <div class="changelog-item"${idx >= 5 ? " hidden data-extra-changelog" : ""}>
+              <div class="changelog-top">
+                <div>
+                  <button class="changelog-city-btn" data-jump-city="${esc(log.cityId)}">${esc(log.cityName)}</button>
+                  <span class="dest-region-tag" style="margin-left:6px;">${esc(log.region || "")}</span>
+                  <span class="dest-status-badge in-progress" style="margin-left:6px;">${esc(log.stage || "")}</span>
+                </div>
+                <span class="changelog-date">${esc(log.date)}</span>
+              </div>
+              <p class="changelog-summary">${esc(log.summary)}</p>
+              <div class="dish-tags">
+                ${(log.addedSections || []).map((sec) => `<span class="dish-tag">+ ${esc(sec)}</span>`).join("")}
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+        ${
+          changelog.length > 5
+            ? `<div class="changelog-toggle-row">
+                <button type="button" class="btn ghost btn-sm" id="toggleAllChangelogBtn">展开全部 ${changelog.length} 条更新记录</button>
+              </div>`
+            : ""
+        }
+      </section>
     `;
+
+    const toggleLogBtn = document.getElementById("toggleAllChangelogBtn");
+    toggleLogBtn?.addEventListener("click", () => {
+      const extras = main.querySelectorAll("[data-extra-changelog]");
+      const expanded = toggleLogBtn.dataset.expanded === "1";
+      extras.forEach((el) => {
+        el.hidden = expanded;
+      });
+      toggleLogBtn.dataset.expanded = expanded ? "0" : "1";
+      toggleLogBtn.textContent = expanded ? `展开全部 ${changelog.length} 条更新记录` : "收起历史更新记录";
+    });
 
     main.querySelectorAll("[data-jump-city]").forEach((btn) => {
       btn.addEventListener("click", () => selectDestination(btn.dataset.jumpCity));
@@ -2017,11 +2021,26 @@
       closeMobileSidebar();
       renderCurrentView();
     });
-    document.getElementById("openOverviewBtn").addEventListener("click", () => {
+    document.getElementById("openOverviewBtn")?.addEventListener("click", () => {
       state.view = "overview";
       closeMobileSidebar();
       renderCurrentView();
     });
+    document.getElementById("openBookmarksSidebarBtn")?.addEventListener("click", () => {
+      state.view = "bookmarks";
+      closeMobileSidebar();
+      renderCurrentView();
+    });
+    document.getElementById("footerOverviewLink")?.addEventListener("click", () => {
+      navigateToSubsite("overview");
+    });
+    document.getElementById("footerApiPortalLink")?.addEventListener("click", (e) => {
+      if (!isProdApexOrSubdomain()) {
+        e.preventDefault();
+        navigateToSubsite("api");
+      }
+    });
+    document.getElementById("footerApiDiagLink")?.addEventListener("click", openApiModal);
     document.getElementById("navGuideBtn")?.addEventListener("click", () => navigateToSubsite("guide"));
     document.getElementById("navMapBtn")?.addEventListener("click", () => navigateToSubsite("map"));
     document.getElementById("navFoodBtn")?.addEventListener("click", () => navigateToSubsite("food"));
@@ -2033,8 +2052,8 @@
       renderCurrentView();
     });
 
-    document.getElementById("openApiModalBtn").addEventListener("click", openApiModal);
-    document.getElementById("openApiModalFooterBtn").addEventListener("click", () => {
+    document.getElementById("openApiModalBtn")?.addEventListener("click", openApiModal);
+    document.getElementById("openApiModalFooterBtn")?.addEventListener("click", () => {
       closeMobileSidebar();
       openApiModal();
     });
@@ -2118,7 +2137,7 @@
       window.TravelApiConnectors.resetConfig();
       updateApiStatusDot();
       closeApiModal();
-      showToast("已恢复免 Key 默认配置");
+      showToast("已恢复默认数据源配置");
       if (state.view === "guide" && guides[state.selectedId]) {
         hydrateLiveApis(guides[state.selectedId], true);
       }
