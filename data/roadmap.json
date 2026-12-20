@@ -403,10 +403,10 @@
       "province": "广东省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "世界美食之都的清晖园、双皮奶与桑基鱼塘",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-20",
       "geo": {
         "lat": 22.8051,
         "lng": 113.2935,
