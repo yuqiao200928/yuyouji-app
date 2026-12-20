@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-20 09:41:46",
+  "audited_at": "2026-12-20 14:40:16",
   "images": {
-    "total_jpeg_count": 468,
-    "before_total_mb": 77.93,
-    "after_total_mb": 77.86,
-    "slimmed_count": 1,
-    "saved_mb": 0.07,
-    "overweight_before_count": 1,
+    "total_jpeg_count": 474,
+    "before_total_mb": 78.89,
+    "after_total_mb": 78.89,
+    "slimmed_count": 0,
+    "saved_mb": 0.0,
+    "overweight_before_count": 0,
     "overweight_after_count": 0,
     "overweight_after": []
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 20,
-    "in_progress_count": 1,
+    "completed_count": 21,
+    "in_progress_count": 0,
     "planned_count": 11,
     "oldest_completed": [
       {
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "suzhou",
-    "city_name": "苏州",
-    "detail": "继续推进连载中城市【苏州】Stage 3/3"
+    "phase": "round1_unlock",
+    "action": "unlock_city",
+    "city_id": "shunde",
+    "city_name": "顺德",
+    "detail": "按 order 开启下一站【顺德】（单日完整成篇）"
   }
 }
