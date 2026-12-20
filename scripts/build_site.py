@@ -32,6 +32,18 @@ def write_text(path: Path, content: str) -> None:
         f.write(content)
 
 
+def short_lead(text: str, max_len: int = 24) -> str:
+    s = str(text or "").strip()
+    if not s:
+        return ""
+    for sep in ("（", "(", "：", ":", "；"):
+        if sep in s:
+            head = s.split(sep, 1)[0].strip()
+            if 2 <= len(head) <= max_len:
+                return head
+    return s[:max_len].strip()
+
+
 def render_guide_markdown(guide: dict[str, Any]) -> str:
     lines: list[str] = []
     status_map = {
@@ -302,13 +314,31 @@ def main() -> int:
         "builtAt": built_at,
     }
 
+    # Enrich manifest destinations in memory without bloating data/roadmap.json on disk
+    manifest_destinations: list[dict[str, Any]] = []
+    for dest in destinations:
+        item = dict(dest)
+        gid = dest["id"]
+        if gid in guides:
+            g = guides[gid]
+            qf = g.get("quickFacts", {})
+            item["englishName"] = g.get("englishName", "")
+            item["heroImage"] = g.get("hero", {}).get("image", "")
+            item["tags"] = (g.get("hero", {}).get("tags") or [])[:4]
+            item["daysShort"] = short_lead(qf.get("recommendedDays", ""), 16)
+            item["budgetShort"] = short_lead(qf.get("budgetPerDay", ""), 20)
+            item["seasonShort"] = short_lead(qf.get("bestSeason", ""), 22)
+            item["landmarkCount"] = len(g.get("landmarks", {}).get("items", []))
+            item["foodCount"] = len(g.get("foods", {}).get("items", []))
+        manifest_destinations.append(item)
+
     manifest = {
         "title": roadmap.get("title"),
         "subtitle": roadmap.get("subtitle"),
         "strategy": roadmap.get("strategy"),
         "regions": roadmap.get("regions", []),
         "stats": stats,
-        "destinations": destinations,
+        "destinations": manifest_destinations,
         "changelog": changelog,
     }
 

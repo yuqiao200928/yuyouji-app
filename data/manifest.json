@@ -26,7 +26,7 @@
     "totalFoods": 198,
     "totalReviews": 198,
     "totalUpdates": 49,
-    "builtAt": "2026-12-21 00:47"
+    "builtAt": "2026-12-21 01:09"
   },
   "destinations": [
     {
@@ -45,7 +45,20 @@
         "lat": 22.3193,
         "lng": 114.1694,
         "currencyCode": "HKD"
-      }
+      },
+      "englishName": "Hong Kong",
+      "heroImage": "assets/images/real/hk-hero.jpg",
+      "tags": [
+        "维港夜景",
+        "百年唐楼",
+        "港风人文",
+        "茶餐厅"
+      ],
+      "daysShort": "3–5 天",
+      "budgetShort": "¥700–1,300 / 人",
+      "seasonShort": "10 月至次年 3 月",
+      "landmarkCount": 9,
+      "foodCount": 10
     },
     {
       "order": 2,
@@ -63,7 +76,20 @@
         "lat": 34.3416,
         "lng": 108.9398,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Xi'an",
+      "heroImage": "assets/images/real/xian-hero.jpg",
+      "tags": [
+        "十三朝古都",
+        "明城墙暮色",
+        "博物馆之都",
+        "盛唐风貌"
+      ],
+      "daysShort": "3–5 天",
+      "budgetShort": "¥350–700 / 人",
+      "seasonShort": "3–5 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 3,
@@ -81,7 +107,20 @@
         "lat": 30.0028,
         "lng": 117.9889,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Hongcun",
+      "heroImage": "assets/images/real/hongcun-hero.jpg",
+      "tags": [
+        "世界文化遗产",
+        "中国画里乡村",
+        "南湖画桥",
+        "月沼倒影"
+      ],
+      "daysShort": "1.5–2 天",
+      "budgetShort": "¥300–650 / 人",
+      "seasonShort": "3–4 月",
+      "landmarkCount": 7,
+      "foodCount": 6
     },
     {
       "order": 4,
@@ -99,7 +138,20 @@
         "lat": 22.1987,
         "lng": 113.5439,
         "currencyCode": "MOP"
-      }
+      },
+      "englishName": "Macau",
+      "heroImage": "assets/images/real/macau-hero.jpg",
+      "tags": [
+        "澳门历史城区",
+        "大三巴牌坊",
+        "土生葡国菜",
+        "葡式碎石路"
+      ],
+      "daysShort": "2–3 天",
+      "budgetShort": "¥550–1,400 / 人",
+      "seasonShort": "10 月下旬–次年 2 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 5,
@@ -117,7 +169,20 @@
         "lat": 30.5728,
         "lng": 104.0668,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Chengdu",
+      "heroImage": "assets/images/real/chengdu-hero.jpg",
+      "tags": [
+        "古蜀文明",
+        "大熊猫基地",
+        "盖碗茶馆",
+        "川味红油"
+      ],
+      "daysShort": "3–5 天",
+      "budgetShort": "¥350–750 / 人",
+      "seasonShort": "3–6 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 6,
@@ -135,7 +200,20 @@
         "lat": 23.657,
         "lng": 116.6226,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Chaozhou",
+      "heroImage": "assets/images/real/chaozhou-hero.jpg",
+      "tags": [
+        "广济桥十八梭船",
+        "23座明清牌坊",
+        "世界美食之都",
+        "潮州工夫茶"
+      ],
+      "daysShort": "1.5–2.5 天",
+      "budgetShort": "¥300–650 / 人",
+      "seasonShort": "10 月–次年 4 月",
+      "landmarkCount": 8,
+      "foodCount": 8
     },
     {
       "order": 7,
@@ -153,7 +231,20 @@
         "lat": 39.9042,
         "lng": 116.4074,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Beijing",
+      "heroImage": "assets/images/real/beijing-hero.jpg",
+      "tags": [
+        "北京中轴线",
+        "紫禁城",
+        "三千年古都",
+        "胡同四合院"
+      ],
+      "daysShort": "4–6 天",
+      "budgetShort": "¥450–900 / 人",
+      "seasonShort": "9–10 月秋高气爽",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 8,
@@ -171,7 +262,20 @@
         "lat": 42.8913,
         "lng": 129.5089,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Yanji",
+      "heroImage": "assets/images/real/yanji-hero.jpg",
+      "tags": [
+        "水上市场早市",
+        "延大双语弹幕墙",
+        "朝鲜族民俗园旅拍",
+        "带冰碴延吉冷面"
+      ],
+      "daysShort": "2–3 天",
+      "budgetShort": "¥280–550 / 人",
+      "seasonShort": "6–10 月",
+      "landmarkCount": 7,
+      "foodCount": 7
     },
     {
       "order": 9,
@@ -189,7 +293,20 @@
         "lat": 30.2741,
         "lng": 120.1551,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Hangzhou",
+      "heroImage": "assets/images/real/hangzhou-hero.jpg",
+      "tags": [
+        "三项世界遗产",
+        "西湖十景",
+        "灵隐飞来峰",
+        "南宋宋韵"
+      ],
+      "daysShort": "3–5 天",
+      "budgetShort": "¥400–800 / 人",
+      "seasonShort": "3–4 月春茶与太子湾樱花郁金香季",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 10,
@@ -207,7 +324,20 @@
         "lat": 30.5928,
         "lng": 114.3055,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Wuhan",
+      "heroImage": "assets/images/real/wuhan-hero.jpg",
+      "tags": [
+        "两江三镇",
+        "黄鹤楼",
+        "曾侯乙编钟",
+        "汉口老租界"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥350–700 / 人",
+      "seasonShort": "3 月下旬–4 月上旬樱花季",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 11,
@@ -225,7 +355,20 @@
         "lat": 24.8741,
         "lng": 118.6757,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Quanzhou",
+      "heroImage": "assets/images/real/quanzhou-hero.jpg",
+      "tags": [
+        "宋元世界海洋商贸中心",
+        "开元寺东西双塔",
+        "半城烟火半城仙",
+        "水门巷面线糊"
+      ],
+      "daysShort": "2–3 天",
+      "budgetShort": "¥260–520 / 人",
+      "seasonShort": "10 月–次年 4 月",
+      "landmarkCount": 8,
+      "foodCount": 7
     },
     {
       "order": 12,
@@ -243,7 +386,20 @@
         "lat": 29.563,
         "lng": 106.5516,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Chongqing",
+      "heroImage": "assets/images/real/chongqing-hero.jpg",
+      "tags": [
+        "8D魔幻山城",
+        "洪崖洞夜景",
+        "李子坝穿楼",
+        "长江索道"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥350–680 / 人",
+      "seasonShort": "3–5 月春暖山花开与 10–11 月秋高气",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 13,
@@ -261,7 +417,20 @@
         "lat": 37.202,
         "lng": 112.1757,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Pingyao Ancient City",
+      "heroImage": "assets/images/real/pingyao-hero.jpg",
+      "tags": [
+        "1997世界文化遗产",
+        "一城两寺",
+        "日升昌中国现代银行鼻祖",
+        "6.2公里明代龟城墙"
+      ],
+      "daysShort": "1.5–2 天",
+      "budgetShort": "¥280–580 / 人",
+      "seasonShort": "4–6 月与 9–10 月",
+      "landmarkCount": 8,
+      "foodCount": 7
     },
     {
       "order": 14,
@@ -279,7 +448,20 @@
         "lat": 23.1291,
         "lng": 113.2644,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Guangzhou",
+      "heroImage": "assets/images/real/guangzhou-hero.jpg",
+      "tags": [
+        "千年商都",
+        "西关骑楼",
+        "一盅两件",
+        "陈家祠"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥380–750 / 人",
+      "seasonShort": "10 月下旬至次年 1 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 15,
@@ -297,7 +479,20 @@
         "lat": 40.1421,
         "lng": 94.662,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Dunhuang",
+      "heroImage": "assets/images/real/dunhuang-hero.jpg",
+      "tags": [
+        "1987世界文化遗产莫高窟",
+        "A类票提前30天抢票",
+        "鸣沙山月牙泉三日复入",
+        "阳关玉门关边塞诗魂"
+      ],
+      "daysShort": "2.5–3 天",
+      "budgetShort": "¥450–850 / 人",
+      "seasonShort": "5–6 月",
+      "landmarkCount": 8,
+      "foodCount": 7
     },
     {
       "order": 16,
@@ -315,7 +510,20 @@
         "lat": 31.2304,
         "lng": 121.4737,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Shanghai",
+      "heroImage": "assets/images/real/shanghai-hero.jpg",
+      "tags": [
+        "海派风华",
+        "外滩夜景",
+        "石库门弄堂",
+        "衡复梧桐区"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥480–950 / 人",
+      "seasonShort": "3–5 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 17,
@@ -333,7 +541,20 @@
         "lat": 45.8038,
         "lng": 126.535,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Harbin",
+      "heroImage": "assets/images/real/harbin-hero.jpg",
+      "tags": [
+        "冰雪大世界",
+        "圣索菲亚教堂",
+        "中央大街",
+        "东方莫斯科"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥380–850 / 人",
+      "seasonShort": "12 月中下旬–次年 2 月中旬",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 18,
@@ -351,7 +572,20 @@
         "lat": 29.2688,
         "lng": 117.1784,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Jingdezhen",
+      "heroImage": "assets/images/real/jingdezhen-hero.jpg",
+      "tags": [
+        "1004年宋真宗赐名景德",
+        "御窑博物馆红砖拱券",
+        "陶瓷博物馆无语佛",
+        "周六上午乐天集市"
+      ],
+      "daysShort": "2.5–3 天",
+      "budgetShort": "¥350–650 / 人",
+      "seasonShort": "3–5 月",
+      "landmarkCount": 8,
+      "foodCount": 7
     },
     {
       "order": 19,
@@ -369,7 +603,20 @@
         "lat": 25.6065,
         "lng": 100.2676,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Dali",
+      "heroImage": "assets/images/real/dali-hero.jpg",
+      "tags": [
+        "苍山洱海",
+        "风花雪月",
+        "崇圣寺三塔",
+        "海西生态廊道"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥350–750 / 人",
+      "seasonShort": "3–5 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 20,
@@ -387,7 +634,20 @@
         "lat": 34.6197,
         "lng": 112.454,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Luoyang",
+      "heroImage": "assets/images/real/luoyang-hero.jpg",
+      "tags": [
+        "十三朝古都神都",
+        "龙门石窟卢舍那",
+        "洛阳博物馆周一闭馆",
+        "白马寺四国佛殿"
+      ],
+      "daysShort": "2.5–3 天",
+      "budgetShort": "¥350–650 / 人",
+      "seasonShort": "4 月",
+      "landmarkCount": 8,
+      "foodCount": 7
     },
     {
       "order": 21,
@@ -405,7 +665,20 @@
         "lat": 31.299,
         "lng": 120.5853,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Suzhou",
+      "heroImage": "assets/images/real/suzhou-hero.jpg",
+      "tags": [
+        "江南古典园林",
+        "苏州博物馆",
+        "平江路支巷",
+        "虎丘云岩斜塔"
+      ],
+      "daysShort": "2–3 天",
+      "budgetShort": "¥350–780 / 人",
+      "seasonShort": "3–5 月",
+      "landmarkCount": 10,
+      "foodCount": 10
     },
     {
       "order": 22,
@@ -423,7 +696,20 @@
         "lat": 22.8051,
         "lng": 113.2935,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Shunde",
+      "heroImage": "assets/images/real/shunde-qinghui.jpg",
+      "tags": [
+        "世界美食之都",
+        "清晖园岭南名园",
+        "双皮奶与金榜水牛奶",
+        "毋米粥底火锅"
+      ],
+      "daysShort": "2 天 1 晚",
+      "budgetShort": "¥300–650 / 人",
+      "seasonShort": "10 月至次年 4 月最佳",
+      "landmarkCount": 8,
+      "foodCount": 8
     },
     {
       "order": 23,
@@ -441,7 +727,20 @@
         "lat": 32.0603,
         "lng": 118.7969,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Nanjing",
+      "heroImage": "assets/images/real/nanjing-hero.jpg",
+      "tags": [
+        "六朝古都",
+        "南京博物院",
+        "中山陵梧桐大道",
+        "明城墙台城"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥350–750 / 人",
+      "seasonShort": "3–4 月",
+      "landmarkCount": 4,
+      "foodCount": 4
     },
     {
       "order": 24,

@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261220-s1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261221-s2" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -22,7 +22,7 @@
     <!-- Left Selectable Directory Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="目的地目录导航">
       <div class="sidebar-header">
-        <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" title="返回合集总览">
+        <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" title="返回瑜游记首页">
           <span class="brand-seal" aria-hidden="true">瑜游</span>
           <div class="brand-text">
             <h1>瑜游记</h1>
@@ -82,7 +82,8 @@
         </div>
 
         <div class="topbar-center" id="ecosystemNav">
-          <button class="view-pill active" data-view="guide" data-subdomain="yuyouji.app" id="navGuideBtn">📖 攻略</button>
+          <button class="view-pill active" data-view="home" data-subdomain="yuyouji.app" id="navHomeBtn">🏠 首页</button>
+          <button class="view-pill" data-view="guide" data-subdomain="yuyouji.app" id="navGuideBtn">📖 攻略</button>
           <button class="view-pill" data-view="map" data-subdomain="map.yuyouji.app" id="navMapBtn">🗺️ 地图</button>
           <button class="view-pill" data-view="food" data-subdomain="food.yuyouji.app" id="navFoodBtn">🍜 寻味</button>
           <button class="view-pill" data-view="plan" data-subdomain="plan.yuyouji.app" id="navPlanBtn">📅 行程</button>
@@ -126,9 +127,9 @@
 
   <!-- Mobile Bottom App Tab Bar -->
   <nav class="mobile-tabbar" id="mobileTabbar" aria-label="移动端主导航">
-    <button class="tabbar-btn active" data-tab="guide">
-      <span class="tabbar-icon">📖</span>
-      <span>攻略</span>
+    <button class="tabbar-btn active" data-tab="home">
+      <span class="tabbar-icon">🏠</span>
+      <span>首页</span>
     </button>
     <button class="tabbar-btn" data-tab="map">
       <span class="tabbar-icon">🗺️</span>
@@ -171,7 +172,7 @@
           <div class="api-provider-head">
             <div>
               <h3>原生双端安装包直达（Android APK · iOS IPA · 自动热更新）</h3>
-              <p>随包内置最新全量实景图文、NASA 3D 卫星地球与单城 3D 建筑馆，断网也能畅游；联网启动后自动热更新每 5 小时新增城市，无需频繁重装。</p>
+              <p>随包内置最新全量实景图文、NASA 3D 卫星地球与交互式漫游地图，断网也能畅游；联网启动后自动热更新每 5 小时新增城市，无需频繁重装。</p>
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
@@ -380,10 +381,9 @@
   <script src="data/bundle.js"></script>
   <script src="js/api-connectors.js"></script>
   <script src="js/globe3d.js"></script>
-  <script src="js/city3d.js"></script>
   <script src="js/route-map.js"></script>
   <script src="js/interactive.js"></script>
   <script src="js/subapps.js"></script>
-  <script src="js/app.js?v=walks-public-1"></script>
+  <script src="js/app.js?v=20261221-s2"></script>
 </body>
 </html>
