@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-20 04:43:00",
+  "audited_at": "2026-12-20 09:41:46",
   "images": {
-    "total_jpeg_count": 462,
-    "before_total_mb": 76.9,
-    "after_total_mb": 76.9,
-    "slimmed_count": 0,
-    "saved_mb": 0.0,
-    "overweight_before_count": 0,
+    "total_jpeg_count": 468,
+    "before_total_mb": 77.93,
+    "after_total_mb": 77.86,
+    "slimmed_count": 1,
+    "saved_mb": 0.07,
+    "overweight_before_count": 1,
     "overweight_after_count": 0,
     "overweight_after": []
   },
@@ -51,6 +51,6 @@
     "action": "advance_stage",
     "city_id": "suzhou",
     "city_name": "苏州",
-    "detail": "继续推进连载中城市【苏州】Stage 2/3"
+    "detail": "继续推进连载中城市【苏州】Stage 3/3"
   }
 }
