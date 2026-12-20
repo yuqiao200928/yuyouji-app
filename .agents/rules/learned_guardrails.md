@@ -11,3 +11,4 @@
 7. **Wikimedia 抓图防地铁站/同名商业误匹配**：检索与地铁站同名的古建地标（如 `应天门`、`丽景门`）或古城商业区时，Wikimedia 相关性首位易命中地铁站台或连锁餐饮外观；应优先核对候选文件名（排除 `Station` / `Platform` 等）或使用精确英文地标名（如 `Yingtian Gate at Night`），并在抓图后抽检实景主体一致。
 8. **Wikimedia 地标抓图防古画/展板/文创雪糕误匹配**：搜索博物馆或古塔等文化地标时，泛关键词（如 `Museum exterior` / `Pagoda`）易命中馆藏古画、展厅导览墙或景区文创雪糕广告牌；应先在 Commons 检索 `intitle:` 精确建筑名并核对文件名，且写入 JSON 前务必用 `read_file` 抽检确认实景主体与地点一致。
 9. **华南与港澳地标 Wikimedia 繁简词条互补检索**：珠三角与粤港澳冷门地标或传统名点（如顺德清晖园、华盖路、双皮奶、腊味煲仔饭）在 Wikimedia Commons 常以繁体（`清暉園`、`順德`、`華蓋路`）或 `intitle:` 英文归档，纯简体关键词易返回 0 结果；检索时应同步使用英文名、繁体名与 `intitle:` 精确前缀。
+10. **Wikimedia API 批量检索防 429 限流与 `sips` 原地覆盖陷阱**：批量检索 Commons 候选图时每次请求间隔 `1.2–1.5s` 可稳定规避 `HTTP 429 Too Many Requests`（且 `intitle:` 勿带逗号）；用 macOS `sips` 压缩图片时不能直接 `--out` 原路径覆盖，须先输出到 `.tmp.jpg` 再 `mv` 替换，并随后用 `rsi_site_audit.py --slim` 复核 `<= 200 KB`。

@@ -421,10 +421,10 @@
       "province": "江苏省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "紫金山梧桐大道、明城墙与六朝金粉烟水",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-21",
       "geo": {
         "lat": 32.0603,
         "lng": 118.7969,
