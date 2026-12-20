@@ -12,3 +12,4 @@
 8. **Wikimedia 地标抓图防古画/展板/文创雪糕误匹配**：搜索博物馆或古塔等文化地标时，泛关键词（如 `Museum exterior` / `Pagoda`）易命中馆藏古画、展厅导览墙或景区文创雪糕广告牌；应先在 Commons 检索 `intitle:` 精确建筑名并核对文件名，且写入 JSON 前务必用 `read_file` 抽检确认实景主体与地点一致。
 9. **华南与港澳地标 Wikimedia 繁简词条互补检索**：珠三角与粤港澳冷门地标或传统名点（如顺德清晖园、华盖路、双皮奶、腊味煲仔饭）在 Wikimedia Commons 常以繁体（`清暉園`、`順德`、`華蓋路`）或 `intitle:` 英文归档，纯简体关键词易返回 0 结果；检索时应同步使用英文名、繁体名与 `intitle:` 精确前缀。
 10. **Wikimedia API 批量检索防 429 限流与 `sips` 原地覆盖陷阱**：批量检索 Commons 候选图时每次请求间隔 `1.2–1.5s` 可稳定规避 `HTTP 429 Too Many Requests`（且 `intitle:` 勿带逗号）；用 macOS `sips` 压缩图片时不能直接 `--out` 原路径覆盖，须先输出到 `.tmp.jpg` 再 `mv` 替换，并随后用 `rsi_site_audit.py --slim` 复核 `<= 200 KB`。
+11. **`fetch_real_photos.py` 200–220 KB 边缘图二次瘦身参数**：`fetch_real_photos.py` 二次压缩（1080px / quality 66）后高细节图偶仍落于 `201–220 KB`（恰好低于 `rsi_site_audit.py --slim` 的 `220 KB` 触发线但高于 `200 KB` 目标）；对此类边缘图若用 `sips` 以 `quality >= 70` 再压反而会体积反弹膨胀，须直接用 `-Z 1000 -s formatOptions 62` 压至 `<= 200 KB`。

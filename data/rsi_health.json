@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-21 00:46:37",
+  "audited_at": "2026-12-21 04:40:59",
   "images": {
-    "total_jpeg_count": 499,
-    "before_total_mb": 82.86,
-    "after_total_mb": 82.86,
+    "total_jpeg_count": 505,
+    "before_total_mb": 83.84,
+    "after_total_mb": 83.84,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -51,6 +51,6 @@
     "action": "advance_stage",
     "city_id": "nanjing",
     "city_name": "南京",
-    "detail": "继续推进连载中城市【南京】Stage 2/3"
+    "detail": "继续推进连载中城市【南京】Stage 3/3"
   }
 }
