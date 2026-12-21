@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-21 04:40:59",
+  "audited_at": "2026-12-21 09:48:43",
   "images": {
-    "total_jpeg_count": 505,
-    "before_total_mb": 83.84,
-    "after_total_mb": 83.84,
+    "total_jpeg_count": 511,
+    "before_total_mb": 84.71,
+    "after_total_mb": 84.71,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,8 +13,8 @@
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 22,
-    "in_progress_count": 1,
+    "completed_count": 23,
+    "in_progress_count": 0,
     "planned_count": 9,
     "oldest_completed": [
       {
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "nanjing",
-    "city_name": "南京",
-    "detail": "继续推进连载中城市【南京】Stage 3/3"
+    "phase": "round1_unlock",
+    "action": "unlock_city",
+    "city_id": "kashgar",
+    "city_name": "喀什古城",
+    "detail": "按 order 开启下一站【喀什古城】（单日完整成篇）"
   }
 }
