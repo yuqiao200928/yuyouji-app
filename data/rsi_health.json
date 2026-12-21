@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-21 19:45:46",
+  "audited_at": "2026-12-22 00:44:36",
   "images": {
-    "total_jpeg_count": 546,
-    "before_total_mb": 90.38,
-    "after_total_mb": 90.38,
+    "total_jpeg_count": 552,
+    "before_total_mb": 91.38,
+    "after_total_mb": 91.38,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -51,6 +51,6 @@
     "action": "advance_stage",
     "city_id": "changsha",
     "city_name": "长沙",
-    "detail": "继续推进连载中城市【长沙】Stage 2/3"
+    "detail": "继续推进连载中城市【长沙】Stage 3/3"
   }
 }
