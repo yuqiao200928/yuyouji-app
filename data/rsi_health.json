@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-21 09:48:43",
+  "audited_at": "2026-12-21 14:48:56",
   "images": {
-    "total_jpeg_count": 511,
-    "before_total_mb": 84.71,
-    "after_total_mb": 84.71,
+    "total_jpeg_count": 533,
+    "before_total_mb": 88.3,
+    "after_total_mb": 88.3,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,9 +13,9 @@
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 23,
+    "completed_count": 24,
     "in_progress_count": 0,
-    "planned_count": 9,
+    "planned_count": 8,
     "oldest_completed": [
       {
         "id": "hong-kong",
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round1_unlock",
     "action": "unlock_city",
-    "city_id": "kashgar",
-    "city_name": "喀什古城",
-    "detail": "按 order 开启下一站【喀什古城】（单日完整成篇）"
+    "city_id": "changsha",
+    "city_name": "长沙",
+    "detail": "按 order 开启下一站【长沙】（Stage 1/3）"
   }
 }
