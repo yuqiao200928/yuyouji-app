@@ -18,15 +18,15 @@
   ],
   "stats": {
     "totalPlanned": 32,
-    "unlockedCount": 24,
+    "unlockedCount": 25,
     "completedCount": 24,
-    "inProgressCount": 0,
-    "plannedCount": 8,
-    "totalLandmarks": 217,
-    "totalFoods": 213,
-    "totalReviews": 211,
-    "totalUpdates": 52,
-    "builtAt": "2026-12-21 14:49"
+    "inProgressCount": 1,
+    "plannedCount": 7,
+    "totalLandmarks": 221,
+    "totalFoods": 217,
+    "totalReviews": 216,
+    "totalUpdates": 53,
+    "builtAt": "2026-12-21 19:45"
   },
   "destinations": [
     {
@@ -781,15 +781,28 @@
       "province": "湖南省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
-      "tagline": "岳麓书院文脉、湘江夜色与热辣宵夜江湖",
-      "lastUpdated": null,
+      "currentStage": 1,
+      "status": "in-progress",
+      "tagline": "岳麓书院文脉、湘江橘子洲夜色与热辣宵夜江湖",
+      "lastUpdated": "2026-12-21",
       "geo": {
         "lat": 28.2282,
         "lng": 112.9388,
         "currencyCode": "CNY"
-      }
+      },
+      "englishName": "Changsha",
+      "heroImage": "assets/images/real/changsha-hero.jpg",
+      "tags": [
+        "楚汉名城",
+        "湖南博物院",
+        "岳麓书院爱晚亭",
+        "橘子洲头"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥320–650 / 人",
+      "seasonShort": "3–5 月春花烂漫",
+      "landmarkCount": 4,
+      "foodCount": 4
     },
     {
       "order": 26,
@@ -919,6 +932,21 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21 19:50（晚间 20:00 轮次 · 深度连载 1/3）",
+      "cityId": "changsha",
+      "cityName": "长沙",
+      "region": "华中",
+      "stage": "第 1/3 天 · 楚汉三千年文脉、博物院/岳麓/橘子洲双系统预约铁律与星城先导指南",
+      "mode": "multi-day",
+      "summary": "开启华中 NO.25【长沙】Stage 1/3 深度连载：系统梳理战国“屈贾之乡”与贾谊故居、西汉长沙国马王堆汉墓考古传奇、唐代“黑石号”铜官窑海上丝路瓷韵、北宋岳麓书院创立与“朱张会讲”、明清四大米市与近代湖湘潮头直至 1938“文夕大火”、四次长沙会战与当代“山水洲城”新生的 6 节点历史脉络、四大文化主题与四大片区格局（五一—太平—坡子街商圈 / 岳麓山—麓山南路大学城 / 橘子洲—湘江中路—杜甫江阁—潮宗街 / 湖南博物院与洋湖双馆）；联网核验湖南博物院（免费须提前 7 天每晚 20:00 实名抢票、周一闭馆及防代抢提醒）、岳麓山与橘子洲（免费须提前 3 天于“岳麓山橘子洲旅游区”预约）vs 岳麓书院（独立 ¥40 须单独于“岳麓书院”公众号购票防搞混）、杜甫江阁（外景拍照免费、登阁约 ¥18）及黄花机场地铁 6 号线（¥7–8/50 分钟）vs 磁浮快线（¥20/20 分钟直连高铁长沙南站）与长沙站区别；上线 4 处先导核心地标、4 类星城代表风味（黑色经典等臭豆腐与糖油粑粑、笨萝卜 16:00 错峰取号与小炒湘菜、公交新村/肆姐手工扁粉与米粉街、口味虾夜宵与茶颜悦色免排队技巧）、1 条 6 站带精准 WGS-84 经纬度的先导全景路线、6 条避坑贴士与 5 组小红书/马蜂窝/知乎/大众点评真实口碑；全量从 Wikimedia Commons 抓取并人工视觉核验 13 张独立高清实景摄影，压缩后单图均 <= 200 KB（0 重复）；同步配置 12 组精准中文维基百科与 Wikimedia Commons 检索词及 12+10 组 Google/TripAdvisor 检索配置。下一轮 5 小时定时任务（00:00 轮次）将推进长沙 Stage 2/3（扩充至 8–10 处核心地标含潮宗街、天心阁、谢子龙影像艺术馆、李自健美术馆、滨江三馆一厅等，并上线 3 条完整带坐标路线）。",
+      "addedSections": [
+        "楚汉屈贾之乡、马王堆汉墓、唐长沙窑、岳麓书院至“文夕大火”新生 6 节点历史脉络、四大文化密码与四大片区格局",
+        "4 处先导核心地标（湖南博物院/岳麓山岳麓书院爱晚亭/橘子洲/杜甫江阁太平老街，核验双预约系统与闭馆日）+ 4 类臭豆腐/小炒湘菜/手工扁粉/口味虾茶颜风味（13 张独立 Wikimedia 实景摄影，0 重复，均 <= 200 KB）",
+        "1 条 6 站带精准 WGS-84 经纬度的文脉湘江先导路线 + 6 条抢票/双预约/小火车/机场地铁/笨萝卜取号避坑贴士",
+        "5 组多平台真实口碑汇总 + 12 组精准中文维基百科与 Wikimedia Commons 词条 + 22 组 Google/TripAdvisor 检索配置"
+      ]
+    },
     {
       "date": "2026-12-21 14:48（下午 15:00 轮次 · 单轮完结）",
       "cityId": "kashgar",
