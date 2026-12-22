@@ -6,7 +6,7 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261222-1944";
+const CACHE_VERSION = "shanhai-v20261223-0050";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

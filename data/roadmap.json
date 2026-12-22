@@ -493,10 +493,10 @@
       "province": "山西省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "云冈石窟北魏遗韵、悬空寺与辽金古建宝库",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-23",
       "geo": {
         "lat": 40.0768,
         "lng": 113.3001,
