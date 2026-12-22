@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-22 04:50:10",
+  "audited_at": "2026-12-22 09:44:09",
   "images": {
-    "total_jpeg_count": 558,
-    "before_total_mb": 92.32,
-    "after_total_mb": 92.32,
+    "total_jpeg_count": 571,
+    "before_total_mb": 94.48,
+    "after_total_mb": 94.48,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -14,8 +14,8 @@
   "guides": {
     "total_planned": 32,
     "completed_count": 25,
-    "in_progress_count": 0,
-    "planned_count": 7,
+    "in_progress_count": 1,
+    "planned_count": 6,
     "oldest_completed": [
       {
         "id": "hong-kong",
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_unlock",
-    "action": "unlock_city",
+    "phase": "round1_continue",
+    "action": "advance_stage",
     "city_id": "guilin-yangshuo",
     "city_name": "桂林与阳朔",
-    "detail": "按 order 开启下一站【桂林与阳朔】（Stage 1/3）"
+    "detail": "继续推进连载中城市【桂林与阳朔】Stage 2/3"
   }
 }
