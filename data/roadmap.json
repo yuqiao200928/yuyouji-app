@@ -511,10 +511,10 @@
       "province": "西藏自治区",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "日光之城的布达拉宫、八廓街转经与甜茶馆",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-23",
       "geo": {
         "lat": 29.6525,
         "lng": 91.1721,
