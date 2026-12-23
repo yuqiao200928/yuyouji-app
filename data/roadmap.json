@@ -529,10 +529,10 @@
       "province": "山东省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "红瓦绿树碧海蓝天与老城区海风精酿",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-23",
       "geo": {
         "lat": 36.0671,
         "lng": 120.3826,
