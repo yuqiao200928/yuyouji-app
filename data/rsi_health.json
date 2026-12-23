@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-24 00:46:20",
+  "audited_at": "2026-12-24 04:43:09",
   "images": {
-    "total_jpeg_count": 648,
-    "before_total_mb": 107.05,
-    "after_total_mb": 107.05,
+    "total_jpeg_count": 654,
+    "before_total_mb": 108.1,
+    "after_total_mb": 108.1,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,8 +13,8 @@
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 28,
-    "in_progress_count": 1,
+    "completed_count": 29,
+    "in_progress_count": 0,
     "planned_count": 3,
     "oldest_completed": [
       {
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "qingdao",
-    "city_name": "青岛",
-    "detail": "继续推进连载中城市【青岛】Stage 3/3"
+    "phase": "round1_unlock",
+    "action": "unlock_city",
+    "city_id": "xiamen",
+    "city_name": "厦门",
+    "detail": "按 order 开启下一站【厦门】（Stage 1/3）"
   }
 }
