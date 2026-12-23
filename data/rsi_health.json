@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-23 09:46:51",
+  "audited_at": "2026-12-23 14:41:29",
   "images": {
-    "total_jpeg_count": 623,
-    "before_total_mb": 102.97,
-    "after_total_mb": 102.97,
+    "total_jpeg_count": 629,
+    "before_total_mb": 103.9,
+    "after_total_mb": 103.9,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,8 +13,8 @@
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 27,
-    "in_progress_count": 1,
+    "completed_count": 28,
+    "in_progress_count": 0,
     "planned_count": 4,
     "oldest_completed": [
       {
@@ -47,10 +47,10 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "lhasa",
-    "city_name": "拉萨",
-    "detail": "继续推进连载中城市【拉萨】Stage 3/3"
+    "phase": "round1_unlock",
+    "action": "unlock_city",
+    "city_id": "qingdao",
+    "city_name": "青岛",
+    "detail": "按 order 开启下一站【青岛】（Stage 1/3）"
   }
 }
