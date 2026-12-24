@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>瑜游记 YuYouJi — 中国大陆与港澳实景深度旅行攻略</title>
   <meta name="description" content="瑜游记（yuyouji.app）每日迭代更新的中国大陆与港澳旅游攻略合集，涵盖人文历史、核心打卡点、地道美食、漫游路线与多平台真实评价。" />
   <meta name="theme-color" content="#1d4e42" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261225-ab4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261225-ab5" />
 </head>
 <body>
   <div class="app-shell is-commercial" id="appShell">
@@ -93,12 +93,6 @@
           </nav>
 
           <div class="header-actions">
-            <button type="button" class="header-ghost-btn" id="openSidebarBtn" title="展开全部城市目录（快捷键 /）" aria-label="展开全部城市目录">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h10"/>
-              </svg>
-              <span class="hide-lg">目录</span>
-            </button>
             <button type="button" class="header-ghost-btn" id="openWishlistBtn" title="心愿单与笔记" aria-label="心愿单">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -113,7 +107,6 @@
               </svg>
               <span class="hide-lg">下载 App</span>
             </button>
-            <button type="button" class="icon-btn theme-icon-btn" id="themeToggleBtn" title="切换宣纸日间 / 墨韵夜间主题" aria-label="切换日夜主题">🌙</button>
             <button type="button" class="btn-pine header-cta" id="openTripDrawerBtn">
               <span>我的行程单</span>
               <span class="count-badge light" id="tripCount">0</span>
@@ -155,6 +148,7 @@
               <button type="button" data-footer-nav="workbench">出行决策台</button>
               <button type="button" data-footer-nav="plan">行程排期与预算</button>
               <button type="button" id="footerOverviewLink">全国路线图与日志</button>
+              <button type="button" id="footerDirLink">全部城市目录</button>
               <a href="https://walks.yuyouji.app/" target="_blank" rel="noopener noreferrer">山海日行 · 街区漫游 ↗</a>
             </div>
             <div class="footer-col">
@@ -216,6 +210,20 @@
       <button type="button" class="btn-pine btn-sm" id="exportTripPdfBtn">导出 PDF</button>
     </div>
   </aside>
+
+  <!-- Place / Food Clean Detail Modal -->
+  <div class="modal-overlay" id="placeDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="placeDetailTitle">
+    <div class="modal-card modal-card-place">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h2 id="placeDetailTitle">详情</h2>
+          <p class="modal-subtitle" id="placeDetailSubtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closePlaceDetailBtn" aria-label="关闭详情">✕</button>
+      </div>
+      <div class="modal-body" id="placeDetailBody"></div>
+    </div>
+  </div>
 
   <!-- Wishlist Modal (synced with shanhai_travel_bookmarks_v1) -->
   <div class="modal-overlay" id="wishlistModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle">
@@ -470,6 +478,6 @@
   <script src="js/route-map.js"></script>
   <script src="js/interactive.js"></script>
   <script src="js/subapps.js"></script>
-  <script src="js/app.js?v=20261225-ab4"></script>
+  <script src="js/app.js?v=20261225-ab5"></script>
 </body>
 </html>
