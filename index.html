@@ -3,33 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>瑜游记 · 山海行纪 — 中国大陆与港澳旅游攻略合集</title>
+  <title>瑜游记 YuYouJi — 中国大陆与港澳实景深度旅行攻略</title>
   <meta name="description" content="瑜游记（yuyouji.app）每日迭代更新的中国大陆与港澳旅游攻略合集，涵盖人文历史、核心打卡点、地道美食、漫游路线与多平台真实评价。" />
-  <meta name="theme-color" content="#b33a2b" />
+  <meta name="theme-color" content="#1d4e42" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="瑜游记" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261221-s2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261225-ab1" />
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <!-- Mobile backdrop -->
+  <div class="app-shell is-commercial" id="appShell">
+    <!-- Slide-over Directory Backdrop & Drawer (On-Demand Full 32-City Directory) -->
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-    <!-- Left Selectable Directory Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="目的地目录导航">
       <div class="sidebar-header">
-        <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" title="返回瑜游记首页">
-          <span class="brand-seal" aria-hidden="true">瑜游</span>
+        <div class="brand-lockup" id="sidebarBrandBtn" role="button" tabindex="0" title="返回瑜游记首页">
+          <span class="brand-mark-sm" aria-hidden="true">瑜</span>
           <div class="brand-text">
             <h1>瑜游记</h1>
-            <p>山海行纪 · yuyouji.app</p>
+            <p>全部目的地目录 · 按 / 快搜</p>
           </div>
         </div>
-        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="关闭目录">✕</button>
+        <button class="icon-btn" id="closeSidebarBtn" aria-label="关闭目录">✕</button>
       </div>
 
       <div class="sidebar-stats" id="sidebarStats"></div>
@@ -59,7 +57,7 @@
 
       <div class="sidebar-footer">
         <button class="footer-action-btn" id="openOverviewBtn">
-          <span>🗺️</span>
+          <span>🧭</span>
           <span>全国总览</span>
         </button>
         <button class="footer-action-btn" id="openBookmarksSidebarBtn">
@@ -73,35 +71,56 @@
       </div>
     </aside>
 
-    <!-- Main Editorial Reading Pane -->
+    <!-- Main Full-Width Commercial Shell -->
     <div class="main-column">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="打开目录">☰</button>
-          <div class="breadcrumb" id="breadcrumb">山海行纪</div>
-        </div>
-
-        <div class="topbar-center" id="ecosystemNav">
-          <button class="view-pill active" data-view="home" data-subdomain="yuyouji.app" id="navHomeBtn">🏠 首页</button>
-          <button class="view-pill" data-view="guide" data-subdomain="yuyouji.app" id="navGuideBtn">📖 攻略</button>
-          <button class="view-pill" data-view="map" data-subdomain="map.yuyouji.app" id="navMapBtn">🗺️ 地图</button>
-          <button class="view-pill" data-view="food" data-subdomain="food.yuyouji.app" id="navFoodBtn">🍜 寻味</button>
-          <button class="view-pill" data-view="plan" data-subdomain="plan.yuyouji.app" id="navPlanBtn">📅 行程</button>
-          <button class="view-pill" data-view="overview" data-subdomain="yuyouji.app#overview" id="navOverviewBtn">🧭 总览</button>
-          <button class="view-pill" data-view="bookmarks" id="navBookmarksBtn">★ 收藏</button>
-        </div>
-
-        <div class="topbar-right">
-          <button class="icon-btn" id="themeToggleBtn" title="切换宣纸日间 / 墨韵夜间主题" aria-label="切换日夜主题">🌙</button>
-          <button class="topbar-btn secondary" id="openInstallTopBtn" title="安装为手机或桌面 App">
-            <span>📲</span>
-            <span class="hide-sm">装 App</span>
+      <!-- Subframe Commercial Topbar -->
+      <header class="site-header" id="siteHeader">
+        <div class="site-header-inner">
+          <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="返回瑜游记首页">
+            <span class="brand-mark" aria-hidden="true">瑜</span>
+            <span class="brand-wordmark">
+              <strong>瑜游记</strong>
+              <span>YuYouJi</span>
+            </span>
           </button>
-          <button class="topbar-btn secondary" id="printGuideBtn" title="打印或另存为 PDF">
-            <span>🖨️</span>
-            <span class="hide-sm">导出 PDF</span>
-          </button>
+
+          <nav class="main-nav" id="ecosystemNav" aria-label="主导航">
+            <button type="button" class="view-pill main-nav-link active" data-view="home" id="navHomeBtn">探索目的地</button>
+            <button type="button" class="view-pill main-nav-link" data-view="workbench" id="navWorkbenchBtn">出行决策台</button>
+            <button type="button" class="view-pill main-nav-link" data-view="routes" id="navRoutesBtn">漫游路线</button>
+            <button type="button" class="view-pill main-nav-link" data-view="food" id="navFoodBtn">地道寻味</button>
+            <button type="button" class="view-pill main-nav-link" data-view="map" id="navMapBtn">地图足迹</button>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="header-ghost-btn" id="openSidebarBtn" title="展开全部城市目录（快捷键 /）" aria-label="展开全部城市目录">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10"/>
+              </svg>
+              <span class="hide-lg">目录</span>
+            </button>
+            <button type="button" class="header-ghost-btn" id="openWishlistBtn" title="心愿单与笔记" aria-label="心愿单">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              <span class="hide-lg">心愿单</span>
+              <span class="count-badge" id="wishCount">0</span>
+            </button>
+            <button type="button" class="header-ghost-btn hide-sm" id="openInstallTopBtn" title="安装为手机或桌面 App">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                <path d="M11 18h2"/>
+              </svg>
+              <span class="hide-lg">下载 App</span>
+            </button>
+            <button type="button" class="icon-btn theme-icon-btn" id="themeToggleBtn" title="切换宣纸日间 / 墨韵夜间主题" aria-label="切换日夜主题">🌙</button>
+            <button type="button" class="btn-pine header-cta" id="openTripDrawerBtn">
+              <span>我的行程单</span>
+              <span class="count-badge light" id="tripCount">0</span>
+            </button>
+          </div>
         </div>
+        <div class="breadcrumb" id="breadcrumb" hidden>山海行纪</div>
       </header>
 
       <div class="offline-banner" id="offlineBanner" hidden>
@@ -110,16 +129,46 @@
 
       <main class="content-stage" id="mainContent" tabindex="-1"></main>
 
+      <!-- Clean Subframe Commercial Footer -->
       <footer class="site-footer" id="siteFooter">
-        <div class="site-footer-inner">
-          <span class="site-footer-brand">瑜游记 · 山海行纪 · 中国大陆与港澳深度旅行指南</span>
-          <div class="site-footer-links">
-            <button type="button" class="footer-text-link" id="footerOverviewLink">全国路线图</button>
-            <span aria-hidden="true">·</span>
-            <a class="footer-text-link" href="https://api.yuyouji.app/" id="footerApiPortalLink">开放数据 API</a>
-            <span aria-hidden="true">·</span>
-            <button type="button" class="footer-text-link" id="footerApiDiagLink">数据源诊断</button>
+        <div class="footer-inner">
+          <div class="footer-brand-col">
+            <div class="brand-btn static">
+              <span class="brand-mark" aria-hidden="true">瑜</span>
+              <span class="brand-wordmark">
+                <strong>瑜游记</strong>
+                <span>YuYouJi</span>
+              </span>
+            </div>
+            <p class="footer-desc">为喜欢慢慢走、认真吃的人，整理中国大陆与港澳的城市人文旅行指南。覆盖实测出片机位、不绕路动线与本地口碑老店。</p>
           </div>
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>探索</h4>
+              <button type="button" data-footer-nav="home">探索目的地</button>
+              <button type="button" data-footer-nav="routes">漫游路线</button>
+              <button type="button" data-footer-nav="food">地道寻味</button>
+              <button type="button" data-footer-nav="map">3D 地图足迹</button>
+            </div>
+            <div class="footer-col">
+              <h4>工具与专题</h4>
+              <button type="button" data-footer-nav="workbench">出行决策台</button>
+              <button type="button" data-footer-nav="plan">行程排期与预算</button>
+              <button type="button" id="footerOverviewLink">全国路线图与日志</button>
+              <a href="https://walks.yuyouji.app/" target="_blank" rel="noopener noreferrer">山海日行 · 街区漫游 ↗</a>
+            </div>
+            <div class="footer-col">
+              <h4>数据与服务</h4>
+              <button type="button" id="footerInstallBtn">iOS / Android 离线版</button>
+              <a href="https://api.yuyouji.app/" id="footerApiPortalLink">开放数据 API</a>
+              <button type="button" id="footerApiDiagLink">数据源诊断</button>
+              <button type="button" id="printGuideBtn">导出当前页 PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span id="footerCopyright">© 2026 瑜游记 yuyouji.app · 山海行纪</span>
+          <span id="footerBuiltMeta">实时数据同步中…</span>
         </div>
       </footer>
     </div>
@@ -127,27 +176,64 @@
 
   <!-- Mobile Bottom App Tab Bar -->
   <nav class="mobile-tabbar" id="mobileTabbar" aria-label="移动端主导航">
-    <button class="tabbar-btn active" data-tab="home">
-      <span class="tabbar-icon">🏠</span>
-      <span>首页</span>
+    <button type="button" class="tabbar-btn active" data-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>探索</span>
     </button>
-    <button class="tabbar-btn" data-tab="map">
-      <span class="tabbar-icon">🗺️</span>
-      <span>地图</span>
+    <button type="button" class="tabbar-btn" data-tab="workbench">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+      <span>决策台</span>
     </button>
-    <button class="tabbar-btn" data-tab="food">
-      <span class="tabbar-icon">🍜</span>
+    <button type="button" class="tabbar-btn" data-tab="routes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h4a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h4"/></svg>
+      <span>路线</span>
+    </button>
+    <button type="button" class="tabbar-btn" data-tab="food">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg>
       <span>寻味</span>
     </button>
-    <button class="tabbar-btn" data-tab="plan">
-      <span class="tabbar-icon">📅</span>
-      <span>行程</span>
-    </button>
-    <button class="tabbar-btn" data-tab="directory">
-      <span class="tabbar-icon">🧭</span>
-      <span>目录</span>
+    <button type="button" class="tabbar-btn" data-tab="map">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span>地图</span>
     </button>
   </nav>
+
+  <!-- Right Slide-over Trip Drawer (synced with yuyouji_trip_plans_v1) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="trip-drawer" id="tripDrawer" hidden aria-label="我的行程单">
+    <div class="drawer-head">
+      <div>
+        <h3>我的行程单</h3>
+        <p id="drawerSubtitle">与「行程排期与预算工坊」实时互通</p>
+      </div>
+      <button type="button" class="icon-circle-btn" id="closeTripDrawerBtn" aria-label="关闭行程单">✕</button>
+    </div>
+    <div class="drawer-city-bar" id="drawerCityBar"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <button type="button" class="btn-secondary btn-sm" id="clearTripBtn">清空当前城</button>
+      <button type="button" class="btn-secondary btn-sm" id="openFullPlannerBtn">完整排期与预算</button>
+      <button type="button" class="btn-pine btn-sm" id="exportTripPdfBtn">导出 PDF</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Modal (synced with shanhai_travel_bookmarks_v1) -->
+  <div class="modal-overlay" id="wishlistModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="wishlistModalTitle">我的心愿单与收藏笔记</h2>
+          <p class="modal-subtitle">收藏的目的地保存在本机浏览器，方便随时对比决策</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeWishlistModalBtn" aria-label="关闭窗口">✕</button>
+      </div>
+      <div class="modal-body" id="wishlistModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" id="wishlistOpenFullBtn">查看全部收藏与笔记</button>
+        <button type="button" class="btn primary" id="wishlistDoneBtn">知道了</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Install PWA App Guide Modal -->
   <div class="modal-overlay" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
@@ -186,7 +272,7 @@
           <div class="api-provider-head">
             <div>
               <h3>iPhone / iPad（Safari 免签全屏版 · 推荐）</h3>
-              <p>1. 点击底部中间的 <strong>分享按钮（方框 + 向上箭头）</strong><br/>2. 向下滑选择 <strong>「添加到主屏幕」</strong><br/>3. 点击右上角「添加」，桌面立刻出现朱砂印章图标，全屏打开就像原生 App！</p>
+              <p>1. 点击底部中间的 <strong>分享按钮（方框 + 向上箭头）</strong><br/>2. 向下滑选择 <strong>「添加到主屏幕」</strong><br/>3. 点击右上角「添加」，桌面立刻出现印章图标，全屏打开就像原生 App！</p>
             </div>
           </div>
         </div>
@@ -384,6 +470,6 @@
   <script src="js/route-map.js"></script>
   <script src="js/interactive.js"></script>
   <script src="js/subapps.js"></script>
-  <script src="js/app.js?v=20261221-s2"></script>
+  <script src="js/app.js?v=20261225-ab1"></script>
 </body>
 </html>
