@@ -547,10 +547,10 @@
       "province": "福建省",
       "mode": "multi-day",
       "totalStages": 3,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "in-progress",
       "tagline": "鼓浪屿琴声红砖厝与环岛路落日沙茶面",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-24",
       "geo": {
         "lat": 24.4798,
         "lng": 118.0894,
