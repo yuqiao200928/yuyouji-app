@@ -7288,6 +7288,15 @@ textarea {
 }
 
 /* Right Slide-Over Trip Drawer */
+[hidden] {
+  display: none !important;
+}
+
+.drawer-backdrop[hidden],
+.trip-drawer[hidden] {
+  display: none !important;
+}
+
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -7445,16 +7454,29 @@ textarea {
   .hide-lg {
     display: none;
   }
-  .dest-grid-4 {
+  .wb-filters-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .wb-filters-grid {
+  .city-layout {
+    grid-template-columns: 1fr 300px;
+    gap: 18px;
+  }
+  .wb-workspace {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 16px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .dest-grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
   .wb-workspace,
   .city-layout,
-  .food-split-grid,
-  .footer-inner {
+  .food-split-grid {
     grid-template-columns: 1fr;
   }
   .decision-strip {

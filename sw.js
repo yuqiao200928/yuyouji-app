@@ -11,7 +11,7 @@ const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/styles.css?v=20261225-ab1",
+  "./css/styles.css?v=20261225-ab2",
   "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",
