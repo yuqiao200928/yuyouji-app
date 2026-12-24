@@ -6183,8 +6183,8 @@ textarea {
 
 .wb-filters-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.9fr 1.15fr;
-  gap: 18px;
+  grid-template-columns: 0.96fr 1.22fr 0.78fr 1.16fr;
+  gap: 16px;
   align-items: start;
 }
 
@@ -6493,7 +6493,7 @@ textarea {
 
 .wb-stitch-row {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 52px 1fr;
   gap: 10px;
   align-items: baseline;
   font-size: 12.5px;
@@ -7496,12 +7496,30 @@ textarea {
     display: none;
   }
   .site-header-inner {
-    padding: 0 14px;
-    gap: 8px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .brand-wordmark span {
+    display: none;
+  }
+  .brand-wordmark strong {
+    font-size: 17px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .header-ghost-btn {
+    padding: 6px 7px;
+  }
+  .theme-icon-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
   }
   .header-cta {
-    padding: 7px 11px;
-    font-size: 12.5px;
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 4px;
   }
   .hero-outer {
     margin-top: 12px;

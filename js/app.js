@@ -880,7 +880,11 @@
       return [Math.max(20, Math.min(340, x)), Math.max(20, Math.min(220, y))];
     };
     const [sx, sy] = proj(selCity?.geo?.lat || 31.3, selCity?.geo?.lng || 120.6);
-    const pinCities = (filtered.length ? filtered : unlocked).slice(0, 14);
+    const selDestObj = unlocked.find((d) => d.id === state.wbSelectedId) || unlocked[0];
+    const pinMap = new Map();
+    (filtered.length ? filtered : unlocked).slice(0, 14).forEach((p) => { if (p.id !== selDestObj?.id) pinMap.set(p.id, p); });
+    if (selDestObj) pinMap.set(selDestObj.id, selDestObj);
+    const pinCities = Array.from(pinMap.values());
     const keyLabels = new Set([state.wbSelectedId, "beijing", "xian", "harbin", "hong-kong", "chengdu", "lhasa", "xiamen", "kashgar"]);
 
     main.innerHTML = `
@@ -1025,7 +1029,7 @@
               <div class="wb-stitch-rows">
                 ${selRoutes.slice(0, 3).map((rt, i) => `
                   <div class="wb-stitch-row">
-                    <strong>Day ${i + 1} ${esc(cleanMd(rt.pace || "经典动线").split(/[·（(]/, 1)[0].trim().slice(0, 4))}</strong>
+                    <strong>Day ${i + 1}</strong>
                     <span>${esc((rt.stops || []).slice(0, 3).map((x) => shortPlaceName(x.place)).join(" → "))}</span>
                   </div>`).join("")}
               </div>
