@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-24 09:44:59",
+  "audited_at": "2026-12-24 14:48:13",
   "images": {
-    "total_jpeg_count": 667,
-    "before_total_mb": 110.27,
-    "after_total_mb": 110.27,
+    "total_jpeg_count": 673,
+    "before_total_mb": 111.27,
+    "after_total_mb": 111.27,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -51,6 +51,6 @@
     "action": "advance_stage",
     "city_id": "xiamen",
     "city_name": "厦门",
-    "detail": "继续推进连载中城市【厦门】Stage 2/3"
+    "detail": "继续推进连载中城市【厦门】Stage 3/3"
   }
 }
