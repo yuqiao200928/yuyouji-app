@@ -565,10 +565,10 @@
       "province": "江苏省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "皮包水早茶、瘦西湖画舫与大运河盐商旧园",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-25",
       "geo": {
         "lat": 32.3942,
         "lng": 119.4129,

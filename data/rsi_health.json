@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-24 19:42:35",
+  "audited_at": "2026-12-25 00:50:07",
   "images": {
-    "total_jpeg_count": 679,
-    "before_total_mb": 112.13,
-    "after_total_mb": 112.13,
+    "total_jpeg_count": 700,
+    "before_total_mb": 115.37,
+    "after_total_mb": 115.37,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,9 +13,9 @@
   },
   "guides": {
     "total_planned": 32,
-    "completed_count": 30,
+    "completed_count": 31,
     "in_progress_count": 0,
-    "planned_count": 2,
+    "planned_count": 1,
     "oldest_completed": [
       {
         "id": "hong-kong",
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round1_unlock",
     "action": "unlock_city",
-    "city_id": "yangzhou",
-    "city_name": "扬州",
-    "detail": "按 order 开启下一站【扬州】（单日完整成篇）"
+    "city_id": "dalian",
+    "city_name": "大连",
+    "detail": "按 order 开启下一站【大连】（单日完整成篇）"
   }
 }
