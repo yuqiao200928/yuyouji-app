@@ -583,10 +583,10 @@
       "province": "辽宁省",
       "mode": "single-day",
       "totalStages": 1,
-      "currentStage": 0,
-      "status": "planned",
+      "currentStage": 1,
+      "status": "completed",
       "tagline": "百年有轨电车、滨海路礁石海湾与海胆焖子",
-      "lastUpdated": null,
+      "lastUpdated": "2026-12-25",
       "geo": {
         "lat": 38.914,
         "lng": 121.6147,
