@@ -6183,8 +6183,8 @@ textarea {
 
 .wb-filters-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.22fr 0.78fr 1.16fr;
-  gap: 16px;
+  grid-template-columns: max-content max-content minmax(160px, 1fr) max-content;
+  gap: 24px;
   align-items: start;
 }
 
