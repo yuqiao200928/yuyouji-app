@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-25 04:50:21",
+  "audited_at": "2026-12-25 09:41:53",
   "images": {
-    "total_jpeg_count": 722,
-    "before_total_mb": 119.1,
-    "after_total_mb": 119.1,
+    "total_jpeg_count": 726,
+    "before_total_mb": 119.76,
+    "after_total_mb": 119.76,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -17,11 +17,6 @@
     "in_progress_count": 0,
     "planned_count": 0,
     "oldest_completed": [
-      {
-        "id": "hong-kong",
-        "name": "香港",
-        "lastUpdated": "2026-12-10"
-      },
       {
         "id": "xian",
         "name": "西安",
@@ -41,6 +36,11 @@
         "id": "chengdu",
         "name": "成都",
         "lastUpdated": "2026-12-13"
+      },
+      {
+        "id": "chaozhou",
+        "name": "潮州",
+        "lastUpdated": "2026-12-13"
       }
     ],
     "missing_images": [],
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round2_refresh",
     "action": "refresh_oldest_guide",
-    "city_id": "hong-kong",
-    "city_name": "香港",
-    "detail": "首轮 32 城已全部完结：优先对最早更新城市【香港】（上次更新 2026-12-10）做门票/预约/闭店时效保鲜复查"
+    "city_id": "xian",
+    "city_name": "西安",
+    "detail": "首轮 32 城已全部完结：优先对最早更新城市【西安】（上次更新 2026-12-12）做门票/预约/闭店时效保鲜复查"
   }
 }
