@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-25 14:42:14",
+  "audited_at": "2026-12-25 19:44:11",
   "images": {
-    "total_jpeg_count": 730,
-    "before_total_mb": 120.26,
-    "after_total_mb": 120.26,
+    "total_jpeg_count": 736,
+    "before_total_mb": 120.99,
+    "after_total_mb": 120.99,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -17,11 +17,6 @@
     "in_progress_count": 0,
     "planned_count": 0,
     "oldest_completed": [
-      {
-        "id": "hongcun",
-        "name": "宏村",
-        "lastUpdated": "2026-12-12"
-      },
       {
         "id": "macau",
         "name": "澳门",
@@ -41,6 +36,11 @@
         "id": "beijing",
         "name": "北京",
         "lastUpdated": "2026-12-14"
+      },
+      {
+        "id": "yanji",
+        "name": "延吉",
+        "lastUpdated": "2026-12-14"
       }
     ],
     "missing_images": [],
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round2_refresh",
     "action": "refresh_oldest_guide",
-    "city_id": "hongcun",
-    "city_name": "宏村",
-    "detail": "首轮 32 城已全部完结：优先对最早更新城市【宏村】（上次更新 2026-12-12）做门票/预约/闭店时效保鲜复查"
+    "city_id": "macau",
+    "city_name": "澳门",
+    "detail": "首轮 32 城已全部完结：优先对最早更新城市【澳门】（上次更新 2026-12-12）做门票/预约/闭店时效保鲜复查"
   }
 }
