@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-25 09:41:53",
+  "audited_at": "2026-12-25 14:42:14",
   "images": {
-    "total_jpeg_count": 726,
-    "before_total_mb": 119.76,
-    "after_total_mb": 119.76,
+    "total_jpeg_count": 730,
+    "before_total_mb": 120.26,
+    "after_total_mb": 120.26,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -17,11 +17,6 @@
     "in_progress_count": 0,
     "planned_count": 0,
     "oldest_completed": [
-      {
-        "id": "xian",
-        "name": "西安",
-        "lastUpdated": "2026-12-12"
-      },
       {
         "id": "hongcun",
         "name": "宏村",
@@ -41,6 +36,11 @@
         "id": "chaozhou",
         "name": "潮州",
         "lastUpdated": "2026-12-13"
+      },
+      {
+        "id": "beijing",
+        "name": "北京",
+        "lastUpdated": "2026-12-14"
       }
     ],
     "missing_images": [],
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round2_refresh",
     "action": "refresh_oldest_guide",
-    "city_id": "xian",
-    "city_name": "西安",
-    "detail": "首轮 32 城已全部完结：优先对最早更新城市【西安】（上次更新 2026-12-12）做门票/预约/闭店时效保鲜复查"
+    "city_id": "hongcun",
+    "city_name": "宏村",
+    "detail": "首轮 32 城已全部完结：优先对最早更新城市【宏村】（上次更新 2026-12-12）做门票/预约/闭店时效保鲜复查"
   }
 }
