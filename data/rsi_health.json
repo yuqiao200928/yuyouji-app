@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-26 04:42:10",
+  "audited_at": "2026-12-26 21:51:50",
   "images": {
-    "total_jpeg_count": 743,
-    "before_total_mb": 122.0,
-    "after_total_mb": 122.0,
+    "total_jpeg_count": 745,
+    "before_total_mb": 122.37,
+    "after_total_mb": 122.37,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -17,11 +17,6 @@
     "in_progress_count": 0,
     "planned_count": 0,
     "oldest_completed": [
-      {
-        "id": "chengdu",
-        "name": "成都",
-        "lastUpdated": "2026-12-13"
-      },
       {
         "id": "chaozhou",
         "name": "潮州",
@@ -41,6 +36,11 @@
         "id": "hangzhou",
         "name": "杭州",
         "lastUpdated": "2026-12-15"
+      },
+      {
+        "id": "wuhan",
+        "name": "武汉",
+        "lastUpdated": "2026-12-15"
       }
     ],
     "missing_images": [],
@@ -49,8 +49,8 @@
   "next_evolution_recommendation": {
     "phase": "round2_refresh",
     "action": "refresh_oldest_guide",
-    "city_id": "chengdu",
-    "city_name": "成都",
-    "detail": "首轮 32 城已全部完结：优先对最早更新城市【成都】（上次更新 2026-12-13）做门票/预约/闭店时效保鲜复查"
+    "city_id": "chaozhou",
+    "city_name": "潮州",
+    "detail": "首轮 32 城已全部完结：优先对最早更新城市【潮州】（上次更新 2026-12-13）做门票/预约/闭店时效保鲜复查"
   }
 }
