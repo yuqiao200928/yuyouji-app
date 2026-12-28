@@ -9,7 +9,46 @@
   const BOOKMARK_KEY = "shanhai_travel_bookmarks_v1";
   const NOTES_KEY = "shanhai_travel_notes_v1";
   const PLAN_STATE_KEY = "yuyouji_trip_plans_v1";
+  const OFFLINE_PACKS_KEY = "yuyouji_offline_packs_v1";
+  const CITY_PACK_CACHE = "yuyouji-city-packs-v1";
   const WALKS_URL = "https://walks.yuyouji.app/";
+  const IS_NATIVE_SHELL = Boolean(window.Capacitor?.isNativePlatform?.() || window.SHANHAI_MOBILE_CONFIG);
+  const CAN_USE_CITY_PATH = /^https?:$/i.test(window.location.protocol) && !IS_NATIVE_SHELL;
+
+  const SEASONAL_COLLECTIONS = [
+    {
+      id: "warm-coast",
+      kicker: "冬春暖阳 · 18–24°C",
+      title: "避寒海岸与骑楼烟火",
+      desc: "避开寒潮，在闽粤港澳的海风、早茶与老骑楼街巷里过一个温润假期。",
+      cityIds: ["hong-kong", "macau", "quanzhou", "xiamen", "chaozhou", "shunde", "guangzhou"],
+      coverCity: "quanzhou",
+    },
+    {
+      id: "heritage-lantern",
+      kicker: "人文年味 · 古城夜游",
+      title: "非遗古城与街巷灯影",
+      desc: "城墙灯彩、水乡摇橹与徽州古村，寻访中国最具传统生活肌理的千年街区。",
+      cityIds: ["suzhou", "xian", "hongcun", "luoyang", "pingyao", "nanjing", "yangzhou", "chengdu"],
+      coverCity: "hongcun",
+    },
+    {
+      id: "north-snow",
+      kicker: "凛冬限定 · 冰雪盛景",
+      title: "北国冰雪与热腾锅物",
+      desc: "封冻江面、欧陆雪顶建筑与铜锅涮肉铁锅炖，奔赴一年一度的北方冬日。",
+      cityIds: ["harbin", "yanji", "beijing", "dalian", "qingdao", "shenyang"],
+      coverCity: "harbin",
+    },
+  ];
+
+  const TRIP_PREF_OPTIONS = [
+    { id: "standard", label: "均衡经典" },
+    { id: "easy", label: "轻松少爬坡" },
+    { id: "rainy", label: "雨天室内" },
+    { id: "foodie", label: "寻味优先" },
+    { id: "photo", label: "摄影机位" },
+  ];
 
   // Enforce clean porcelain light commercial theme (clear any legacy dark mode left on user devices)
   document.documentElement.removeAttribute("data-theme");
@@ -54,6 +93,9 @@
   const SVG_ALERT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
   const SVG_SUN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   const SVG_SHARE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+  const SVG_NAV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
+  const SVG_MAP_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const SVG_DOWNLOAD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
   function defaultNextSaturday() {
     const d = new Date();
@@ -69,7 +111,116 @@
     }
   }
 
-  function detectInitialRoute() {
+  const BOOT_INITIAL_CITY = window.YUYOUJI_INITIAL_CITY || null;
+  if (window.YUYOUJI_INITIAL_CITY) {
+    try { window.YUYOUJI_INITIAL_CITY = null; } catch {}
+  }
+
+  function b64UrlEncodeUtf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function b64UrlDecodeUtf8(token) {
+    const padded = token.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((token.length + 3) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function encodeSharedTrip(cityId, plan) {
+    const g = guides[cityId];
+    if (!g || !plan?.days) return "";
+    const lms = g.landmarks?.items || [];
+    const foods = g.foods?.items || [];
+    const routes = g.itineraries?.routes || [];
+    const dayKeys = Object.keys(plan.days).sort((a, b) => Number(a) - Number(b));
+    const encodedDays = {};
+    dayKeys.forEach((dk) => {
+      encodedDays[dk] = (plan.days[dk] || []).map((st) => {
+        const cleanP = shortPlaceName(st.place);
+        const lmIdx = lms.findIndex((x) => shortPlaceName(x.name) === cleanP || x.name === st.place);
+        if (lmIdx >= 0) return ["L", lmIdx, st.time || ""];
+        const fdIdx = foods.findIndex((x) => shortPlaceName(x.name) === cleanP || x.name === st.place);
+        if (fdIdx >= 0) return ["F", fdIdx, st.time || ""];
+        for (let ri = 0; ri < routes.length; ri++) {
+          const si = (routes[ri].stops || []).findIndex((x) => shortPlaceName(x.place) === cleanP || x.place === st.place);
+          if (si >= 0) return ["R", ri, si, st.time || ""];
+        }
+        return ["C", cleanP.slice(0, 28), st.time || "", cleanEditorialText(st.note || "").slice(0, 40)];
+      });
+    });
+    const payload = {
+      v: 1,
+      c: cityId,
+      d: plan.startDate || "",
+      t: plan.travelersLabel || "",
+      m: plan.travelers || 2,
+      p: plan.preference || "standard",
+      e: plan.estimatedCost || 0,
+      s: encodedDays,
+    };
+    try {
+      return b64UrlEncodeUtf8(JSON.stringify(payload));
+    } catch {
+      return "";
+    }
+  }
+
+  function decodeSharedTrip(token) {
+    try {
+      const payload = JSON.parse(b64UrlDecodeUtf8(token));
+      const cityId = payload?.c;
+      const g = guides[cityId];
+      if (!g || !payload?.s) return null;
+      const lms = g.landmarks?.items || [];
+      const foods = g.foods?.items || [];
+      const routes = g.itineraries?.routes || [];
+      const days = {};
+      Object.entries(payload.s).forEach(([dk, arr]) => {
+        if (!Array.isArray(arr)) return;
+        const stops = [];
+        arr.forEach((tup) => {
+          if (!Array.isArray(tup)) return;
+          if (tup[0] === "L" && lms[tup[1]]) {
+            const lm = lms[tup[1]];
+            stops.push({ time: tup[2] || "09:30", place: lm.name, note: shortLead(lm.district, 16), type: "景点" });
+          } else if (tup[0] === "F" && foods[tup[1]]) {
+            const fd = foods[tup[1]];
+            stops.push({ time: tup[2] || "12:15", place: fd.name, note: `${shortPrice(fd.avgPrice)}${(fd.mustOrder || []).length ? ` · ${(fd.mustOrder || []).slice(0, 2).join("、")}` : ""}`, type: "老店" });
+          } else if (tup[0] === "R" && routes[tup[1]]?.stops?.[tup[2]]) {
+            const rs = routes[tup[1]].stops[tup[2]];
+            stops.push({ time: tup[3] || rs.time || "09:00", place: rs.place, note: cleanEditorialText(rs.detail || "").slice(0, 56), type: "路线推荐" });
+          } else if (tup[0] === "C" && tup[1]) {
+            stops.push({ time: tup[2] || "", place: String(tup[1]), note: String(tup[3] || ""), type: "自定义" });
+          }
+        });
+        if (stops.length) days[dk] = stops;
+      });
+      if (!Object.keys(days).length) return null;
+      const prefObj = TRIP_PREF_OPTIONS.find((o) => o.id === payload.p) || TRIP_PREF_OPTIONS[0];
+      return {
+        cityId,
+        plan: {
+          numDays: Object.keys(days).length,
+          startDate: payload.d || defaultNextSaturday(),
+          travelersLabel: payload.t || "2 位成人",
+          travelers: Number(payload.m) || 2,
+          preference: prefObj.id,
+          preferenceLabel: prefObj.label,
+          estimatedCost: Number(payload.e) || 0,
+          days,
+        },
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function detectInitialRoute(useBootCity) {
     const host = window.location.hostname.toLowerCase();
     const sub = host.endsWith(".yuyouji.app") ? host.slice(0, -".yuyouji.app".length) : "";
     const path = window.location.pathname.replace(/\/+$/, "");
@@ -77,6 +228,12 @@
     const siteParam = (params.get("site") || "").toLowerCase();
     const hash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
 
+    if (hash.startsWith("trip/")) {
+      const decoded = decodeSharedTrip(hash.slice(5));
+      if (decoded) {
+        return { view: "guide", cityId: decoded.cityId, citySubdomain: null, sharedTrip: decoded };
+      }
+    }
     if (sub === "map" || path === "/map" || siteParam === "map" || hash === "map") return { view: "map", cityId: null, citySubdomain: null };
     if (sub === "food" || path === "/food" || siteParam === "food" || hash === "food") return { view: "food", cityId: null, citySubdomain: null };
     if (sub === "plan" || path === "/plan" || siteParam === "plan" || hash === "plan") return { view: "plan", cityId: null, citySubdomain: null };
@@ -87,13 +244,21 @@
     if (hash === "bookmarks") return { view: "bookmarks", cityId: null, citySubdomain: null };
     if (hash === "home") return { view: "home", cityId: null, citySubdomain: null };
     if (hash.startsWith("city/")) {
-      const cid = hash.slice(5);
+      const cid = hash.slice(5).replace(/\/+$/, "");
       if (manifest.destinations.some((d) => d.id === cid)) return { view: "guide", cityId: cid, citySubdomain: null };
     }
+    if (hash && manifest.destinations.some((d) => d.id === hash)) return { view: "guide", cityId: hash, citySubdomain: null };
     if (sub && CITY_SUBDOMAIN_MAP[sub]) return { view: "guide", cityId: CITY_SUBDOMAIN_MAP[sub], citySubdomain: `${sub}.yuyouji.app` };
+    const cityPathMatch = path.match(/^\/city\/([^/]+)$/i);
+    if (cityPathMatch) {
+      const cid = decodeURIComponent(cityPathMatch[1]);
+      if (manifest.destinations.some((d) => d.id === cid)) return { view: "guide", cityId: cid, citySubdomain: null };
+    }
+    if (useBootCity && BOOT_INITIAL_CITY && manifest.destinations.some((d) => d.id === BOOT_INITIAL_CITY)) {
+      return { view: "guide", cityId: BOOT_INITIAL_CITY, citySubdomain: null };
+    }
     const pathSlug = path.replace(/^\/+/, "").toLowerCase();
     if (pathSlug && CITY_SUBDOMAIN_MAP[pathSlug]) return { view: "guide", cityId: CITY_SUBDOMAIN_MAP[pathSlug], citySubdomain: null };
-    if (hash && manifest.destinations.some((d) => d.id === hash)) return { view: "guide", cityId: hash, citySubdomain: null };
     return { view: "home", cityId: null, citySubdomain: null };
   }
 
@@ -105,7 +270,7 @@
     return manifest.destinations[0]?.id || "suzhou";
   }
 
-  const initialRoute = detectInitialRoute();
+  const initialRoute = detectInitialRoute(true);
 
   const state = {
     view: initialRoute.view, // home | workbench | routes | guide | map | food | plan | api | overview | bookmarks
@@ -118,6 +283,7 @@
     homeSearch: "",
     homeIntent: "all",
     homeRegion: "全部",
+    homeCollection: "",
     homeExpandedAll: false,
     // Workbench (Google Stitch)
     wbDays: "all",
@@ -134,7 +300,11 @@
     reviewPlatform: "全部",
     tripStartDate: defaultNextSaturday(),
     tripTravelers: "2",
-    drawerCityId: guides.suzhou ? "suzhou" : pickInitialDestination(),
+    tripPreference: "standard",
+    sharedTripBanner: initialRoute.sharedTrip || null,
+    offlineBusyCityId: "",
+    posterShareUrl: "",
+    drawerCityId: initialRoute.sharedTrip?.cityId || (guides.suzhou ? "suzhou" : pickInitialDestination()),
     liveReviewsByCity: {},
     extraLivePhotosByCity: {},
     weatherCache: {},
@@ -155,7 +325,12 @@
 
   function safeUrl(url) {
     const s = String(url || "").trim();
-    if (/^(https?:\/\/|\/api\/|assets\/|\.\/)/i.test(s)) return s;
+    if (/^(https?:\/\/|\/api\/|assets\/|\.\/)/i.test(s)) {
+      if (CAN_USE_CITY_PATH && /^(?:\.\/)?assets\//i.test(s)) {
+        return `/${s.replace(/^\.?\//, "")}`;
+      }
+      return s;
+    }
     return "";
   }
 
@@ -288,39 +463,131 @@
     if (tEl) tEl.textContent = String(totalTripStops());
   }
 
-  function applyCityRouteToPlan(cityId, routeIndex, meta) {
+  function buildTunedTripDays(cityId, prefId, routeIndex) {
     const g = guides[cityId];
-    if (!g) return;
-    const dest = manifest.destinations.find((d) => d.id === cityId) || {};
+    if (!g) return {};
     const routes = g.itineraries?.routes || [];
-    const plans = getTripPlans();
+    const lms = g.landmarks?.items || [];
+    const foods = g.foods?.items || [];
+    const dayCount = Math.max(1, Math.min(3, routes.length || (g.mode === "single-day" ? 1 : 2)));
     const days = {};
+
     if (routeIndex != null && routes[routeIndex]) {
-      const rt = routes[routeIndex];
-      days[1] = (rt.stops || []).map((st) => ({
+      days[1] = (routes[routeIndex].stops || []).map((st) => ({
         time: st.time || "09:00",
         place: st.place,
         note: cleanEditorialText(st.detail || "").slice(0, 56),
         type: "路线推荐",
       }));
-    } else if (routes.length) {
-      routes.slice(0, 3).forEach((rt, idx) => {
-        days[idx + 1] = (rt.stops || []).map((st) => ({
-          time: st.time || "09:00",
-          place: st.place,
-          note: cleanEditorialText(st.detail || "").slice(0, 56),
-          type: "路线推荐",
-        }));
-      });
-    } else {
-      days[1] = (g.landmarks?.items || []).slice(0, 4).map((lm, i) => ({
-        time: `${9 + i * 2}:00`,
-        place: lm.name,
-        note: `${lm.district || ""} · ${cleanEditorialText(lm.recommendedDuration || "")}`,
-        type: "景点",
-      }));
+      return days;
     }
 
+    if (!prefId || prefId === "standard") {
+      if (routes.length) {
+        routes.slice(0, 3).forEach((rt, idx) => {
+          days[idx + 1] = (rt.stops || []).map((st) => ({
+            time: st.time || "09:00",
+            place: st.place,
+            note: cleanEditorialText(st.detail || "").slice(0, 56),
+            type: "路线推荐",
+          }));
+        });
+      } else {
+        days[1] = lms.slice(0, 4).map((lm, i) => ({
+          time: `${9 + i * 2}:00`,
+          place: lm.name,
+          note: `${lm.district || ""} · ${cleanEditorialText(lm.recommendedDuration || "")}`,
+          type: "景点",
+        }));
+      }
+      return days;
+    }
+
+    // 100% Grounded Scoring strictly over verified landmarks & food shops
+    const lmBlob = (lm) => `${lm.name} ${lm.category || ""} ${lm.district || ""} ${lm.description || ""} ${lm.bestTime || ""} ${lm.photoSpot || ""} ${lm.recommendedDuration || ""}`;
+    const scoreLm = (lm) => {
+      const s = lmBlob(lm);
+      if (prefId === "easy") {
+        let sc = 0;
+        if (/博物馆|博物院|美术馆|古镇|游船|摇橹|小轮|公园|湖|江|茶|园林|街区|祠|平江|老街/.test(s)) sc += 3;
+        if (/登山|山顶|徒步|索道|攀爬|陡|峡谷|暴走|楼梯/.test(s)) sc -= 4;
+        return sc;
+      }
+      if (prefId === "rainy") {
+        let sc = 0;
+        if (/博物馆|博物院|美术馆|艺术|展览|茶馆|茶楼|茶室|书店|诚品|评弹|剧院|纪念馆|大馆|教堂|骑楼|室内|展厅|寺/.test(s)) sc += 4;
+        if (/山顶|登山|海滩|徒步|露营|骑行|瀑布/.test(s)) sc -= 3;
+        return sc;
+      }
+      if (prefId === "photo") {
+        let sc = lm.photoSpot ? 2 : 0;
+        if (/清晨|日出|日落|傍晚|蓝调|夜景|华灯|倒影|机位|构图|红墙|廊桥/.test(s)) sc += 3;
+        return sc;
+      }
+      return 0;
+    };
+
+    const rankedLms = [...lms].sort((a, b) => scoreLm(b) - scoreLm(a));
+    const lmToStop = (lm, time, noteOverride) => ({
+      time,
+      place: lm.name,
+      note: noteOverride || `${shortLead(lm.district, 12)}${lm.recommendedDuration ? ` · ${shortLead(lm.recommendedDuration, 10)}` : ""}`,
+      type: "景点",
+    });
+    const fdToStop = (fd, time) => {
+      const dishes = (fd.mustOrder || []).slice(0, 2).map((d) => cleanEditorialText(d).split(/[（(]/, 1)[0].trim()).filter(Boolean);
+      return {
+        time,
+        place: fd.name,
+        note: `${dishes.length ? `招牌：${dishes.join("、")} · ` : ""}${shortPrice(fd.avgPrice)}`,
+        type: "老店",
+      };
+    };
+
+    let li = 0;
+    let fi = 0;
+    const takeLm = () => (rankedLms.length ? rankedLms[li++ % rankedLms.length] : null);
+    const takeFd = () => (foods.length ? foods[fi++ % foods.length] : null);
+
+    for (let d = 1; d <= dayCount; d++) {
+      const list = [];
+      if (prefId === "foodie") {
+        const b1 = takeFd(); if (b1) list.push(fdToStop(b1, "08:30"));
+        const s1 = takeLm(); if (s1) list.push(lmToStop(s1, "10:15"));
+        const b2 = takeFd(); if (b2) list.push(fdToStop(b2, "12:30"));
+        const s2 = takeLm(); if (s2) list.push(lmToStop(s2, "14:45"));
+        const b3 = takeFd(); if (b3) list.push(fdToStop(b3, "18:30"));
+      } else if (prefId === "photo") {
+        const s1 = takeLm(); if (s1) list.push(lmToStop(s1, "08:00", shortPhotoSpot(s1.photoSpot || s1.bestTime)));
+        const b1 = takeFd(); if (b1) list.push(fdToStop(b1, "12:15"));
+        const s2 = takeLm(); if (s2) list.push(lmToStop(s2, "14:30", shortPhotoSpot(s2.photoSpot || s2.bestTime)));
+        const s3 = takeLm(); if (s3) list.push(lmToStop(s3, "17:15", shortPhotoSpot(s3.photoSpot || s3.bestTime)));
+      } else if (prefId === "rainy") {
+        const s1 = takeLm(); if (s1) list.push(lmToStop(s1, "09:30"));
+        const b1 = takeFd(); if (b1) list.push(fdToStop(b1, "12:00"));
+        const s2 = takeLm(); if (s2) list.push(lmToStop(s2, "14:00"));
+        const s3 = takeLm(); if (s3) list.push(lmToStop(s3, "16:30"));
+        const b2 = takeFd(); if (b2) list.push(fdToStop(b2, "18:30"));
+      } else {
+        // easy
+        const s1 = takeLm(); if (s1) list.push(lmToStop(s1, "09:30"));
+        const b1 = takeFd(); if (b1) list.push(fdToStop(b1, "12:15"));
+        const s2 = takeLm(); if (s2) list.push(lmToStop(s2, "14:30"));
+        const s3 = takeLm(); if (s3) list.push(lmToStop(s3, "17:00"));
+      }
+      if (list.length) days[d] = list;
+    }
+    return days;
+  }
+
+  function applyCityRouteToPlan(cityId, routeIndex, meta) {
+    const g = guides[cityId];
+    if (!g) return;
+    const dest = manifest.destinations.find((d) => d.id === cityId) || {};
+    const prefId = meta?.preference || state.tripPreference || "standard";
+    const prefOpt = TRIP_PREF_OPTIONS.find((o) => o.id === prefId) || TRIP_PREF_OPTIONS[0];
+    const plans = getTripPlans();
+    const days = buildTunedTripDays(cityId, prefId, routeIndex);
     const dayCount = Object.keys(days).length;
     const chosenDate = meta?.startDate || state.tripStartDate || defaultNextSaturday();
     const chosenOpt = TRAVELER_OPTIONS.find((o) => o.id === (meta?.travelers || state.tripTravelers)) || TRAVELER_OPTIONS[1];
@@ -332,6 +599,8 @@
       travelers: Math.round(chosenOpt.mult),
       startDate: chosenDate,
       travelersLabel: chosenOpt.label,
+      preference: prefOpt.id,
+      preferenceLabel: prefOpt.label,
       estimatedCost: estTotal,
       days,
       budget: plans[cityId]?.budget || {
@@ -345,9 +614,394 @@
       packing: plans[cityId]?.packing || [],
     };
     saveTripPlans(plans);
+    state.sharedTripBanner = null;
     state.drawerCityId = cityId;
     openTripDrawer();
-    showToast(`已生成「${g.name}」${dayCount} 日行程`);
+    showToast(`已按「${prefOpt.label}」生成「${g.name}」${dayCount} 日行程`);
+  }
+
+  function getTripShareUrl(cityId, plan) {
+    const token = encodeSharedTrip(cityId, plan);
+    if (!token) return "";
+    const origin = /^https?:$/i.test(window.location.protocol) && !IS_NATIVE_SHELL
+      ? window.location.origin
+      : "https://yuyouji.app";
+    return `${origin}/#trip/${token}`;
+  }
+
+  function copyTripShareLink(cityId, plan) {
+    const url = getTripShareUrl(cityId, plan);
+    if (!url) { showToast("当前行程为空，暂无法生成分享链接"); return ""; }
+    state.posterShareUrl = url;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    showToast("已复制行程分享链接，打开即可还原整份日程");
+    return url;
+  }
+
+  // --- Per-City Offline Packs (CacheStorage: yuyouji-city-packs-v1) ---
+  function getOfflinePacksMeta() {
+    try { return JSON.parse(localStorage.getItem(OFFLINE_PACKS_KEY) || "{}"); } catch { return {}; }
+  }
+
+  function saveOfflinePacksMeta(meta) {
+    try { localStorage.setItem(OFFLINE_PACKS_KEY, JSON.stringify(meta)); } catch {}
+  }
+
+  function collectCityOfflineUrls(cityId) {
+    const g = guides[cityId];
+    if (!g) return [];
+    const rawSet = new Set();
+    const addRel = (u) => {
+      const s = String(u || "").trim();
+      if (!s || /^https?:\/\//i.test(s) || /^data:/i.test(s)) return;
+      rawSet.add(s.replace(/^\.?\//, ""));
+    };
+    addRel(g.hero?.image);
+    (g.landmarks?.items || []).forEach((x) => addRel(x.image));
+    (g.foods?.items || []).forEach((x) => addRel(x.image));
+    (g.historyAndCulture?.culturalThemes || []).forEach((x) => addRel(x.image));
+    return Array.from(rawSet);
+  }
+
+  async function downloadCityOfflinePack(cityId, onProgress) {
+    const g = guides[cityId];
+    if (!g || !("caches" in window)) {
+      showToast("当前浏览器不支持离线缓存空间");
+      return;
+    }
+    const rels = collectCityOfflineUrls(cityId);
+    if (!rels.length) return;
+    state.offlineBusyCityId = cityId;
+    const basePrefix = IS_NATIVE_SHELL ? "https://yuyouji.app/" : "/";
+    const cache = await caches.open(CITY_PACK_CACHE);
+    let done = 0;
+    let totalBytes = 0;
+    for (const rel of rels) {
+      const fetchUrl = `${basePrefix}${rel}`;
+      try {
+        const res = await fetch(fetchUrl);
+        if (res && res.ok) {
+          const clone = res.clone();
+          const buf = await res.arrayBuffer();
+          totalBytes += buf.byteLength;
+          await cache.put(fetchUrl, clone);
+          if (!IS_NATIVE_SHELL) {
+            await cache.put(`/${rel}`, await cache.match(fetchUrl));
+          }
+        }
+      } catch {}
+      done += 1;
+      if (onProgress) onProgress(done, rels.length);
+    }
+    if (!IS_NATIVE_SHELL) {
+      try {
+        const pageRes = await fetch(`/city/${encodeURIComponent(cityId)}/`);
+        if (pageRes && pageRes.ok) await cache.put(`/city/${encodeURIComponent(cityId)}/`, pageRes);
+      } catch {}
+    }
+    const meta = getOfflinePacksMeta();
+    meta[cityId] = {
+      name: g.name,
+      count: rels.length,
+      sizeMb: Math.max(0.1, Math.round((totalBytes / (1024 * 1024)) * 10) / 10),
+      urls: rels.map((rel) => `${basePrefix}${rel}`),
+      cachedAt: new Date().toISOString().slice(0, 10),
+    };
+    saveOfflinePacksMeta(meta);
+    state.offlineBusyCityId = "";
+    showToast(`「${g.name}」已离线缓存（${rels.length} 张实景图）`);
+  }
+
+  async function removeCityOfflinePack(cityId) {
+    const meta = getOfflinePacksMeta();
+    const entry = meta[cityId];
+    if ("caches" in window && entry?.urls) {
+      const cache = await caches.open(CITY_PACK_CACHE);
+      for (const u of entry.urls) {
+        await cache.delete(u).catch(() => {});
+        try {
+          const p = new URL(u, window.location.origin).pathname;
+          await cache.delete(p).catch(() => {});
+        } catch {}
+      }
+      await cache.delete(`/city/${encodeURIComponent(cityId)}/`).catch(() => {});
+    }
+    delete meta[cityId];
+    saveOfflinePacksMeta(meta);
+    showToast("已释放该城市离线缓存");
+  }
+
+  function renderOfflinePacksManager() {
+    const slot = document.getElementById("offlinePacksManagerSlot");
+    if (!slot) return;
+    const meta = getOfflinePacksMeta();
+    const ids = Object.keys(meta);
+    if (!ids.length) {
+      slot.innerHTML = '<div class="offline-pack-empty">暂未离线缓存任何城市。打开任意城市页点击「离线缓存本城」即可断网浏览全部实景图。</div>';
+      return;
+    }
+    slot.innerHTML = ids
+      .map((id) => {
+        const it = meta[id];
+        return `
+          <div class="offline-pack-row">
+            <div>
+              <strong>${esc(it.name || id)}</strong>
+              <div><span>${it.count} 张实景图 · 约 ${it.sizeMb} MB · ${esc(it.cachedAt || "")}</span></div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-pine btn-sm-com" data-opack-open="${esc(id)}">打开</button>
+              <button type="button" class="btn-secondary-com btn-sm-com" data-opack-rm="${esc(id)}">释放</button>
+            </div>
+          </div>`;
+      })
+      .join("");
+    slot.querySelectorAll("[data-opack-open]").forEach((b) =>
+      b.addEventListener("click", () => { closeInstallModal(); selectDestination(b.dataset.opackOpen); })
+    );
+    slot.querySelectorAll("[data-opack-rm]").forEach((b) =>
+      b.addEventListener("click", async () => { await removeCityOfflinePack(b.dataset.opackRm); renderOfflinePacksManager(); })
+    );
+  }
+
+  // --- High-DPI 2x Canvas Itinerary Long-Image Poster ---
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const chars = Array.from(String(text || ""));
+    const lines = [];
+    let line = "";
+    for (const ch of chars) {
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = ch;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  async function openTripPosterModal(cityId, plan) {
+    const g = guides[cityId];
+    if (!g || !plan?.days) return;
+    const modal = document.getElementById("tripPosterModal");
+    const loading = document.getElementById("tripPosterLoading");
+    const imgEl = document.getElementById("tripPosterImg");
+    const dlBtn = document.getElementById("downloadTripPosterBtn");
+    const titleEl = document.getElementById("tripPosterTitle");
+    if (!modal || !imgEl) return;
+
+    state.posterShareUrl = getTripShareUrl(cityId, plan);
+    titleEl.textContent = `${g.name} · 行程长图海报`;
+    loading.hidden = false;
+    loading.textContent = "正在渲染 2x 高清长图…";
+    imgEl.hidden = true;
+    modal.hidden = false;
+
+    const dayKeys = Object.keys(plan.days).sort((a, b) => Number(a) - Number(b));
+    const W = 750;
+    const DPR = 2;
+    const padX = 36;
+    const innerW = W - padX * 2;
+    const fontSans = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    const fontSerif = '"Songti SC", "STSong", "Noto Serif SC", Georgia, serif';
+
+    // Measure height dynamically
+    const probe = document.createElement("canvas").getContext("2d");
+    let bodyH = 260; // Header
+    bodyH += 28;
+    const dayLayouts = dayKeys.map((dk) => {
+      const stops = plan.days[dk] || [];
+      let h = 58;
+      const measuredStops = stops.map((st) => {
+        probe.font = `600 16px ${fontSans}`;
+        const nameLines = wrapCanvasText(probe, shortPlaceName(st.place), innerW - 120);
+        probe.font = `400 13px ${fontSans}`;
+        const noteLines = st.note ? wrapCanvasText(probe, cleanEditorialText(st.note), innerW - 120).slice(0, 2) : [];
+        const rowH = Math.max(44, nameLines.length * 22 + noteLines.length * 18 + 18);
+        h += rowH;
+        return { time: st.time || "弹性", nameLines, noteLines, rowH };
+      });
+      h += 18;
+      bodyH += h + 18;
+      return { dk, stops: measuredStops, h };
+    });
+    const footerH = 148;
+    const H = Math.max(680, bodyH + footerH + 34);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(DPR, DPR);
+
+    // Background Porcelain
+    ctx.fillStyle = "#FAF8F4";
+    ctx.fillRect(0, 0, W, H);
+
+    // Deep Celadon Pine Header
+    ctx.fillStyle = "#153D33";
+    ctx.fillRect(0, 0, W, 260);
+
+    // Subtle Hero Photo on Right of Header
+    const heroRel = safeUrl(g.hero?.image);
+    if (heroRel) {
+      try {
+        const heroImg = await new Promise((res, rej) => {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = heroRel;
+        });
+        ctx.save();
+        drawRoundRect(ctx, W - 246, 36, 210, 188, 16);
+        ctx.clip();
+        const ratio = Math.max(210 / heroImg.width, 188 / heroImg.height);
+        const dw = heroImg.width * ratio;
+        const dh = heroImg.height * ratio;
+        ctx.drawImage(heroImg, W - 246 + (210 - dw) / 2, 36 + (188 - dh) / 2, dw, dh);
+        ctx.restore();
+      } catch {}
+    }
+
+    ctx.fillStyle = "#E8B99D";
+    ctx.font = `600 12px ${fontSans}`;
+    ctx.fillText("瑜游记 YUYOUJI · 出行路书", padX, 58);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 34px ${fontSerif}`;
+    ctx.fillText(`${g.name} · ${dayKeys.length} 日行程`, padX, 108);
+
+    ctx.fillStyle = "rgba(255,255,255,0.82)";
+    ctx.font = `400 14px ${fontSans}`;
+    const subLines = wrapCanvasText(ctx, g.subtitle || "", W - 300).slice(0, 2);
+    subLines.forEach((l, i) => ctx.fillText(l, padX, 140 + i * 22));
+
+    const metaChips = [];
+    if (plan.startDate) metaChips.push(plan.startDate);
+    if (plan.travelersLabel) metaChips.push(plan.travelersLabel);
+    if (plan.preferenceLabel) metaChips.push(plan.preferenceLabel);
+    if (plan.estimatedCost) metaChips.push(`约 ¥${Number(plan.estimatedCost).toLocaleString("zh-CN")}`);
+    let cx = padX;
+    metaChips.forEach((txt) => {
+      ctx.font = `600 12px ${fontSans}`;
+      const cw = ctx.measureText(txt).width + 20;
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      drawRoundRect(ctx, cx, 194, cw, 28, 14);
+      ctx.fill();
+      ctx.fillStyle = "#FAF8F4";
+      ctx.fillText(txt, cx + 10, 212);
+      cx += cw + 8;
+    });
+
+    // Day Cards
+    let y = 286;
+    dayLayouts.forEach((dl) => {
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundRect(ctx, padX, y, innerW, dl.h, 16);
+      ctx.fill();
+      ctx.strokeStyle = "#E6E1D6";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#1D4E42";
+      drawRoundRect(ctx, padX + 20, y + 18, 72, 26, 8);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `700 13px ${fontSans}`;
+      ctx.fillText(`Day ${dl.dk}`, padX + 37, y + 36);
+
+      ctx.fillStyle = "#71717A";
+      ctx.font = `500 12.5px ${fontSans}`;
+      ctx.fillText(`${dl.stops.length} 个精选站点`, padX + 104, y + 36);
+
+      let sy = y + 58;
+      dl.stops.forEach((st, idx) => {
+        if (idx > 0) {
+          ctx.strokeStyle = "#F0ECE2";
+          ctx.beginPath();
+          ctx.moveTo(padX + 20, sy - 6);
+          ctx.lineTo(padX + innerW - 20, sy - 6);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#C85A32";
+        ctx.font = `700 13px ${fontSans}`;
+        ctx.fillText(st.time, padX + 22, sy + 16);
+
+        ctx.fillStyle = "#18181B";
+        ctx.font = `600 16px ${fontSans}`;
+        st.nameLines.forEach((nl, ni) => ctx.fillText(nl, padX + 94, sy + 17 + ni * 22));
+
+        if (st.noteLines.length) {
+          ctx.fillStyle = "#52525B";
+          ctx.font = `400 13px ${fontSans}`;
+          const ny = sy + 17 + st.nameLines.length * 22;
+          st.noteLines.forEach((nt, ni) => ctx.fillText(nt, padX + 94, ny + ni * 18));
+        }
+        sy += st.rowH;
+      });
+      y += dl.h + 18;
+    });
+
+    // Footer Reminder + QR
+    ctx.fillStyle = "#F2EFE9";
+    drawRoundRect(ctx, padX, y, innerW, footerH, 16);
+    ctx.fill();
+
+    const tipTxt = cleanEditorialText(g.practicalTips?.[0]?.detail || "热门场馆请提前确认官方预约时段与闭馆日。");
+    ctx.fillStyle = "#C85A32";
+    ctx.font = `700 12.5px ${fontSans}`;
+    ctx.fillText("行前提醒", padX + 22, y + 32);
+    ctx.fillStyle = "#3F3F46";
+    ctx.font = `400 12.5px ${fontSans}`;
+    wrapCanvasText(ctx, tipTxt, innerW - 165).slice(0, 3).forEach((l, i) => ctx.fillText(l, padX + 22, y + 54 + i * 19));
+
+    ctx.fillStyle = "#153D33";
+    ctx.font = `700 13px ${fontSans}`;
+    ctx.fillText("yuyouji.app · 瑜游记山海行纪", padX + 22, y + 124);
+
+    // Draw Mini QR Matrix on right
+    const qx = padX + innerW - 108;
+    const qy = y + 22;
+    ctx.fillStyle = "#FFFFFF";
+    drawRoundRect(ctx, qx - 8, qy - 8, 96, 96, 10);
+    ctx.fill();
+    const pattern = [
+      "111010111", "101001101", "111010111",
+      "000101000", "101110101", "010011010",
+      "111010101", "101001011", "111011101",
+    ];
+    ctx.fillStyle = "#18181B";
+    for (let r = 0; r < pattern.length; r++) {
+      for (let c = 0; c < pattern[r].length; c++) {
+        if (pattern[r][c] === "1") ctx.fillRect(qx + c * 8.8, qy + r * 8.8, 7.2, 7.2);
+      }
+    }
+
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      imgEl.src = dataUrl;
+      imgEl.hidden = false;
+      loading.hidden = true;
+      if (dlBtn) {
+        dlBtn.href = dataUrl;
+        dlBtn.download = `瑜游记-${g.name}-${dayKeys.length}日行程.png`;
+      }
+    } catch (err) {
+      loading.textContent = "长图生成失败，请使用「导出 PDF」或稍后重试。";
+    }
   }
 
   // --- Data Helpers ---
@@ -475,14 +1129,23 @@
       }
     }
     state.view = viewName;
+    const onCityPath = /^\/city\//i.test(window.location.pathname);
     if (viewName === "home") {
       state.citySubdomain = null;
-      if (history.replaceState) history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (history.pushState) {
+        history.pushState(null, "", CAN_USE_CITY_PATH && onCityPath ? "/" : (window.location.pathname + window.location.search));
+      }
     } else if (viewName === "guide") {
       state.selectedId = state.selectedId || pickInitialDestination();
-      if (history.replaceState) history.replaceState(null, "", `#${encodeURIComponent(state.selectedId)}`);
-    } else if (history.replaceState) {
-      history.replaceState(null, "", `#${viewName}`);
+      if (history.pushState) {
+        const nextUrl = CAN_USE_CITY_PATH && guides[state.selectedId]
+          ? `/city/${encodeURIComponent(state.selectedId)}/`
+          : `#${encodeURIComponent(state.selectedId)}`;
+        if (window.location.pathname !== nextUrl) history.pushState(null, "", nextUrl);
+      }
+    } else if (history.pushState) {
+      const nextUrl = CAN_USE_CITY_PATH && onCityPath ? `/#${viewName}` : `#${viewName}`;
+      history.pushState(null, "", nextUrl);
     }
     renderCurrentView();
   }
@@ -494,7 +1157,15 @@
     state.showAllSpots = false;
     state.showAllFoods = false;
     state.reviewPlatform = "全部";
-    if (history.replaceState) history.replaceState(null, "", `#${encodeURIComponent(cityId)}`);
+    state.citySubdomain = null;
+    if (history.pushState) {
+      const nextUrl = CAN_USE_CITY_PATH && guides[cityId]
+        ? `/city/${encodeURIComponent(cityId)}/`
+        : `#${encodeURIComponent(cityId)}`;
+      if (window.location.pathname !== nextUrl || window.location.hash) {
+        history.pushState(null, "", nextUrl);
+      }
+    }
     closeMobileSidebar();
     renderCurrentView();
   }
@@ -607,10 +1278,12 @@
     const s = manifest.stats;
     const featuredIds = ["suzhou", "hong-kong", "quanzhou", "harbin"];
     const q = state.homeSearch.trim().toLowerCase();
-    const isFiltering = !!q || state.homeIntent !== "all" || state.homeRegion !== "全部";
+    const activeCol = SEASONAL_COLLECTIONS.find((c) => c.id === state.homeCollection) || null;
+    const isFiltering = !!q || state.homeIntent !== "all" || state.homeRegion !== "全部" || !!activeCol;
 
     let shelfCities = isFiltering
       ? unlocked.filter((d) => {
+          if (activeCol && !activeCol.cityIds.includes(d.id)) return false;
           if (state.homeRegion !== "全部" && d.region !== state.homeRegion) return false;
           if (!matchesIntent(d, state.homeIntent)) return false;
           if (q && !citySearchText(d).includes(q)) return false;
@@ -674,9 +1347,42 @@
       </div>
 
       <section class="section-wrap">
+        <div class="section-head-com">
+          <div>
+            <h2>当季主题合集</h2>
+            <p>按气候、节日氛围与风味精选专题，点击卡片直接筛选城市</p>
+          </div>
+          ${activeCol ? `<button type="button" class="section-more-btn" id="clearColTopBtn">显示全部专题</button>` : ""}
+        </div>
+        <div class="collection-grid-3">
+          ${SEASONAL_COLLECTIONS.map((col) => {
+            const avail = col.cityIds.filter((id) => guides[id]);
+            const cover = safeUrl(guides[col.coverCity]?.hero?.image || guides[avail[0]]?.hero?.image);
+            const isActive = state.homeCollection === col.id;
+            return `
+              <article class="collection-card ${isActive ? "active" : ""}" data-select-collection="${esc(col.id)}">
+                <div class="collection-media">
+                  ${cover ? `<img loading="lazy" decoding="async" src="${esc(cover)}" alt="${esc(col.title)}" />` : ""}
+                  <div class="collection-media-scrim"></div>
+                  <span class="collection-kicker">${esc(col.kicker)}</span>
+                  <span class="collection-count">${avail.length} 座城市</span>
+                </div>
+                <div class="collection-body">
+                  <h3>${esc(col.title)}</h3>
+                  <p>${esc(col.desc)}</p>
+                  <div class="collection-chip-row">
+                    ${avail.slice(0, 3).map((cid) => `<button type="button" class="collection-city-chip" data-open-city="${esc(cid)}">${esc(guides[cid].name)}</button>`).join("")}
+                  </div>
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <section class="section-wrap" id="homeDestShelf">
         ${isFiltering ? `
           <div class="inline-search-results">
-            <span>匹配 <strong>${shelfCities.length}</strong> 座城市${q ? `（${esc(state.homeSearch)}）` : ""}</span>
+            <span>${activeCol ? `当前专题：<strong>${esc(activeCol.title)}</strong> · ` : ""}匹配 <strong>${shelfCities.length}</strong> 座城市${q ? `（${esc(state.homeSearch)}）` : ""}</span>
             <button type="button" class="btn-secondary-com btn-sm-com" id="clearHomeFilterBtn">清除筛选</button>
           </div>` : ""}
         <div class="section-head-com">
@@ -799,9 +1505,22 @@
       renderHomeView(main);
     });
     main.querySelector("#clearHomeFilterBtn")?.addEventListener("click", () => {
-      state.homeSearch = ""; state.homeIntent = "all"; state.homeRegion = "全部";
+      state.homeSearch = ""; state.homeIntent = "all"; state.homeRegion = "全部"; state.homeCollection = "";
       renderHomeView(main);
     });
+    main.querySelector("#clearColTopBtn")?.addEventListener("click", () => {
+      state.homeCollection = "";
+      renderHomeView(main);
+    });
+    main.querySelectorAll("[data-select-collection]").forEach((card) =>
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open-city]")) return;
+        const cid = card.dataset.selectCollection;
+        state.homeCollection = state.homeCollection === cid ? "" : cid;
+        renderHomeView(main);
+        main.querySelector("#homeDestShelf")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+    );
     main.querySelector("#toggleAllHomeCitiesBtn")?.addEventListener("click", () => {
       state.homeExpandedAll = !state.homeExpandedAll;
       renderHomeView(main);
@@ -1135,6 +1854,18 @@
         <button type="button" class="btn-secondary-com btn-sm-com" id="pmMarkBtn">${markText}</button>
         <button type="button" class="btn-pine btn-sm-com" id="pmAddPlanBtn">+ 加入 Day 1 行程</button>
       </div>
+      ${(() => {
+        const nav = window.CityRouteMap?.resolvePlaceNavLinks
+          ? window.CityRouteMap.resolvePlaceNavLinks(guide, displayName)
+          : {
+              amapUrl: `https://uri.amap.com/search?keyword=${encodeURIComponent(guide.name + " " + displayName)}&city=${encodeURIComponent(guide.name)}&callnative=1`,
+              appleUrl: `https://maps.apple.com/?q=${encodeURIComponent(guide.name + " " + displayName)}`,
+            };
+        return `<div class="nav-cta-row">
+          <a class="nav-chip-btn primary" href="${esc(nav.amapUrl)}" target="_blank" rel="noopener noreferrer">${SVG_NAV}<span>高德地图导航 ↗</span></a>
+          <a class="nav-chip-btn" href="${esc(nav.appleUrl)}" target="_blank" rel="noopener noreferrer">${SVG_MAP_PIN}<span>Apple 地图 ↗</span></a>
+        </div>`;
+      })()}
       <div id="placeModalAmapSlot"></div>
       ${buildPlatformLinksHtml(guide.name, displayName, guide.region, isFood)}
     `;
@@ -1641,12 +2372,27 @@
                   </select>
                 </div>
               </div>
+              <div class="trip-pref-block">
+                <span class="trip-pref-label">同行偏好（基于已核验景点与老店重排）</span>
+                <div class="trip-pref-row" id="asidePrefRow">
+                  ${TRIP_PREF_OPTIONS.map((p) => `<button type="button" class="pref-pill ${state.tripPreference === p.id ? "active" : ""}" data-trip-pref="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
+                </div>
+              </div>
               <div class="aside-estimate-bar">
                 <span id="asideEstimateLabel">${cityDaysCount} 天 · ${esc(currentOpt.label)} 预估</span>
                 <strong id="asideEstimateVal">约 ¥${calcCost().toLocaleString("zh-CN")}</strong>
               </div>
               <div class="aside-cta-stack">
                 <button type="button" class="btn-persimmon btn-block" id="generateCityTripBtn">一键生成我的${esc(guide.name)} ${cityDaysCount} 日行程</button>
+                <button type="button" class="btn-secondary-com btn-block inline-icon aside-offline-btn ${getOfflinePacksMeta()[guide.id] ? "cached" : ""}" id="offlinePackCityBtn">
+                  ${SVG_DOWNLOAD}
+                  <span>${(() => {
+                    const cached = getOfflinePacksMeta()[guide.id];
+                    const totalCnt = collectCityOfflineUrls(guide.id).length;
+                    if (state.offlineBusyCityId === guide.id) return `正在缓存本城实景图…`;
+                    return cached ? `已离线缓存本城（${cached.count} 图）` : `离线缓存本城（${totalCnt} 张实景图）`;
+                  })()}</span>
+                </button>
                 <button type="button" class="btn-secondary-com btn-block" id="exportCityPdfBtn">导出离线 PDF 攻略</button>
               </div>
               <div class="aside-embedded-booking">
@@ -1729,8 +2475,39 @@
       e.currentTarget.textContent = saved ? "♥ 已收藏" : "♡ 收藏";
     });
     main.querySelector("#shareCityBtn")?.addEventListener("click", () => {
-      navigator.clipboard?.writeText(location.href).catch(() => {});
-      showToast(`已复制「${guide.name}」链接`);
+      const shareUrl = CAN_USE_CITY_PATH
+        ? `${window.location.origin}/city/${encodeURIComponent(guide.id)}/`
+        : `https://yuyouji.app/city/${encodeURIComponent(guide.id)}/`;
+      navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      showToast(`已复制「${guide.name}」专属分享页链接`);
+    });
+    main.querySelectorAll("[data-trip-pref]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.tripPreference = btn.dataset.tripPref;
+        main.querySelectorAll("[data-trip-pref]").forEach((b) => b.classList.toggle("active", b === btn));
+      })
+    );
+    main.querySelector("#offlinePackCityBtn")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const span = btn.querySelector("span");
+      if (state.offlineBusyCityId === guide.id) return;
+      const existing = getOfflinePacksMeta()[guide.id];
+      if (existing) {
+        await removeCityOfflinePack(guide.id);
+        btn.classList.remove("cached");
+        if (span) span.textContent = `离线缓存本城（${collectCityOfflineUrls(guide.id).length} 张实景图）`;
+        return;
+      }
+      btn.disabled = true;
+      await downloadCityOfflinePack(guide.id, (done, total) => {
+        if (span) span.textContent = `正在缓存 ${done}/${total}…`;
+      });
+      btn.disabled = false;
+      const updated = getOfflinePacksMeta()[guide.id];
+      if (updated) {
+        btn.classList.add("cached");
+        if (span) span.textContent = `已离线缓存本城（${updated.count} 图）`;
+      }
     });
     main.querySelector("#exportCityPdfBtn")?.addEventListener("click", () => window.print());
 
@@ -1749,6 +2526,7 @@
       applyCityRouteToPlan(guide.id, null, {
         startDate: dateInput?.value || state.tripStartDate,
         travelers: travSelect?.value || state.tripTravelers,
+        preference: state.tripPreference,
       });
     });
 
@@ -2022,27 +2800,52 @@
 
   function renderTripDrawer() {
     const plans = getTripPlans();
+    const shared = state.sharedTripBanner;
     const cityIds = Object.keys(plans).filter((id) => guides[id] && Object.keys(plans[id]?.days || {}).length);
     const bar = document.getElementById("drawerCityBar");
     const body = document.getElementById("drawerBody");
-    if (!cityIds.length) {
+
+    const showingSharedOnly = shared && (!cityIds.includes(shared.cityId) || state.drawerCityId === shared.cityId);
+    const activeCityId = showingSharedOnly ? shared.cityId : (cityIds.includes(state.drawerCityId) ? state.drawerCityId : cityIds[0]);
+
+    if (!activeCityId) {
       bar.innerHTML = "";
       body.innerHTML = `<div class="empty-state-com">行程单还是空的。<br/><br/><button type="button" class="btn-pine btn-sm-com" id="quickGenSuzhouBtn">套用苏州 3 日经典线</button></div>`;
       body.querySelector("#quickGenSuzhouBtn")?.addEventListener("click", () => applyCityRouteToPlan(guides.suzhou ? "suzhou" : pickInitialDestination()));
       return;
     }
-    if (!cityIds.includes(state.drawerCityId)) state.drawerCityId = cityIds[0];
-    bar.innerHTML = cityIds.map((id) => `<button type="button" class="wb-pill ${id === state.drawerCityId ? "active" : ""}" data-drawer-city="${esc(id)}">${esc(guides[id]?.name || id)}</button>`).join("");
+
+    state.drawerCityId = activeCityId;
+    const tabIds = Array.from(new Set([...(shared ? [shared.cityId] : []), ...cityIds]));
+    bar.innerHTML = tabIds.map((id) => `<button type="button" class="wb-pill ${id === activeCityId ? "active" : ""}" data-drawer-city="${esc(id)}">${esc(guides[id]?.name || id)}${shared?.cityId === id ? " · 分享" : ""}</button>`).join("");
     bar.querySelectorAll("[data-drawer-city]").forEach((b) => b.addEventListener("click", () => { state.drawerCityId = b.dataset.drawerCity; renderTripDrawer(); }));
 
-    const cur = plans[state.drawerCityId];
+    const isSharedPreview = Boolean(shared && shared.cityId === activeCityId);
+    const cur = isSharedPreview ? shared.plan : plans[activeCityId];
     const dayKeys = Object.keys(cur.days || {}).sort((a, b) => Number(a) - Number(b));
-    const metaBanner = cur.startDate || cur.travelersLabel || cur.estimatedCost ? `
+
+    const sharedBannerHtml = isSharedPreview ? `
+      <div class="drawer-shared-banner">
+        <span>已载入分享的「<strong>${esc(guides[activeCityId]?.name || "")} ${dayKeys.length} 日行程</strong>」，可保存到本机修改</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-pine btn-sm-com" id="saveSharedTripBtn">保存到我的行程单</button>
+          <button type="button" class="btn-secondary-com btn-sm-com" id="dismissSharedTripBtn">忽略</button>
+        </div>
+      </div>` : "";
+
+    const metaBanner = cur.startDate || cur.travelersLabel || cur.estimatedCost || cur.preferenceLabel ? `
       <div class="drawer-meta-banner">
-        <span>${cur.startDate ? `出发：<strong>${esc(cur.startDate)}</strong>` : ""}${cur.travelersLabel ? ` · <strong>${esc(cur.travelersLabel)}</strong>` : ""}</span>
+        <span>${cur.startDate ? `出发：<strong>${esc(cur.startDate)}</strong>` : ""}${cur.travelersLabel ? ` · <strong>${esc(cur.travelersLabel)}</strong>` : ""}${cur.preferenceLabel ? ` · <strong>${esc(cur.preferenceLabel)}</strong>` : ""}</span>
         ${cur.estimatedCost ? `<span>预估 <strong>约 ¥${Number(cur.estimatedCost).toLocaleString("zh-CN")}</strong></span>` : ""}
       </div>` : "";
-    body.innerHTML = metaBanner + dayKeys.map((dk) => `
+
+    const prefBarHtml = !isSharedPreview ? `
+      <div class="drawer-pref-bar">
+        <span class="trip-pref-label">偏好重排</span>
+        ${TRIP_PREF_OPTIONS.map((p) => `<button type="button" class="pref-pill ${(cur.preference || "standard") === p.id ? "active" : ""}" data-drawer-pref="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
+      </div>` : "";
+
+    body.innerHTML = sharedBannerHtml + metaBanner + prefBarHtml + dayKeys.map((dk) => `
       <div class="drawer-day-block">
         <h4>Day ${esc(dk)}（${(cur.days[dk] || []).length} 站）</h4>
         ${(cur.days[dk] || []).map((st, idx) => `
@@ -2051,14 +2854,44 @@
               <strong>${st.time ? esc(st.time) + " · " : ""}${esc(shortPlaceName(st.place))}</strong>
               <span>${esc(st.note || "")}</span>
             </div>
-            <button type="button" class="drawer-rm-btn" data-rm-day="${esc(dk)}" data-rm-idx="${idx}" aria-label="移除">✕</button>
+            ${!isSharedPreview ? `<button type="button" class="drawer-rm-btn" data-rm-day="${esc(dk)}" data-rm-idx="${idx}" aria-label="移除">✕</button>` : ""}
           </div>`).join("")}
       </div>`).join("");
+
+    body.querySelector("#saveSharedTripBtn")?.addEventListener("click", () => {
+      const nextPlans = getTripPlans();
+      nextPlans[activeCityId] = {
+        ...shared.plan,
+        budget: nextPlans[activeCityId]?.budget || {
+          transport: 1600, hotelPerNight: guides[activeCityId]?.region === "港澳" ? 900 : 450,
+          foodPerDay: guides[activeCityId]?.region === "港澳" ? 350 : 200, tickets: 300, localTransit: 150, shopping: 500,
+        },
+        packing: nextPlans[activeCityId]?.packing || [],
+      };
+      saveTripPlans(nextPlans);
+      state.sharedTripBanner = null;
+      showToast(`已保存分享的「${guides[activeCityId]?.name || ""}」行程单`);
+      renderTripDrawer();
+    });
+    body.querySelector("#dismissSharedTripBtn")?.addEventListener("click", () => {
+      state.sharedTripBanner = null;
+      renderTripDrawer();
+    });
+    body.querySelectorAll("[data-drawer-pref]").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.tripPreference = b.dataset.drawerPref;
+        applyCityRouteToPlan(activeCityId, null, {
+          startDate: cur.startDate,
+          travelers: TRAVELER_OPTIONS.find((o) => o.label === cur.travelersLabel)?.id || state.tripTravelers,
+          preference: b.dataset.drawerPref,
+        });
+      })
+    );
     body.querySelectorAll("[data-rm-idx]").forEach((b) =>
       b.addEventListener("click", () => {
         cur.days[b.dataset.rmDay].splice(Number(b.dataset.rmIdx), 1);
         if (!cur.days[b.dataset.rmDay].length) delete cur.days[b.dataset.rmDay];
-        if (!Object.keys(cur.days).length) delete plans[state.drawerCityId];
+        if (!Object.keys(cur.days).length) delete plans[activeCityId];
         saveTripPlans(plans);
         renderTripDrawer();
       })
@@ -2164,12 +2997,17 @@
   }
 
   function closeApiModal() { document.getElementById("apiModal").hidden = true; }
-  function openInstallModal() { const nb = document.getElementById("nativeInstallBox"); if (nb) nb.hidden = !state.deferredInstallPrompt; document.getElementById("installModal").hidden = false; }
+  function openInstallModal() {
+    const nb = document.getElementById("nativeInstallBox");
+    if (nb) nb.hidden = !state.deferredInstallPrompt;
+    renderOfflinePacksManager();
+    document.getElementById("installModal").hidden = false;
+  }
   function closeInstallModal() { document.getElementById("installModal").hidden = true; }
 
   function setupPwaSupport() {
-    if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol) && !IS_NATIVE_SHELL) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
     }
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); state.deferredInstallPrompt = e; });
     window.addEventListener("appinstalled", () => { state.deferredInstallPrompt = null; closeInstallModal(); showToast("已安装到主屏幕"); });
@@ -2248,7 +3086,28 @@
     document.getElementById("closeTripDrawerBtn")?.addEventListener("click", closeTripDrawer);
     document.getElementById("drawerBackdrop")?.addEventListener("click", closeTripDrawer);
     document.getElementById("clearTripBtn")?.addEventListener("click", () => {
-      const plans = getTripPlans(); delete plans[state.drawerCityId]; saveTripPlans(plans); renderTripDrawer(); showToast("已清空当前城市行程");
+      const plans = getTripPlans(); delete plans[state.drawerCityId]; saveTripPlans(plans); state.sharedTripBanner = null; renderTripDrawer(); showToast("已清空当前城市行程");
+    });
+    document.getElementById("shareTripLinkBtn")?.addEventListener("click", () => {
+      const cur = (state.sharedTripBanner && state.sharedTripBanner.cityId === state.drawerCityId)
+        ? state.sharedTripBanner.plan
+        : getTripPlans()[state.drawerCityId];
+      copyTripShareLink(state.drawerCityId, cur);
+    });
+    document.getElementById("saveTripPosterBtn")?.addEventListener("click", () => {
+      const cur = (state.sharedTripBanner && state.sharedTripBanner.cityId === state.drawerCityId)
+        ? state.sharedTripBanner.plan
+        : getTripPlans()[state.drawerCityId];
+      if (!cur) { showToast("当前没有可生成长图的行程"); return; }
+      openTripPosterModal(state.drawerCityId, cur);
+    });
+    document.getElementById("closeTripPosterBtn")?.addEventListener("click", () => { document.getElementById("tripPosterModal").hidden = true; });
+    document.getElementById("tripPosterModal")?.addEventListener("click", (e) => { if (e.target.id === "tripPosterModal") e.currentTarget.hidden = true; });
+    document.getElementById("copyTripShareFromPosterBtn")?.addEventListener("click", () => {
+      if (state.posterShareUrl) {
+        navigator.clipboard?.writeText(state.posterShareUrl).catch(() => {});
+        showToast("已复制行程分享链接");
+      }
     });
     document.getElementById("openFullPlannerBtn")?.addEventListener("click", () => { closeTripDrawer(); navigateToSubsite("plan"); });
     document.getElementById("exportTripPdfBtn")?.addEventListener("click", () => window.print());
@@ -2302,19 +3161,32 @@
     document.getElementById("lightboxPrevBtn")?.addEventListener("click", () => openLightbox(state.lightboxIndex - 1));
     document.getElementById("lightboxNextBtn")?.addEventListener("click", () => openLightbox(state.lightboxIndex + 1));
     document.getElementById("lightbox")?.addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
-    window.addEventListener("hashchange", () => {
-      const next = detectInitialRoute();
-      state.view = next.view; if (next.cityId) { state.selectedId = next.cityId; state.cityTab = "spots"; }
+    const onRouteSync = () => {
+      const next = detectInitialRoute(false);
+      state.view = next.view;
+      if (next.sharedTrip) {
+        state.sharedTripBanner = next.sharedTrip;
+        state.selectedId = next.cityId;
+        state.drawerCityId = next.cityId;
+        state.cityTab = "spots";
+      } else if (next.cityId) {
+        state.selectedId = next.cityId;
+        state.cityTab = "spots";
+      }
       state.citySubdomain = next.citySubdomain;
       renderCurrentView();
-    });
+      if (next.sharedTrip) openTripDrawer();
+    };
+    window.addEventListener("hashchange", onRouteSync);
+    window.addEventListener("popstate", onRouteSync);
     document.addEventListener("keydown", (e) => {
       const lbOpen = !document.getElementById("lightbox").hidden;
-      const modalOpen = !document.getElementById("apiModal").hidden || !document.getElementById("installModal").hidden || !document.getElementById("wishlistModal").hidden || !document.getElementById("placeDetailModal").hidden;
+      const modalOpen = !document.getElementById("apiModal").hidden || !document.getElementById("installModal").hidden || !document.getElementById("wishlistModal").hidden || !document.getElementById("placeDetailModal").hidden || !document.getElementById("tripPosterModal").hidden;
       if (e.key === "Escape") {
         if (lbOpen) closeLightbox();
         else {
           document.getElementById("placeDetailModal").hidden = true;
+          document.getElementById("tripPosterModal").hidden = true;
           closeApiModal(); closeInstallModal();
           document.getElementById("wishlistModal").hidden = true;
           closeTripDrawer(); closeMobileSidebar();
@@ -2336,4 +3208,7 @@
   bindEvents();
   syncHeaderCounts();
   renderCurrentView();
+  if (state.sharedTripBanner) {
+    setTimeout(() => openTripDrawer(), 120);
+  }
 })();

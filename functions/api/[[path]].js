@@ -17,7 +17,7 @@ function jsonResp(payload, status = 200, maxAge = 0) {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": maxAge > 0 ? `public, max-age=${maxAge}` : "no-store",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers":
       "Content-Type, X-Amap-Key, X-Google-Places-Key, X-Tripadvisor-Key, X-Unsplash-Key, X-Pexels-Key",
   };
@@ -425,19 +425,50 @@ export async function onRequest(context) {
       status: 204,
       headers: {
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers":
           "Content-Type, X-Amap-Key, X-Google-Places-Key, X-Tripadvisor-Key, X-Unsplash-Key, X-Pexels-Key",
       },
     });
   }
-  if (request.method !== "GET") {
-    return jsonResp({ ok: false, message: "Cloud proxy only supports GET" }, 405);
-  }
 
   const url = new URL(request.url);
   const subPath = url.pathname.replace(/^\/api\/?/, "");
   const q = url.searchParams;
+
+  // Optional Cloudflare KV short-link storage for shared itineraries (/api/trips)
+  if (subPath === "trips") {
+    const kv = env?.YUYOUJI_TRIPS_KV;
+    if (!kv) {
+      return jsonResp({ ok: false, error: "kv_unbound", message: "未绑定 YUYOUJI_TRIPS_KV，已自动使用免存储短链分享" }, 200);
+    }
+    if (request.method === "POST") {
+      try {
+        const body = await request.json();
+        const raw = JSON.stringify(body || {});
+        if (raw.length > 32768) return jsonResp({ ok: false, message: "行程数据超出限制" }, 413);
+        const bytes = new Uint8Array(6);
+        crypto.getRandomValues(bytes);
+        const id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        await kv.put(`trip:${id}`, raw, { expirationTtl: 60 * 60 * 24 * 180 });
+        return jsonResp({ ok: true, id, url: `${url.origin}/#trip-id/${id}` }, 200);
+      } catch (err) {
+        return jsonResp({ ok: false, message: `保存失败：${err.message}` }, 400);
+      }
+    }
+    if (request.method === "GET") {
+      const id = (q.get("id") || "").replace(/[^a-f0-9]/gi, "");
+      if (!id) return jsonResp({ ok: false, message: "Missing id" }, 400);
+      const data = await kv.get(`trip:${id}`);
+      if (!data) return jsonResp({ ok: false, message: "未找到或已过期" }, 404);
+      return jsonResp({ ok: true, id, trip: JSON.parse(data) }, 200, 300);
+    }
+    return jsonResp({ ok: false, message: "Unsupported method" }, 405);
+  }
+
+  if (request.method !== "GET") {
+    return jsonResp({ ok: false, message: "Cloud proxy only supports GET" }, 405);
+  }
 
   async function readStaticJson(assetPath) {
     if (!env?.ASSETS?.fetch) return null;

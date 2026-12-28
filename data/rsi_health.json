@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "audited_at": "2026-12-28 19:41:46",
+  "audited_at": "2026-12-28 20:07:13",
   "images": {
     "total_jpeg_count": 747,
     "before_total_mb": 122.69,
@@ -16,6 +16,7 @@
     "completed_count": 32,
     "in_progress_count": 0,
     "planned_count": 0,
+    "candidate_pool_remaining": 18,
     "oldest_completed": [
       {
         "id": "beijing",
@@ -47,10 +48,18 @@
     "missing_coords": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "beijing",
-    "city_name": "北京",
-    "detail": "首轮 32 城已全部完结：优先对最早更新城市【北京】（上次更新 2026-12-14）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "chongzuo",
+    "city_name": "崇左",
+    "candidate": {
+      "id": "chongzuo",
+      "name": "崇左",
+      "region": "华南",
+      "province": "广西壮族自治区",
+      "mode": "single-day",
+      "tagline": "德天跨国瀑布、喀斯特峰林与中越边关慢时光"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【崇左】至 roadmap.json 并开启编写（候选池余 18 城）"
   }
 }
