@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "audited_at": "2026-12-28 20:13:23",
+  "schema_version": "1.1",
+  "audited_at": "2026-12-28 20:33:02",
   "images": {
     "total_jpeg_count": 747,
     "before_total_mb": 122.69,
@@ -46,6 +46,13 @@
     ],
     "missing_images": [],
     "missing_coords": []
+  },
+  "self_optimization": {
+    "duplicate_images_city_count": 0,
+    "duplicate_images": [],
+    "missing_ssg_pages": [],
+    "thin_guides_count": 0,
+    "thin_guides": []
   },
   "next_evolution_recommendation": {
     "phase": "round2_expand",

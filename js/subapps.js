@@ -22,7 +22,13 @@
 
   function safeUrl(url) {
     const s = String(url || "").trim();
-    if (/^(https?:\/\/|\/api\/|assets\/|\.\/)/i.test(s)) return s;
+    if (/^(https?:\/\/|\/api\/|assets\/|\.\/)/i.test(s)) {
+      const isNative = Boolean(window.Capacitor?.isNativePlatform?.() || window.SHANHAI_MOBILE_CONFIG);
+      if (!isNative && /^https?:$/i.test(window.location.protocol) && /^(?:\.\/)?assets\//i.test(s)) {
+        return `/${s.replace(/^\.?\//, "")}`;
+      }
+      return s;
+    }
     return "";
   }
 
@@ -123,7 +129,7 @@
       <svg viewBox="0 0 ${W} ${H}" class="svg-fallback-map" role="img" aria-label="中国大陆与港澳坐标地图">
         <rect x="0" y="0" width="${W}" height="${H}" fill="#f4efe4" rx="12" />
         ${gridLines.join("")}
-        <text x="26" y="34" font-size="11" fill="#78716c">中国大陆与港澳 32 城经纬度交互坐标图（离线与弱网全兼容）</text>
+        <text x="26" y="34" font-size="11" fill="#78716c">中国大陆与港澳 ${destinations.length} 城经纬度交互坐标图（离线与弱网全兼容）</text>
         ${pins}
       </svg>`;
   }
@@ -324,7 +330,7 @@
           <div>
             <span class="subapp-domain-pill">map.yuyouji.app</span>
             <h1>瑜游记 · 中国与港澳互动旅行地图</h1>
-            <p>一图纵览 32 座中国大陆与港澳目的地进度，点亮你亲身走过的城市足迹，一键直达深度攻略与导航。</p>
+            <p>一图纵览 ${destinations.length} 座中国大陆与港澳目的地进度，点亮你亲身走过的城市足迹，一键直达深度攻略与导航。</p>
           </div>
           <div class="subapp-kpis">
             <div class="stat-kpi">
@@ -345,7 +351,7 @@
         <div class="subapp-toolbar">
           <div class="filter-row" style="margin:0;">
             ${[
-              ["all", "全部 32 城"],
+              ["all", `全部 ${destinations.length} 城`],
               ["unlocked", "已上线攻略"],
               ["visited", `我已点亮 (${visitedCount})`],
               ["unvisited", "尚未去过"],
@@ -1047,13 +1053,14 @@
   // 4. OPEN API PORTAL SUBAPP (api.yuyouji.app)
   // =========================================================================
   function renderApiSubapp(container, ctx) {
-    const { openApiModal, showToast } = ctx;
+    const { manifest, openApiModal, showToast } = ctx;
+    const cityCount = manifest?.stats?.unlockedCount || manifest?.destinations?.length || 32;
     const isApiSubdomain = window.location.hostname.toLowerCase() === "api.yuyouji.app";
     const apiBase = isApiSubdomain ? "https://api.yuyouji.app" : window.location.origin;
 
     const endpoints = [
       { id: "status", label: "服务健康状态", path: "/api/status", publicPath: "https://api.yuyouji.app/status", desc: "返回边缘代理运行状态、开放接口列表与服务端密钥就绪情况。" },
-      { id: "guides", label: "全国 32 城总览与日志", path: "/api/guides", publicPath: "https://api.yuyouji.app/guides", desc: "返回全站路线图、经纬度坐标、已上线状态与每日自动更新日志。" },
+      { id: "guides", label: `全国 ${cityCount} 城总览与日志`, path: "/api/guides", publicPath: "https://api.yuyouji.app/guides", desc: "返回全站路线图、经纬度坐标、已上线状态与每日自动更新日志。" },
       { id: "hk", label: "香港完整攻略 JSON", path: "/api/guides/hong-kong", publicPath: "https://api.yuyouji.app/guides/hong-kong", desc: "结构化输出香港人文历史、9 处打卡机位、10 家美食与 10 组口碑。" },
       { id: "xian", label: "西安完整攻略 JSON", path: "/api/guides/xian", publicPath: "https://api.yuyouji.app/guides/xian", desc: "结构化输出西安完整攻略（10 处地标、10 家老字号与 10 组口碑），随每 5 小时自动化实时刷新。" },
       { id: "foods", label: "跨城寻味美食汇总", path: "/api/foods", publicPath: "https://api.yuyouji.app/foods", desc: "支持 ?city=hong-kong 筛选，返回全站老字号与必点菜品。" },

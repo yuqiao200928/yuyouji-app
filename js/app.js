@@ -21,24 +21,88 @@
       kicker: "冬春暖阳 · 18–24°C",
       title: "避寒海岸与骑楼烟火",
       desc: "避开寒潮，在闽粤港澳的海风、早茶与老骑楼街巷里过一个温润假期。",
-      cityIds: ["hong-kong", "macau", "quanzhou", "xiamen", "chaozhou", "shunde", "guangzhou"],
+      seasons: ["winter", "spring"],
+      daySlots: ["morning", "midday", "sunset"],
+      matchRegex: /骑楼|海岛|避寒|早茶|闽南|粤|暖冬|岭南/,
+      cityIds: ["hong-kong", "macau", "quanzhou", "xiamen", "chaozhou", "shunde", "guangzhou", "kaiping", "beihai-weizhou", "fuzhou"],
       coverCity: "quanzhou",
-    },
-    {
-      id: "heritage-lantern",
-      kicker: "人文年味 · 古城夜游",
-      title: "非遗古城与街巷灯影",
-      desc: "城墙灯彩、水乡摇橹与徽州古村，寻访中国最具传统生活肌理的千年街区。",
-      cityIds: ["suzhou", "xian", "hongcun", "luoyang", "pingyao", "nanjing", "yangzhou", "chengdu"],
-      coverCity: "hongcun",
     },
     {
       id: "north-snow",
       kicker: "凛冬限定 · 冰雪盛景",
       title: "北国冰雪与热腾锅物",
       desc: "封冻江面、欧陆雪顶建筑与铜锅涮肉铁锅炖，奔赴一年一度的北方冬日。",
-      cityIds: ["harbin", "yanji", "beijing", "dalian", "qingdao", "shenyang"],
+      seasons: ["winter"],
+      daySlots: ["sunset", "night", "midday"],
+      matchRegex: /冰雪|雾凇|雪乡|哈尔滨|延吉|阿勒泰|冬日|滑雪/,
+      cityIds: ["harbin", "yanji", "beijing", "dalian", "qingdao", "shenyang", "altay", "hulunbuir"],
       coverCity: "harbin",
+    },
+    {
+      id: "heritage-lantern",
+      kicker: "人文年味 · 古城夜游",
+      title: "非遗古城与街巷灯影",
+      desc: "城墙灯彩、水乡摇橹与徽州古村，寻访中国最具传统生活肌理的千年街区。",
+      seasons: ["winter", "autumn", "spring"],
+      daySlots: ["sunset", "night"],
+      matchRegex: /古城|古镇|非遗|灯|徽州|水乡|城墙|牌坊/,
+      cityIds: ["suzhou", "xian", "hongcun", "luoyang", "pingyao", "nanjing", "yangzhou", "chengdu", "fenghuang", "wuyuan"],
+      coverCity: "hongcun",
+    },
+    {
+      id: "night-foodie",
+      kicker: "市井烟火 · 寻味中国",
+      title: "深夜食堂与美食重镇",
+      desc: "从清晨头汤面、午间老菜馆一路吃到灯火通明的夜市大排档与糖水铺。",
+      seasons: ["winter", "summer", "autumn", "spring"],
+      daySlots: ["night", "sunset", "morning"],
+      matchRegex: /夜市|火锅|早茶|美食之都|小吃|烤肉|宵夜|老字号/,
+      cityIds: ["shunde", "chaozhou", "chengdu", "chongqing", "changsha", "guangzhou", "wuhan", "yanji", "quanzhou", "xian"],
+      coverCity: "shunde",
+    },
+    {
+      id: "jiangnan-garden",
+      kicker: "烟雨江南 · 园林花事",
+      title: "江南水乡与古典园林",
+      desc: "粉墙黛瓦、漏窗借景与评弹摇橹声，把江南的四季风物装进慢步行程。",
+      seasons: ["spring", "autumn"],
+      daySlots: ["morning", "midday"],
+      matchRegex: /江南|园林|水乡|西湖|评弹|运河|乌篷/,
+      cityIds: ["suzhou", "hangzhou", "yangzhou", "nanjing", "shanghai", "hongcun", "shaoxing", "wuyuan", "ningbo"],
+      coverCity: "suzhou",
+    },
+    {
+      id: "frontier-epic",
+      kicker: "大漠雪域 · 壮游山河",
+      title: "丝路石窟与边疆秘境",
+      desc: "跨过河西走廊、雪域高原与喀斯特边关，感受最具震撼力的人文与地貌尺度。",
+      seasons: ["summer", "autumn"],
+      daySlots: ["midday", "sunset"],
+      matchRegex: /丝路|石窟|雪域|高原|喀斯特|边关|草原|大漠|跨国瀑布/,
+      cityIds: ["dunhuang", "kashgar", "lhasa", "datong", "xian", "altay", "ili", "gannan", "chongzuo", "tengchong"],
+      coverCity: "dunhuang",
+    },
+    {
+      id: "coastal-breeze",
+      kicker: "海风灯塔 · 环海慢行",
+      title: "蔚蓝海岸与海岛落日",
+      desc: "老洋房山城、跨海步道与暮色渡轮，顺着海风度过松弛感拉满的沿海假期。",
+      seasons: ["summer", "spring", "autumn"],
+      daySlots: ["sunset", "midday"],
+      matchRegex: /海滨|海岛|海风|维港|环岛|沙滩|灯塔|海岸/,
+      cityIds: ["xiamen", "qingdao", "dalian", "hong-kong", "quanzhou", "weihai", "beihai-weizhou", "zhangzhou"],
+      coverCity: "xiamen",
+    },
+    {
+      id: "craft-architecture",
+      kicker: "古建器物 · 博物寻踪",
+      title: "千年古建与手作匠心",
+      desc: "飞檐斗拱、博物馆国宝与窑火陶瓷，适合带上一双慢走鞋静心细看。",
+      seasons: ["autumn", "winter", "spring", "summer"],
+      daySlots: ["morning", "midday"],
+      matchRegex: /博物|古建|陶瓷|木构|故宫|寺|石刻|窑/,
+      cityIds: ["beijing", "jingdezhen", "datong", "luoyang", "pingyao", "xian", "suzhou", "chengdu", "shaoxing"],
+      coverCity: "jingdezhen",
     },
   ];
 
@@ -64,6 +128,35 @@
   const manifest = DATA.manifest;
   const guides = DATA.guides || {};
   let activeRouteMapCtrl = null;
+  let homeTimers = [];
+  let homePausedZones = new Set();
+
+  function cleanupHomeTimers() {
+    homeTimers.forEach((id) => clearInterval(id));
+    homeTimers = [];
+    homePausedZones.clear();
+  }
+
+  function registerHomeTimer(fn, ms, zoneKey) {
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (prefersReduced) return;
+    const id = setInterval(() => {
+      if (state.view !== "home") return;
+      if (document.hidden) return;
+      if (zoneKey && homePausedZones.has(zoneKey)) return;
+      if (document.activeElement?.id === "homeSearchInput") return;
+      fn();
+    }, ms);
+    homeTimers.push(id);
+  }
+
+  function bindPauseZone(el, zoneKey) {
+    if (!el || !zoneKey) return;
+    el.addEventListener("mouseenter", () => homePausedZones.add(zoneKey));
+    el.addEventListener("mouseleave", () => homePausedZones.delete(zoneKey));
+    el.addEventListener("touchstart", () => homePausedZones.add(zoneKey), { passive: true });
+    el.addEventListener("touchend", () => setTimeout(() => homePausedZones.delete(zoneKey), 2500), { passive: true });
+  }
 
   const CITY_SUBDOMAIN_MAP = {
     hk: "hong-kong",
@@ -96,6 +189,9 @@
   const SVG_NAV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
   const SVG_MAP_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
   const SVG_DOWNLOAD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  const SVG_CHEV_L = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  const SVG_CHEV_R = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+  const SVG_SHUFFLE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
 
   function defaultNextSaturday() {
     const d = new Date();
@@ -285,6 +381,11 @@
     homeRegion: "全部",
     homeCollection: "",
     homeExpandedAll: false,
+    homeHeroIdx: 0,
+    homeTickerIdx: 0,
+    homeDestPage: 0,
+    homeRoutePage: 0,
+    homeFoodPage: 0,
     // Workbench (Google Stitch)
     wbDays: "all",
     wbBudget: "all",
@@ -1271,60 +1372,330 @@
   }
 
   // =========================================================================
-  // VIEW 1: 方案 A · Subframe 探索目的地首页
+  // TIME-DRIVEN AUTO-ROLLING CURATION ENGINE (Season + Time-of-Day + Freshness)
+  // =========================================================================
+  function seededHash(str, seed) {
+    let h = seed | 0;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+
+  function bestSeasonMatchesMonth(raw, month) {
+    const txt = String(raw || "");
+    if (!txt) return false;
+    if (/四季皆宜|全年皆宜|全年/.test(txt)) return true;
+    const single = new RegExp(`(?<!\\d)${month}\\s*月`);
+    if (single.test(txt)) return true;
+    const rangeRe = /(\d{1,2})\s*[-–~至]\s*(?:次年\s*)?(\d{1,2})\s*月/g;
+    let m;
+    while ((m = rangeRe.exec(txt))) {
+      const a = Number(m[1]);
+      const b = Number(m[2]);
+      if (a >= 1 && a <= 12 && b >= 1 && b <= 12) {
+        if (a <= b ? (month >= a && month <= b) : (month >= a || month <= b)) return true;
+      }
+    }
+    return false;
+  }
+
+  function getTimeCurationContext(nowDate) {
+    const now = nowDate || new Date();
+    const month = now.getMonth() + 1;
+    const hour = now.getHours();
+    const minute = now.getMinutes();
+    const hm = hour * 60 + minute;
+    const slotSeed = Math.floor(now.getTime() / (1000 * 60 * 30));
+
+    let seasonKey = "winter";
+    let seasonLabel = "冬日山海";
+    let seasonRegex = /冬|雪|暖|温泉|避寒|圣诞|跨年|腊月/;
+    if (month >= 3 && month <= 5) {
+      seasonKey = "spring"; seasonLabel = "春和景明"; seasonRegex = /春|花|踏青|梅雨|清明|樱/;
+    } else if (month >= 6 && month <= 8) {
+      seasonKey = "summer"; seasonLabel = "盛夏避暑"; seasonRegex = /夏|避暑|海|草原|高原|荷花/;
+    } else if (month >= 9 && month <= 11) {
+      seasonKey = "autumn"; seasonLabel = "金秋风物"; seasonRegex = /秋|红叶|银杏|桂花|胡杨|大闸蟹/;
+    }
+
+    let daySlot = "midday";
+    let label = "午后漫行";
+    let heroHint = "老城街巷漫步与街坊口碑正餐";
+    let foodKicker = "午间风味 · 百年老菜与午后茶点";
+    let foodRegex = /老菜|苏帮|粤菜|川菜|鲁菜|烧鹅|卤鹅|姜母鸭|双皮奶|糖水|茶餐厅|下午茶|咖啡|点心/;
+    if (hm >= 300 && hm < 660) {
+      daySlot = "morning"; label = "晨光慢游"; heroHint = "早茶头汤面与清晨第一缕园林晨光";
+      foodKicker = "今晨寻味 · 本地早茶与早市头汤";
+      foodRegex = /早茶|头汤面|早点|过早|锅边|面线糊|肠粉|生煎|汤团|包子|豆汁|牛肉汤|米粉/;
+    } else if (hm >= 990 && hm < 1230) {
+      daySlot = "sunset"; label = "暮色蓝调"; heroHint = "江海落日机位与晚风微醺餐桌";
+      foodKicker = "晚市正当时 · 招牌老字号与地方大菜";
+      foodRegex = /海鲜|火锅|牛肉|煲仔饭|烧腊|茶楼|小馆|烤鸭|涮肉|排档|鱼/;
+    } else if (hm >= 1230 || hm < 300) {
+      daySlot = "night"; label = "夜色烟火"; heroHint = "古城夜游灯影与越夜越香的老铺";
+      foodKicker = "深夜食堂 · 夜市排档与热腾宵夜";
+      foodRegex = /夜市|夜宵|串串|烧烤|烤肉|大排档|卤味|小龙虾|牛杂|糖水|砂锅|生腌|火锅/;
+    }
+
+    const changelog = manifest.changelog || [];
+    const freshScoreMap = {};
+    changelog.slice(0, 8).forEach((entry, idx) => {
+      if (entry?.cityId && freshScoreMap[entry.cityId] == null) {
+        freshScoreMap[entry.cityId] = Math.max(1, 6 - idx);
+      }
+    });
+
+    return { month, seasonKey, seasonLabel, seasonRegex, daySlot, label, heroHint, foodKicker, foodRegex, slotSeed, freshScoreMap };
+  }
+
+  function resolveCollectionCityIds(col, unlocked) {
+    const idSet = new Set(col.cityIds || []);
+    unlocked.forEach((d) => {
+      if (idSet.has(d.id)) return;
+      const summaryTxt = [d.name, d.province, d.tagline, ...(d.tags || [])].join(" ");
+      if (col.matchRegex && col.matchRegex.test(summaryTxt)) idSet.add(d.id);
+    });
+    return unlocked.filter((d) => idSet.has(d.id)).map((d) => d.id);
+  }
+
+  function rankDestinationsForTime(unlocked, timeCtx) {
+    return [...unlocked].sort((a, b) => {
+      const scoreOf = (d) => {
+        const g = guides[d.id];
+        const bs = g?.quickFacts?.bestSeason || "";
+        let sc = 0;
+        if (bestSeasonMatchesMonth(bs, timeCtx.month)) sc += 4;
+        if (timeCtx.seasonRegex.test(`${bs} ${d.tagline || ""}`)) sc += 2;
+        if (timeCtx.freshScoreMap[d.id]) sc += timeCtx.freshScoreMap[d.id];
+        if (timeCtx.daySlot === "night" && /夜|灯|维港|洪崖洞|夜市|大唐/.test(citySearchText(d))) sc += 2;
+        if (timeCtx.daySlot === "morning" && /园林|早茶|西湖|头汤|古镇|古村/.test(citySearchText(d))) sc += 2;
+        const tie = (seededHash(d.id, timeCtx.slotSeed) % 100) / 100;
+        return sc + tie;
+      };
+      return scoreOf(b) - scoreOf(a);
+    });
+  }
+
+  function buildHomeHeroSlides(ranked, timeCtx) {
+    const slides = [];
+    const usedIds = new Set();
+    const usedRegions = new Set();
+    const newestId = manifest.changelog?.[0]?.cityId;
+    if (newestId && guides[newestId]) {
+      const d = ranked.find((x) => x.id === newestId);
+      if (d) {
+        slides.push({
+          id: d.id,
+          name: d.name,
+          subtitle: guides[d.id]?.subtitle || d.tagline || "",
+          image: safeUrl(guides[d.id]?.hero?.image || d.heroImage),
+          tag: "最新更新",
+        });
+        usedIds.add(d.id);
+        usedRegions.add(d.region);
+      }
+    }
+    for (const d of ranked) {
+      if (slides.length >= 5) break;
+      if (usedIds.has(d.id) || usedRegions.has(d.region)) continue;
+      const img = safeUrl(guides[d.id]?.hero?.image || d.heroImage);
+      if (!img) continue;
+      slides.push({ id: d.id, name: d.name, subtitle: guides[d.id]?.subtitle || d.tagline || "", image: img, tag: timeCtx.seasonLabel });
+      usedIds.add(d.id);
+      usedRegions.add(d.region);
+    }
+    for (const d of ranked) {
+      if (slides.length >= 5) break;
+      if (usedIds.has(d.id)) continue;
+      const img = safeUrl(guides[d.id]?.hero?.image || d.heroImage);
+      if (!img) continue;
+      slides.push({ id: d.id, name: d.name, subtitle: guides[d.id]?.subtitle || d.tagline || "", image: img, tag: timeCtx.label });
+      usedIds.add(d.id);
+    }
+    return slides;
+  }
+
+  function buildRollingFoodPool(ranked, timeCtx) {
+    const pool = [];
+    const usedKeys = new Set();
+    ranked.forEach((dest) => {
+      const g = guides[dest.id];
+      const items = g?.foods?.items || [];
+      const matching = items.filter((f) => timeCtx.foodRegex.test(`${f.name} ${f.type || ""} ${(f.mustOrder || []).join(" ")} ${f.description || ""}`));
+      const pick = matching[0] || items[0];
+      if (!pick) return;
+      const key = `${dest.id}:${pick.name}`;
+      if (usedKeys.has(key)) return;
+      usedKeys.add(key);
+      pool.push({
+        id: dest.id,
+        dest,
+        g,
+        f: pick,
+        totalFoods: items.length,
+        isSlotMatch: matching.length > 0,
+      });
+    });
+    pool.sort((a, b) => (b.isSlotMatch ? 1 : 0) - (a.isSlotMatch ? 1 : 0));
+    return pool.slice(0, 12);
+  }
+
+  function renderFoodPageMarkup(slice, timeCtx) {
+    const featureFood = slice[0];
+    return `
+      <div class="food-split-grid rolling-fade">
+        ${featureFood ? `
+          <article class="food-feature-card" data-open-city="${esc(featureFood.id)}" data-open-tab="foods">
+            <img decoding="async" src="${esc(safeUrl(featureFood.f.image || featureFood.g.hero?.image))}" alt="${esc(featureFood.f.name)}" />
+            <div class="food-feature-scrim"></div>
+            <div class="food-feature-overlay">
+              <span class="food-feature-kicker">${esc(timeCtx.foodKicker)} · ${esc(featureFood.g.name)}</span>
+              <h3>${esc(shortPlaceName(featureFood.f.name))}</h3>
+              <p>${esc(cleanEditorialText(featureFood.f.localVerdict || featureFood.f.description || ""))}</p>
+            </div>
+          </article>` : ""}
+        <div class="food-leaderboard">
+          ${slice.map(({ id, dest, g, f, totalFoods }, idx) => `
+            <article class="food-leader-row" data-open-city="${esc(id)}" data-open-tab="foods">
+              <span class="food-leader-rank">${idx + 1}</span>
+              <img class="food-leader-thumb" decoding="async" src="${esc(safeUrl(f.image || g.hero?.image))}" alt="${esc(f.name)}" />
+              <div class="food-leader-info">
+                <h3>${esc(g.name)} · ${esc(shortPlaceName(f.name))}</h3>
+                <p>${esc(cleanEditorialText(f.localVerdict || f.description || ""))}</p>
+              </div>
+              <div class="food-leader-right">
+                <strong>${esc(shortPrice(f.avgPrice))}</strong>
+                <span>${dest ? `${cityRating(dest)}分` : "口碑"} · ${totalFoods} 家</span>
+              </div>
+            </article>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderRoutePageMarkup(slice) {
+    return `
+      <div class="route-grid-3 rolling-fade">
+        ${slice.map(({ id, dest, g, rts, totalStops }) => {
+          const coverImg = safeUrl(g.hero?.image || dest?.heroImage);
+          return `
+            <article class="route-template-card">
+              <div class="route-photo-head" data-open-city="${esc(id)}" data-open-tab="routes">
+                ${coverImg ? `<img decoding="async" src="${esc(coverImg)}" alt="${esc(g.name)}路线" />` : ""}
+                <span class="route-photo-badge">${totalStops} 个站点</span>
+              </div>
+              <div class="route-photo-body">
+                <h3>${esc(g.name)} ${Math.min(3, rts.length)} 日经典线</h3>
+                <div class="route-day-list">
+                  ${rts.slice(0, 3).map((rt, idx) => `
+                    <div class="route-day-item">
+                      <strong>第 ${idx + 1} 天</strong>
+                      <span>${esc((rt.stops || []).slice(0, 3).map((st) => shortPlaceName(st.place)).join(" · "))}</span>
+                    </div>`).join("")}
+                </div>
+                <div class="route-template-foot">
+                  <span class="route-pace-txt">${esc(shortLead(rts[0]?.pace || "地铁与步行衔接", 14))}</span>
+                  <button type="button" class="btn-pine btn-sm-com" data-apply-route="${esc(id)}">套用路线</button>
+                </div>
+              </div>
+            </article>`;
+        }).join("")}
+      </div>`;
+  }
+
+  // =========================================================================
+  // VIEW 1: 方案 A · Subframe 探索目的地首页（时间与季节驱动 · 自动滚动推荐）
   // =========================================================================
   function renderHomeView(main) {
+    cleanupHomeTimers();
     const unlocked = getUnlockedDestinations();
     const s = manifest.stats;
-    const featuredIds = ["suzhou", "hong-kong", "quanzhou", "harbin"];
+    const timeCtx = getTimeCurationContext();
+    const rankedCities = rankDestinationsForTime(unlocked, timeCtx);
+
     const q = state.homeSearch.trim().toLowerCase();
-    const activeCol = SEASONAL_COLLECTIONS.find((c) => c.id === state.homeCollection) || null;
+    const resolvedCols = SEASONAL_COLLECTIONS.map((col) => ({
+      ...col,
+      availIds: resolveCollectionCityIds(col, unlocked),
+    })).filter((c) => c.availIds.length > 0).sort((a, b) => {
+      const sa = (a.seasons.includes(timeCtx.seasonKey) ? 3 : 0) + (a.daySlots.includes(timeCtx.daySlot) ? 2 : 0) + ((seededHash(a.id, timeCtx.slotSeed) % 10) / 10);
+      const sb = (b.seasons.includes(timeCtx.seasonKey) ? 3 : 0) + (b.daySlots.includes(timeCtx.daySlot) ? 2 : 0) + ((seededHash(b.id, timeCtx.slotSeed) % 10) / 10);
+      return sb - sa;
+    });
+
+    const activeCol = resolvedCols.find((c) => c.id === state.homeCollection) || null;
     const isFiltering = !!q || state.homeIntent !== "all" || state.homeRegion !== "全部" || !!activeCol;
 
+    // 1. Hero Slides (5 regions, newest changelog city first)
+    const heroSlides = buildHomeHeroSlides(rankedCities, timeCtx);
+    const heroIdx = ((state.homeHeroIdx % heroSlides.length) + heroSlides.length) % Math.max(1, heroSlides.length);
+    const activeHero = heroSlides[heroIdx] || { id: unlocked[0]?.id, name: "山海行纪", subtitle: "", image: "", tag: timeCtx.seasonLabel };
+
+    // 2. Live RSI Evolution Ticker (latest 6 changelog entries)
+    const tickerItems = (manifest.changelog || []).slice(0, 6).map((c) => ({
+      cityId: c.cityId,
+      cityName: c.cityName || guides[c.cityId]?.name || "",
+      stage: shortLead(String(c.stage || "内容迭代").replace(/^Round-\d+\s*/, ""), 18),
+      date: String(c.date || "").slice(0, 10),
+    })).filter((x) => x.cityId && guides[x.cityId]);
+    const tickerIdx = tickerItems.length ? ((state.homeTickerIdx % tickerItems.length) + tickerItems.length) % tickerItems.length : 0;
+
+    // 3. Rolling Destination Pages (4 cities/page x up to 4 pages = 16 cities)
+    const rollingDestPool = rankedCities.slice(0, Math.min(16, rankedCities.length));
+    const destPageCount = Math.max(1, Math.ceil(rollingDestPool.length / 4));
+    const destPage = ((state.homeDestPage % destPageCount) + destPageCount) % destPageCount;
+
     let shelfCities = isFiltering
-      ? unlocked.filter((d) => {
-          if (activeCol && !activeCol.cityIds.includes(d.id)) return false;
+      ? rankedCities.filter((d) => {
+          if (activeCol && !activeCol.availIds.includes(d.id)) return false;
           if (state.homeRegion !== "全部" && d.region !== state.homeRegion) return false;
           if (!matchesIntent(d, state.homeIntent)) return false;
           if (q && !citySearchText(d).includes(q)) return false;
           return true;
         })
       : state.homeExpandedAll
-      ? unlocked
-      : featuredIds.map((id) => unlocked.find((d) => d.id === id)).filter(Boolean);
+      ? rankedCities
+      : rollingDestPool.slice(destPage * 4, destPage * 4 + 4);
 
-    if (!isFiltering && !state.homeExpandedAll && shelfCities.length < 4) shelfCities = unlocked.slice(0, 4);
-    const heroBg = safeUrl(guides.beijing?.hero?.image || guides.suzhou?.hero?.image || unlocked[0]?.heroImage);
-
-    const routeCards = ["suzhou", "hong-kong", "quanzhou"]
-      .map((id) => {
-        const dest = unlocked.find((d) => d.id === id);
-        const g = guides[id];
-        if (!g) return null;
-        const rts = g.itineraries?.routes || [];
-        return { id, dest, g, rts, totalStops: rts.reduce((n, r) => n + (r.stops?.length || 0), 0) };
+    // 4. Rolling Route Pages (3 routes/page x up to 3 pages = 9 cities)
+    const routePool = rankedCities
+      .map((dest) => {
+        const g = guides[dest.id];
+        const rts = g?.itineraries?.routes || [];
+        if (!rts.length) return null;
+        return { id: dest.id, dest, g, rts, totalStops: rts.reduce((n, r) => n + (r.stops?.length || 0), 0) };
       })
-      .filter(Boolean);
+      .filter(Boolean)
+      .slice(0, 9);
+    const routePageCount = Math.max(1, Math.ceil(routePool.length / 3));
+    const routePage = ((state.homeRoutePage % routePageCount) + routePageCount) % routePageCount;
 
-    const foodCards = ["shunde", "suzhou", "hong-kong", "xian"]
-      .map((id) => {
-        const dest = unlocked.find((d) => d.id === id);
-        const g = guides[id];
-        const f = g?.foods?.items?.[0];
-        if (!g || !f) return null;
-        return { id, dest, g, f, totalFoods: g.foods.items.length };
-      })
-      .filter(Boolean);
-    const featureFood = foodCards[0];
+    // 5. Rolling Time-of-Day Food Leaderboard (4 shops/page x up to 3 pages = 12 shops)
+    const foodPool = buildRollingFoodPool(rankedCities, timeCtx);
+    const foodPageCount = Math.max(1, Math.ceil(foodPool.length / 4));
+    const foodPage = ((state.homeFoodPage % foodPageCount) + foodPageCount) % foodPageCount;
+
+    const renderTickerHtml = (idx) => {
+      const it = tickerItems[idx];
+      if (!it) return "";
+      return `
+        <button type="button" class="ticker-content rolling-fade" data-open-city="${esc(it.cityId)}">
+          <span class="ticker-city">${esc(it.cityName)}</span>
+          <span class="ticker-text">${esc(it.stage)}</span>
+          <span class="ticker-date">${esc(it.date)}</span>
+        </button>`;
+    };
 
     main.innerHTML = `
-      <div class="hero-outer">
+      <div class="hero-outer" id="homeHeroZone">
         <section class="hero-subframe-card">
-          ${heroBg ? `<img class="hero-bg-img" src="${esc(heroBg)}" alt="山海风景" />` : ""}
+          <div class="hero-bg-layer" id="heroBgLayer">
+            ${heroSlides.map((sl, i) => `<img class="hero-bg-img ${i === heroIdx ? "is-active" : ""}" src="${esc(sl.image)}" alt="${esc(sl.name)}实景" />`).join("")}
+          </div>
           <div class="hero-bg-scrim"></div>
           <div class="hero-inner-left">
+            <span class="hero-time-eyebrow">${esc(timeCtx.seasonLabel)} · ${esc(timeCtx.label)} · ${esc(timeCtx.heroHint)}</span>
             <h1>去哪开启下一段山海？</h1>
-            <p class="hero-sub">中国大陆与港澳 ${s.unlockedCount} 城实地旅行指南 · 机位、动线与老铺一次排好</p>
+            <p class="hero-sub">中国大陆与港澳 ${s.unlockedCount} 城实地旅行指南 · 每时段自动轮换当季灵感与最新更新</p>
             <form class="hero-search-bar" id="homeSearchForm">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
@@ -1343,21 +1714,54 @@
               ].map(([k, lbl]) => `<button type="button" class="intent-pill ${state.homeIntent === k ? "active" : ""}" data-intent="${k}">${lbl}</button>`).join("")}
             </div>
           </div>
+
+          <div class="hero-scene-bar" id="heroScenePill">
+            <button type="button" class="hero-scene-link" id="heroSceneJumpBtn" data-open-city="${esc(activeHero.id)}">
+              <span class="hero-scene-tag">${esc(activeHero.tag)}</span>
+              <strong>${esc(activeHero.name)}</strong>
+              <span class="hero-scene-sub">${esc(shortLead(activeHero.subtitle, 14))} →</span>
+            </button>
+            <div class="hero-scene-controls">
+              <button type="button" class="hero-dot-nav" id="heroPrevBtn" aria-label="上一张封面">${SVG_CHEV_L}</button>
+              <div class="hero-dots" id="heroDots">
+                ${heroSlides.map((_, i) => `<button type="button" class="hero-dot ${i === heroIdx ? "active" : ""}" data-hero-dot="${i}" aria-label="切换第 ${i + 1} 张封面"></button>`).join("")}
+              </div>
+              <button type="button" class="hero-dot-nav" id="heroNextBtn" aria-label="下一张封面">${SVG_CHEV_R}</button>
+            </div>
+          </div>
         </section>
       </div>
 
-      <section class="section-wrap">
+      ${tickerItems.length ? `
+        <div class="ticker-outer" id="homeTickerZone">
+          <div class="home-live-ticker">
+            <span class="ticker-badge"><i class="live-pulse-dot"></i>实时更新</span>
+            <div class="ticker-slot" id="homeTickerSlot">${renderTickerHtml(tickerIdx)}</div>
+            <div class="carousel-nav-group">
+              <button type="button" class="carousel-btn" id="tickerPrevBtn" aria-label="上一条更新">${SVG_CHEV_L}</button>
+              <button type="button" class="carousel-btn" id="tickerNextBtn" aria-label="下一条更新">${SVG_CHEV_R}</button>
+              <button type="button" class="section-more-btn ticker-log-link" data-nav="overview">全部日志</button>
+            </div>
+          </div>
+        </div>` : ""}
+
+      <section class="section-wrap" id="homeColZone">
         <div class="section-head-com">
           <div>
             <h2>当季主题合集</h2>
-            <p>按气候、节日氛围与风味精选专题，点击卡片直接筛选城市</p>
+            <p>${esc(timeCtx.seasonLabel)} · 已按当前季节与时段排序（${resolvedCols.length} 组专题横向滑动）</p>
           </div>
-          ${activeCol ? `<button type="button" class="section-more-btn" id="clearColTopBtn">显示全部专题</button>` : ""}
+          <div class="carousel-head-actions">
+            ${activeCol ? `<button type="button" class="section-more-btn" id="clearColTopBtn">显示全部专题</button>` : ""}
+            <div class="carousel-nav-group">
+              <button type="button" class="carousel-btn" id="colPrevBtn" aria-label="向左浏览专题">${SVG_CHEV_L}</button>
+              <button type="button" class="carousel-btn" id="colNextBtn" aria-label="向右浏览专题">${SVG_CHEV_R}</button>
+            </div>
+          </div>
         </div>
-        <div class="collection-grid-3">
-          ${SEASONAL_COLLECTIONS.map((col) => {
-            const avail = col.cityIds.filter((id) => guides[id]);
-            const cover = safeUrl(guides[col.coverCity]?.hero?.image || guides[avail[0]]?.hero?.image);
+        <div class="collection-carousel-track" id="homeColTrack">
+          ${resolvedCols.map((col) => {
+            const cover = safeUrl(guides[col.coverCity]?.hero?.image || guides[col.availIds[0]]?.hero?.image);
             const isActive = state.homeCollection === col.id;
             return `
               <article class="collection-card ${isActive ? "active" : ""}" data-select-collection="${esc(col.id)}">
@@ -1365,13 +1769,13 @@
                   ${cover ? `<img loading="lazy" decoding="async" src="${esc(cover)}" alt="${esc(col.title)}" />` : ""}
                   <div class="collection-media-scrim"></div>
                   <span class="collection-kicker">${esc(col.kicker)}</span>
-                  <span class="collection-count">${avail.length} 座城市</span>
+                  <span class="collection-count">${col.availIds.length} 座城市</span>
                 </div>
                 <div class="collection-body">
                   <h3>${esc(col.title)}</h3>
                   <p>${esc(col.desc)}</p>
                   <div class="collection-chip-row">
-                    ${avail.slice(0, 3).map((cid) => `<button type="button" class="collection-city-chip" data-open-city="${esc(cid)}">${esc(guides[cid].name)}</button>`).join("")}
+                    ${col.availIds.slice(0, 3).map((cid) => `<button type="button" class="collection-city-chip" data-open-city="${esc(cid)}">${esc(guides[cid].name)}</button>`).join("")}
                   </div>
                 </div>
               </article>`;
@@ -1388,10 +1792,17 @@
         <div class="section-head-com">
           <div>
             <h2>${isFiltering ? "匹配的目的地" : "当季热推目的地"}</h2>
-            <p>按气候、预约难度与本地口碑整理</p>
+            <p>${isFiltering ? "已按当前筛选与季节评分排序" : `${esc(timeCtx.seasonLabel)} · ${esc(timeCtx.label)} · 自动轮换 ${rollingDestPool.length} 座当季城市`}</p>
           </div>
-          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="section-more-btn" id="toggleAllHomeCitiesBtn">${state.homeExpandedAll ? "收起至精选" : `查看全部 ${unlocked.length} 城`}</button>
+          <div class="carousel-head-actions">
+            ${!isFiltering && !state.homeExpandedAll && destPageCount > 1 ? `
+              <span class="carousel-page-pill" id="homeDestPageMeta">${destPage + 1} / ${destPageCount}</span>
+              <div class="carousel-nav-group">
+                <button type="button" class="carousel-btn" id="destPrevBtn" aria-label="上一批城市">${SVG_CHEV_L}</button>
+                <button type="button" class="carousel-btn" id="destNextBtn" aria-label="下一批城市">${SVG_CHEV_R}</button>
+                <button type="button" class="carousel-btn text-btn inline-icon" id="destShuffleBtn">${SVG_SHUFFLE}<span>换一批</span></button>
+              </div>` : ""}
+            <button type="button" class="section-more-btn" id="toggleAllHomeCitiesBtn">${state.homeExpandedAll ? "收起至轮播" : `查看全部 ${unlocked.length} 城`}</button>
             <button type="button" class="section-more-btn" data-nav="workbench">出行决策台 →</button>
           </div>
         </div>
@@ -1401,81 +1812,52 @@
               `<button type="button" class="wb-pill ${state.homeRegion === r ? "active" : ""}" data-home-region="${esc(r)}">${esc(r)}</button>`
             ).join("")}
           </div>` : ""}
-        ${shelfCities.length
-          ? `<div class="dest-grid-4">${shelfCities.map(renderDestCard).join("")}</div>`
-          : `<div class="empty-state-com">未找到匹配城市，请清除筛选或前往出行决策台查看全部 ${unlocked.length} 座城市。</div>`}
+        <div id="homeDestViewport">
+          ${shelfCities.length
+            ? `<div class="dest-grid-4 rolling-fade">${shelfCities.map(renderDestCard).join("")}</div>`
+            : `<div class="empty-state-com">未找到匹配城市，请清除筛选或前往出行决策台查看全部 ${unlocked.length} 座城市。</div>`}
+        </div>
       </section>
 
-      <section class="section-wrap">
+      <section class="section-wrap" id="homeRouteZone">
         <div class="section-head-com">
           <div>
             <h2>热门成熟路线</h2>
-            <p>站点、交通与用餐节奏已按顺路原则排好，套用后可自由增删</p>
+            <p>站点、交通与用餐节奏已按顺路原则排好，定时轮换不同城市动线</p>
           </div>
-          <button type="button" class="section-more-btn" data-nav="routes">全部路线 →</button>
+          <div class="carousel-head-actions">
+            ${routePageCount > 1 ? `
+              <span class="carousel-page-pill" id="homeRoutePageMeta">${routePage + 1} / ${routePageCount}</span>
+              <div class="carousel-nav-group">
+                <button type="button" class="carousel-btn" id="routePrevBtn" aria-label="上一组路线">${SVG_CHEV_L}</button>
+                <button type="button" class="carousel-btn" id="routeNextBtn" aria-label="下一组路线">${SVG_CHEV_R}</button>
+              </div>` : ""}
+            <button type="button" class="section-more-btn" data-nav="routes">全部路线 →</button>
+          </div>
         </div>
-        <div class="route-grid-3">
-          ${routeCards.map(({ id, dest, g, rts, totalStops }) => {
-            const coverImg = safeUrl(g.hero?.image || dest?.heroImage);
-            return `
-              <article class="route-template-card">
-                <div class="route-photo-head" data-open-city="${esc(id)}" data-open-tab="routes">
-                  ${coverImg ? `<img loading="lazy" decoding="async" src="${esc(coverImg)}" alt="${esc(g.name)}路线" />` : ""}
-                  <span class="route-photo-badge">${totalStops} 个站点</span>
-                </div>
-                <div class="route-photo-body">
-                  <h3>${esc(g.name)} ${Math.min(3, rts.length)} 日经典线</h3>
-                  <div class="route-day-list">
-                    ${rts.slice(0, 3).map((rt, idx) => `
-                      <div class="route-day-item">
-                        <strong>第 ${idx + 1} 天</strong>
-                        <span>${esc((rt.stops || []).slice(0, 3).map((st) => shortPlaceName(st.place)).join(" · "))}</span>
-                      </div>`).join("")}
-                  </div>
-                  <div class="route-template-foot">
-                    <span class="route-pace-txt">${esc(shortLead(rts[0]?.pace || "地铁与步行衔接", 14))}</span>
-                    <button type="button" class="btn-pine btn-sm-com" data-apply-route="${esc(id)}">套用路线</button>
-                  </div>
-                </div>
-              </article>`;
-          }).join("")}
+        <div id="homeRouteViewport">
+          ${renderRoutePageMarkup(routePool.slice(routePage * 3, routePage * 3 + 3))}
         </div>
       </section>
 
-      <section class="section-wrap">
+      <section class="section-wrap" id="homeFoodZone">
         <div class="section-head-com">
           <div>
             <h2>本地老字号风味榜</h2>
-            <p>收录街坊常去的口碑老铺与招牌菜，共 ${s.totalFoods} 家</p>
+            <p>${esc(timeCtx.foodKicker)} · 共收录 ${s.totalFoods} 家口碑老铺</p>
           </div>
-          <button type="button" class="section-more-btn" data-nav="food">查看全部 →</button>
+          <div class="carousel-head-actions">
+            ${foodPageCount > 1 ? `
+              <span class="carousel-page-pill" id="homeFoodPageMeta">${foodPage + 1} / ${foodPageCount}</span>
+              <div class="carousel-nav-group">
+                <button type="button" class="carousel-btn" id="foodPrevBtn" aria-label="上一组风味">${SVG_CHEV_L}</button>
+                <button type="button" class="carousel-btn" id="foodNextBtn" aria-label="下一组风味">${SVG_CHEV_R}</button>
+              </div>` : ""}
+            <button type="button" class="section-more-btn" data-nav="food">查看全部 →</button>
+          </div>
         </div>
-        <div class="food-split-grid">
-          ${featureFood ? `
-            <article class="food-feature-card" data-open-city="${esc(featureFood.id)}" data-open-tab="foods">
-              <img loading="lazy" decoding="async" src="${esc(safeUrl(featureFood.f.image || featureFood.g.hero?.image))}" alt="${esc(featureFood.f.name)}" />
-              <div class="food-feature-scrim"></div>
-              <div class="food-feature-overlay">
-                <span class="food-feature-kicker">当季推荐 · ${esc(featureFood.g.name)}</span>
-                <h3>${esc(shortPlaceName(featureFood.f.name))}</h3>
-                <p>${esc(cleanEditorialText(featureFood.f.localVerdict || featureFood.f.description || ""))}</p>
-              </div>
-            </article>` : ""}
-          <div class="food-leaderboard">
-            ${foodCards.map(({ id, dest, g, f, totalFoods }, idx) => `
-              <article class="food-leader-row" data-open-city="${esc(id)}" data-open-tab="foods">
-                <span class="food-leader-rank">${idx + 1}</span>
-                <img class="food-leader-thumb" loading="lazy" decoding="async" src="${esc(safeUrl(f.image || g.hero?.image))}" alt="${esc(f.name)}" />
-                <div class="food-leader-info">
-                  <h3>${esc(g.name)} · ${esc(shortPlaceName(f.name))}</h3>
-                  <p>${esc(cleanEditorialText(f.localVerdict || f.description || ""))}</p>
-                </div>
-                <div class="food-leader-right">
-                  <strong>${esc(shortPrice(f.avgPrice))}</strong>
-                  <span>${dest ? `${cityRating(dest)}分` : "口碑"} · ${totalFoods} 家</span>
-                </div>
-              </article>`).join("")}
-          </div>
+        <div id="homeFoodViewport">
+          ${renderFoodPageMarkup(foodPool.slice(foodPage * 4, foodPage * 4 + 4), timeCtx)}
         </div>
 
         <div class="app-banner">
@@ -1499,6 +1881,95 @@
       </section>
     `;
 
+    // Targeted partial updaters (NEVER re-render main.innerHTML on timer ticks!)
+    const applyHeroSlide = (nextIdx) => {
+      if (!heroSlides.length) return;
+      state.homeHeroIdx = ((nextIdx % heroSlides.length) + heroSlides.length) % heroSlides.length;
+      const sl = heroSlides[state.homeHeroIdx];
+      main.querySelectorAll("#heroBgLayer .hero-bg-img").forEach((img, i) => img.classList.toggle("is-active", i === state.homeHeroIdx));
+      main.querySelectorAll("#heroDots .hero-dot").forEach((d, i) => d.classList.toggle("active", i === state.homeHeroIdx));
+      const jump = main.querySelector("#heroSceneJumpBtn");
+      if (jump && sl) {
+        jump.dataset.openCity = sl.id;
+        jump.innerHTML = `<span class="hero-scene-tag">${esc(sl.tag)}</span><strong>${esc(sl.name)}</strong><span class="hero-scene-sub">${esc(shortLead(sl.subtitle, 14))} →</span>`;
+      }
+    };
+
+    const applyTickerSlide = (nextIdx) => {
+      if (!tickerItems.length) return;
+      state.homeTickerIdx = ((nextIdx % tickerItems.length) + tickerItems.length) % tickerItems.length;
+      const slot = main.querySelector("#homeTickerSlot");
+      if (!slot) return;
+      slot.innerHTML = renderTickerHtml(state.homeTickerIdx);
+      bindCommonActions(slot);
+    };
+
+    const applyDestPage = (nextPage) => {
+      if (isFiltering || state.homeExpandedAll || destPageCount <= 1) return;
+      state.homeDestPage = ((nextPage % destPageCount) + destPageCount) % destPageCount;
+      const vp = main.querySelector("#homeDestViewport");
+      const meta = main.querySelector("#homeDestPageMeta");
+      if (!vp) return;
+      const slice = rollingDestPool.slice(state.homeDestPage * 4, state.homeDestPage * 4 + 4);
+      vp.innerHTML = `<div class="dest-grid-4 rolling-fade">${slice.map(renderDestCard).join("")}</div>`;
+      if (meta) meta.textContent = `${state.homeDestPage + 1} / ${destPageCount}`;
+      bindCommonActions(vp);
+    };
+
+    const applyRoutePage = (nextPage) => {
+      if (routePageCount <= 1) return;
+      state.homeRoutePage = ((nextPage % routePageCount) + routePageCount) % routePageCount;
+      const vp = main.querySelector("#homeRouteViewport");
+      const meta = main.querySelector("#homeRoutePageMeta");
+      if (!vp) return;
+      vp.innerHTML = renderRoutePageMarkup(routePool.slice(state.homeRoutePage * 3, state.homeRoutePage * 3 + 3));
+      if (meta) meta.textContent = `${state.homeRoutePage + 1} / ${routePageCount}`;
+      bindCommonActions(vp);
+    };
+
+    const applyFoodPage = (nextPage) => {
+      if (foodPageCount <= 1) return;
+      state.homeFoodPage = ((nextPage % foodPageCount) + foodPageCount) % foodPageCount;
+      const vp = main.querySelector("#homeFoodViewport");
+      const meta = main.querySelector("#homeFoodPageMeta");
+      if (!vp) return;
+      vp.innerHTML = renderFoodPageMarkup(foodPool.slice(state.homeFoodPage * 4, state.homeFoodPage * 4 + 4), timeCtx);
+      if (meta) meta.textContent = `${state.homeFoodPage + 1} / ${foodPageCount}`;
+      bindCommonActions(vp);
+    };
+
+    // Wire Horizontal Scroll-Snap Collections Track
+    const colTrack = main.querySelector("#homeColTrack");
+    const scrollColTrack = (dir) => {
+      if (!colTrack) return;
+      const step = Math.max(280, Math.round(colTrack.clientWidth * 0.72));
+      const maxScroll = Math.max(0, colTrack.scrollWidth - colTrack.clientWidth);
+      if (dir > 0 && colTrack.scrollLeft >= maxScroll - 8) {
+        colTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (dir < 0 && colTrack.scrollLeft <= 8) {
+        colTrack.scrollTo({ left: maxScroll, behavior: "smooth" });
+      } else {
+        colTrack.scrollTo({ left: Math.max(0, Math.min(maxScroll, colTrack.scrollLeft + dir * step)), behavior: "smooth" });
+      }
+    };
+
+    // Wire Manual Controls
+    main.querySelector("#heroPrevBtn")?.addEventListener("click", () => applyHeroSlide(state.homeHeroIdx - 1));
+    main.querySelector("#heroNextBtn")?.addEventListener("click", () => applyHeroSlide(state.homeHeroIdx + 1));
+    main.querySelectorAll("[data-hero-dot]").forEach((dot) => dot.addEventListener("click", () => applyHeroSlide(Number(dot.dataset.heroDot))));
+    main.querySelector("#tickerPrevBtn")?.addEventListener("click", () => applyTickerSlide(state.homeTickerIdx - 1));
+    main.querySelector("#tickerNextBtn")?.addEventListener("click", () => applyTickerSlide(state.homeTickerIdx + 1));
+    main.querySelector("#colPrevBtn")?.addEventListener("click", () => scrollColTrack(-1));
+    main.querySelector("#colNextBtn")?.addEventListener("click", () => scrollColTrack(1));
+    main.querySelector("#destPrevBtn")?.addEventListener("click", () => applyDestPage(state.homeDestPage - 1));
+    main.querySelector("#destNextBtn")?.addEventListener("click", () => applyDestPage(state.homeDestPage + 1));
+    main.querySelector("#destShuffleBtn")?.addEventListener("click", () => applyDestPage(state.homeDestPage + 1));
+    main.querySelector("#routePrevBtn")?.addEventListener("click", () => applyRoutePage(state.homeRoutePage - 1));
+    main.querySelector("#routeNextBtn")?.addEventListener("click", () => applyRoutePage(state.homeRoutePage + 1));
+    main.querySelector("#foodPrevBtn")?.addEventListener("click", () => applyFoodPage(state.homeFoodPage - 1));
+    main.querySelector("#foodNextBtn")?.addEventListener("click", () => applyFoodPage(state.homeFoodPage + 1));
+
+    // Wire Search, Intent & Collection Filter
     main.querySelector("#homeSearchForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       state.homeSearch = main.querySelector("#homeSearchInput").value;
@@ -1532,6 +2003,21 @@
       btn.addEventListener("click", () => { state.homeIntent = btn.dataset.intent; renderHomeView(main); })
     );
     bindCommonActions(main);
+
+    // Pause-on-hover/touch zones & staggered auto-roll timers
+    bindPauseZone(main.querySelector("#homeHeroZone"), "hero");
+    bindPauseZone(main.querySelector("#homeTickerZone"), "ticker");
+    bindPauseZone(main.querySelector("#homeColZone"), "cols");
+    bindPauseZone(main.querySelector("#homeDestShelf"), "dest");
+    bindPauseZone(main.querySelector("#homeRouteZone"), "route");
+    bindPauseZone(main.querySelector("#homeFoodZone"), "food");
+
+    if (heroSlides.length > 1) registerHomeTimer(() => applyHeroSlide(state.homeHeroIdx + 1), 6500, "hero");
+    if (tickerItems.length > 1) registerHomeTimer(() => applyTickerSlide(state.homeTickerIdx + 1), 4800, "ticker");
+    if (resolvedCols.length > 3) registerHomeTimer(() => scrollColTrack(1), 7500, "cols");
+    if (!isFiltering && !state.homeExpandedAll && destPageCount > 1) registerHomeTimer(() => applyDestPage(state.homeDestPage + 1), 8500, "dest");
+    if (routePageCount > 1) registerHomeTimer(() => applyRoutePage(state.homeRoutePage + 1), 9500, "route");
+    if (foodPageCount > 1) registerHomeTimer(() => applyFoodPage(state.homeFoodPage + 1), 10500, "food");
   }
 
   // =========================================================================
@@ -3019,6 +3505,7 @@
 
   // --- Main Render Dispatcher ---
   function renderCurrentView() {
+    cleanupHomeTimers();
     cleanupGuideWidgets();
     window.TravelSubapps?.cleanupMapEngines?.();
     updateTopbarNav();

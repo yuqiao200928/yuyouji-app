@@ -24,8 +24,11 @@
    - 按 `order` 从小到大查找第一个 `status == "planned"` 的目的地。
    - 若 `mode == "multi-day"` → 今日新建 `data/guides/<id>.json` 并完成 **Stage 1**（`status = "in-progress"`, `currentStage = 1`）。
    - 若 `mode == "single-day"` → 今日新建 `data/guides/<id>.json` 并一次性完成完整攻略（`status = "completed"`, `currentStage = 1`, `totalStages = 1`）。
-3. **若 `roadmap.json` 中全部 32 站均已完成**：
-   - 新增一批中国大陆或港澳小众深度目的地（如：开平碉楼、婺源、凤凰古城、喀纳斯、西双版纳、长白山、伊犁、腾冲、澳门路环等）追加到 `roadmap.json` 并开始新一轮迭代。
+3. **若 `roadmap.json` 中全部首轮城市均已完成**：
+   - 严格依 `data/rsi_health.json` 的 `next_evolution_recommendation` 按 **1:1 交替**推进 Round-2：
+     - `round2_expand`：从 18 城候选宝藏小城池（崇左、阿勒泰、腾冲、凤凰古城、开平碉楼、婺源、漳州、威海、伊犁、绍兴、景迈山与普洱、福州、北海与涠洲岛、甘南、恩施、宁波、西双版纳、呼伦贝尔）依次追加并开启编写；
+     - `round2_refresh`：对最早更新城市做门票/预约/闭店时效保鲜复查，同时逐条修复 `self_optimization` / `optimization_hints` 指出的跨栏重复图、缺 `photoSpot` 或缺 `mustOrder` 薄弱字段。
+   - 每次更新 `quickFacts.bestSeason` 与 `data/changelog.json` 顶部记录后，首页的时间与季节滚动引擎会自动将最新与当季城市推入头图轮播、进化快讯条与推荐榜单，并由 `build_site.py` 自动生成独立 `/city/<id>/index.html` 与 `sitemap.xml`。
 
 ## 3. 多日深度打磨各阶段内容标准（`multi-day`）
 
