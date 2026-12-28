@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 from pathlib import Path
@@ -16,6 +17,22 @@ WWW_DIR = MOBILE_DIR / "www"
 RES_DIR = MOBILE_DIR / "resources"
 
 
+def collect_hero_image_relpaths() -> set[str]:
+    hero_rels: set[str] = set()
+    guides_dir = ROOT_DIR / "data" / "guides"
+    if not guides_dir.is_dir():
+        return hero_rels
+    for gp in sorted(guides_dir.glob("*.json")):
+        try:
+            g = json.loads(gp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        hero_img = str(g.get("hero", {}).get("image") or "").strip().lstrip("/")
+        if hero_img and not hero_img.startswith("http"):
+            hero_rels.add(hero_img)
+    return hero_rels
+
+
 def copy_tree(src: Path, dst: Path) -> None:
     if dst.exists():
         shutil.rmtree(dst)
@@ -24,6 +41,14 @@ def copy_tree(src: Path, dst: Path) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Sync YuYouJi web assets to Capacitor mobile-app/www")
+    parser.add_argument(
+        "--full-images",
+        action="store_true",
+        help="Bundle all detail spot/food JPEGs inside APK/IPA instead of slim hero-only first install",
+    )
+    args = parser.parse_args()
+
     if WWW_DIR.exists():
         shutil.rmtree(WWW_DIR)
     WWW_DIR.mkdir(parents=True, exist_ok=True)
@@ -33,12 +58,26 @@ def main() -> int:
     for folder in ("css", "js", "vendor", "assets"):
         copy_tree(ROOT_DIR / folder, WWW_DIR / folder)
 
-    # Slim down APK/IPA: prune unused legacy AI images directly under assets/images/*.jpg
-    # (all active guides now use compressed real photography under assets/images/real/)
+    # Always prune unused legacy AI images directly under assets/images/*.jpg
     legacy_imgs_dir = WWW_DIR / "assets" / "images"
     if legacy_imgs_dir.is_dir() and (legacy_imgs_dir / "real").is_dir():
         for jpg in legacy_imgs_dir.glob("*.jpg"):
             jpg.unlink()
+
+    # Slim First-Install Mode (default): keep only city hero covers + icons + 3D textures.
+    # Detail spot/food images load online on demand and cache permanently via yuyouji-city-packs-v1.
+    pruned_detail = 0
+    if not args.full_images:
+        real_dir = WWW_DIR / "assets" / "images" / "real"
+        hero_rels = collect_hero_image_relpaths()
+        hero_names = {Path(r).name for r in hero_rels}
+        if real_dir.is_dir():
+            for img_file in real_dir.iterdir():
+                if img_file.is_file() and img_file.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                    rel_posix = f"assets/images/real/{img_file.name}"
+                    if rel_posix not in hero_rels and img_file.name not in hero_names:
+                        img_file.unlink()
+                        pruned_detail += 1
 
     # Copy compiled data needed by the mobile app
     www_data = WWW_DIR / "data"
@@ -72,7 +111,8 @@ def main() -> int:
             shutil.copy2(icon_512, RES_DIR / name)
 
     total_mb = sum(f.stat().st_size for f in WWW_DIR.rglob("*") if f.is_file()) / (1024 * 1024)
-    print(f"Synced mobile-app/www ({len(list(WWW_DIR.rglob('*')))} entries, {total_mb:.2f} MB) and resources/ successfully.")
+    mode_label = "full-images" if args.full_images else f"slim (pruned {pruned_detail} detail JPEGs, kept hero covers)"
+    print(f"Synced mobile-app/www [{mode_label}] ({len(list(WWW_DIR.rglob('*')))} entries, {total_mb:.2f} MB) and resources/ successfully.")
     return 0
 
 

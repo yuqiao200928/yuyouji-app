@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import datetime
+import html
 import json
 import re
 import sys
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 GUIDES_DIR = DATA_DIR / "guides"
 COLLECTION_DIR = ROOT / "collection"
+SITE_ORIGIN = "https://yuyouji.app"
 
 
 def load_json(path: Path) -> Any:
@@ -253,6 +255,313 @@ def audit_guide_quality(guide: dict[str, Any]) -> list[str]:
     return warnings
 
 
+def _esc(val: Any) -> str:
+    return html.escape(str(val or ""), quote=True)
+
+
+def _clean_plain(val: Any) -> str:
+    text = str(val or "").replace("**", "")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _build_city_seo_html(
+    guide: dict[str, Any],
+    all_guides: dict[str, dict[str, Any]],
+    destinations: list[dict[str, Any]],
+) -> str:
+    gid = guide["id"]
+    name = guide.get("name", gid)
+    subtitle = guide.get("subtitle", "")
+    overview = _clean_plain(guide.get("overview", ""))
+    qf = guide.get("quickFacts", {}) or {}
+    lms = guide.get("landmarks", {}).get("items", []) or []
+    foods = guide.get("foods", {}).get("items", []) or []
+    routes = guide.get("itineraries", {}).get("routes", []) or []
+    tips = guide.get("practicalTips", []) or []
+
+    facts_rows = []
+    for k, label in (
+        ("bestSeason", "最佳季节"),
+        ("recommendedDays", "建议天数"),
+        ("budgetPerDay", "参考日均预算"),
+        ("transportTip", "交通亮点"),
+    ):
+        val = _clean_plain(qf.get(k, ""))
+        if val:
+            facts_rows.append(f"<li><strong>{_esc(label)}：</strong>{_esc(val[:140])}</li>")
+
+    lm_rows = []
+    for lm in lms[:12]:
+        lm_name = _esc(lm.get("name", ""))
+        lm_dist = _esc(lm.get("district", ""))
+        lm_ticket = _esc(_clean_plain(lm.get("ticketInfo", ""))[:60])
+        lm_desc = _esc(_clean_plain(lm.get("description", ""))[:120])
+        lm_rows.append(
+            f"<li><strong>{lm_name}</strong>（{lm_dist} · {lm_ticket}）— {lm_desc}</li>"
+        )
+
+    food_rows = []
+    for fd in foods[:12]:
+        fd_name = _esc(fd.get("name", ""))
+        fd_type = _esc(fd.get("type", ""))
+        fd_price = _esc(_clean_plain(fd.get("avgPrice", ""))[:30])
+        must = "、".join(fd.get("mustOrder", [])[:3])
+        food_rows.append(
+            f"<li><strong>{fd_name}</strong>（{fd_type} · {fd_price}）"
+            + (f" — 必点：{_esc(must)}" if must else "")
+            + "</li>"
+        )
+
+    route_rows = []
+    for idx, rt in enumerate(routes[:3], 1):
+        stops_txt = " → ".join(_esc(st.get("place", "")) for st in rt.get("stops", [])[:8])
+        route_rows.append(
+            f"<section><h3>Day {idx} · {_esc(rt.get('title', '经典漫游'))}</h3><p>{stops_txt}</p></section>"
+        )
+
+    tip_rows = []
+    for tp in tips[:6]:
+        tip_rows.append(
+            f"<li><strong>{_esc(_clean_plain(tp.get('title', '')))}：</strong>"
+            f"{_esc(_clean_plain(tp.get('detail', ''))[:140])}</li>"
+        )
+
+    sibling_links = []
+    for dest in destinations:
+        did = dest.get("id", "")
+        if did in all_guides and did != gid:
+            dname = _esc(all_guides[did].get("name", did))
+            sibling_links.append(f'<a href="/city/{_esc(did)}/">{dname}攻略</a>')
+
+    parts = [
+        '<article class="seo-prerender" style="max-width:960px;margin:0 auto;padding:24px 20px;">',
+        f"<h1>{_esc(name)}旅游攻略 · {_esc(subtitle)}</h1>",
+        f"<p>{_esc(overview)}</p>",
+    ]
+    if facts_rows:
+        parts.append("<h2>行前速览</h2><ul>" + "".join(facts_rows) + "</ul>")
+    if lm_rows:
+        parts.append(f"<h2>核心打卡点（{len(lms)} 处）</h2><ul>" + "".join(lm_rows) + "</ul>")
+    if food_rows:
+        parts.append(f"<h2>地道老字号美食（{len(foods)} 家）</h2><ul>" + "".join(food_rows) + "</ul>")
+    if route_rows:
+        parts.append(f"<h2>{len(routes[:3])} 日不绕路路线</h2>" + "".join(route_rows))
+    if tip_rows:
+        parts.append("<h2>预约与避坑贴士</h2><ul>" + "".join(tip_rows) + "</ul>")
+    if sibling_links:
+        parts.append(
+            '<h2>更多城市攻略</h2><nav aria-label="其他城市攻略">'
+            + " · ".join(sibling_links)
+            + "</nav>"
+        )
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def _build_city_jsonld(guide: dict[str, Any], canonical_url: str, hero_url: str, description: str) -> str:
+    gid = guide["id"]
+    name = guide.get("name", gid)
+    geo = guide.get("geo", {}) or {}
+    lms = guide.get("landmarks", {}).get("items", []) or []
+    foods = guide.get("foods", {}).get("items", []) or []
+
+    dest_node: dict[str, Any] = {
+        "@type": "TouristDestination",
+        "name": f"{name} · {guide.get('subtitle', '')}",
+        "description": description,
+        "url": canonical_url,
+        "image": hero_url,
+        "touristType": (guide.get("hero", {}).get("tags") or [])[:5],
+    }
+    if geo.get("lat") is not None and geo.get("lng") is not None:
+        dest_node["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": geo["lat"],
+            "longitude": geo["lng"],
+        }
+
+    item_elements = []
+    pos = 1
+    for lm in lms[:8]:
+        item_elements.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "item": {
+                    "@type": "TouristAttraction",
+                    "name": lm.get("name", ""),
+                    "description": _clean_plain(lm.get("description", ""))[:100],
+                },
+            }
+        )
+        pos += 1
+    for fd in foods[:6]:
+        item_elements.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "item": {
+                    "@type": "Restaurant",
+                    "name": fd.get("name", ""),
+                    "servesCuisine": _clean_plain(fd.get("type", "本地风味")),
+                },
+            }
+        )
+        pos += 1
+
+    graph = [
+        dest_node,
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "瑜游记首页", "item": f"{SITE_ORIGIN}/"},
+                {"@type": "ListItem", "position": 2, "name": f"{name}攻略", "item": canonical_url},
+            ],
+        },
+        {
+            "@type": "ItemList",
+            "name": f"{name}核心打卡与地道老店",
+            "itemListElement": item_elements,
+        },
+    ]
+    raw = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return raw.replace("</", "<\\/")
+
+
+def generate_seo_pages_and_sitemap(
+    guides: dict[str, dict[str, Any]],
+    destinations: list[dict[str, Any]],
+    built_at: str,
+) -> int:
+    template_path = ROOT / "index.html"
+    if not template_path.is_file():
+        return 0
+    template = template_path.read_text(encoding="utf-8")
+    today_iso = built_at[:10] if built_at else datetime.datetime.now().strftime("%Y-%m-%d")
+
+    generated = 0
+    sitemap_urls = [
+        f"  <url><loc>{SITE_ORIGIN}/</loc><lastmod>{today_iso}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
+    ]
+
+    for dest in destinations:
+        gid = dest.get("id", "")
+        if gid not in guides:
+            continue
+        g = guides[gid]
+        name = g.get("name", gid)
+        subtitle = _clean_plain(g.get("subtitle", ""))
+        lms = g.get("landmarks", {}).get("items", []) or []
+        foods = g.get("foods", {}).get("items", []) or []
+        routes = g.get("itineraries", {}).get("routes", []) or []
+        route_days = max(1, min(3, len(routes)))
+
+        top_lm = "、".join(_clean_plain(x.get("name", "")).split("（")[0].rstrip(" &")[:10] for x in lms[:3])
+        top_fd = "、".join(_clean_plain(x.get("name", "")).split("（")[0].rstrip(" &")[:10] for x in foods[:2])
+        qf = g.get("quickFacts", {}) or {}
+        days_short = short_lead(qf.get("recommendedDays", ""), 14)
+        budget_short = short_lead(qf.get("budgetPerDay", ""), 18)
+
+        title = f"{name}旅游攻略 — 核心打卡机位、地道老店与{route_days}日不绕路路线 | 瑜游记 YuYouJi"
+        desc_parts = [f"{name}（{subtitle}）实地旅行攻略"]
+        if top_lm:
+            desc_parts.append(f"含{top_lm}等{len(lms)}处打卡机位")
+        if top_fd:
+            desc_parts.append(f"{top_fd}等{len(foods)}家口碑老店")
+        if days_short or budget_short:
+            tail = " · ".join(p for p in (days_short, budget_short) if p)
+            desc_parts.append(tail)
+        description = "，".join(desc_parts)[:155]
+
+        canonical_url = f"{SITE_ORIGIN}/city/{gid}/"
+        hero_rel = str(g.get("hero", {}).get("image") or "assets/images/real/suzhou-hero.jpg").lstrip("/")
+        hero_url = hero_rel if hero_rel.startswith("http") else f"{SITE_ORIGIN}/{hero_rel}"
+        jsonld = _build_city_jsonld(g, canonical_url, hero_url, description)
+        seo_main = _build_city_seo_html(g, guides, destinations)
+        lastmod = str(g.get("lastUpdated") or today_iso)[:10]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", lastmod):
+            lastmod = today_iso
+
+        page_html = template
+        page_html = page_html.replace(
+            '<meta charset="UTF-8" />',
+            '<meta charset="UTF-8" />\n  <base href="/" />',
+            1,
+        )
+        page_html = re.sub(
+            r"<title>.*?</title>",
+            lambda _m: f"<title>{_esc(title)}</title>",
+            page_html,
+            count=1,
+            flags=re.S,
+        )
+        page_html = re.sub(
+            r'<meta name="description" content="[^"]*" />',
+            lambda _m: f'<meta name="description" content="{_esc(description)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = re.sub(
+            r'<link rel="canonical" href="[^"]*" />',
+            lambda _m: f'<link rel="canonical" href="{_esc(canonical_url)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = re.sub(
+            r'<meta property="og:title" content="[^"]*" />',
+            lambda _m: f'<meta property="og:title" content="{_esc(title)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = re.sub(
+            r'<meta property="og:description" content="[^"]*" />',
+            lambda _m: f'<meta property="og:description" content="{_esc(description)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = re.sub(
+            r'<meta property="og:url" content="[^"]*" />',
+            lambda _m: f'<meta property="og:url" content="{_esc(canonical_url)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = re.sub(
+            r'<meta property="og:image" content="[^"]*" />',
+            lambda _m: f'<meta property="og:image" content="{_esc(hero_url)}" />',
+            page_html,
+            count=1,
+        )
+        page_html = page_html.replace(
+            "</head>",
+            f'  <script type="application/ld+json">{jsonld}</script>\n</head>',
+            1,
+        )
+        page_html = page_html.replace(
+            '<main class="content-stage" id="mainContent" tabindex="-1"></main>',
+            f'<main class="content-stage" id="mainContent" tabindex="-1">{seo_main}</main>',
+            1,
+        )
+        boot_script = f'  <script>window.YUYOUJI_INITIAL_CITY = {json.dumps(gid, ensure_ascii=False)};</script>\n  <script src="data/bundle.js"></script>'
+        page_html = page_html.replace('  <script src="data/bundle.js"></script>', boot_script, 1)
+
+        write_text(ROOT / "city" / gid / "index.html", page_html)
+        sitemap_urls.append(
+            f"  <url><loc>{canonical_url}</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
+        )
+        generated += 1
+
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(sitemap_urls)
+        + "\n</urlset>\n"
+    )
+    write_text(ROOT / "sitemap.xml", sitemap_xml)
+    write_text(ROOT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_ORIGIN}/sitemap.xml\n")
+    return generated
+
+
 def main() -> int:
     roadmap_path = DATA_DIR / "roadmap.json"
     changelog_path = DATA_DIR / "changelog.json"
@@ -429,6 +738,9 @@ def main() -> int:
 
     write_text(COLLECTION_DIR / "SUMMARY.md", "\n".join(summary_lines) + "\n")
 
+    # Generate static multi-page SEO city pages (/city/<id>/index.html), sitemap.xml, and robots.txt
+    seo_pages_count = generate_seo_pages_and_sitemap(guides, destinations, built_at)
+
     # Auto-bump PWA Service Worker cache version so daily updates refresh installed apps cleanly
     sw_path = ROOT / "sw.js"
     if sw_path.exists():
@@ -451,7 +763,7 @@ def main() -> int:
         f"Build succeeded: {len(guides)} guide(s) compiled "
         f"(completed={completed_count}, in_progress={in_progress_count}, planned={planned_count}), "
         f"landmarks={total_landmarks}, foods={total_foods}, reviews={total_reviews}, "
-        f"quality_warnings={len(quality_warnings)}."
+        f"seo_pages={seo_pages_count}, quality_warnings={len(quality_warnings)}."
     )
     for w in quality_warnings:
         print(f"  [QUALITY WARNING] {w}", file=sys.stderr)

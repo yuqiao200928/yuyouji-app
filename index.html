@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>瑜游记 YuYouJi — 中国大陆与港澳实景深度旅行攻略</title>
   <meta name="description" content="瑜游记（yuyouji.app）每日迭代更新的中国大陆与港澳旅游攻略合集，涵盖人文历史、核心打卡点、地道美食、漫游路线与多平台真实评价。" />
+  <link rel="canonical" href="https://yuyouji.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="瑜游记 YuYouJi" />
+  <meta property="og:title" content="瑜游记 YuYouJi — 中国大陆与港澳实景深度旅行攻略" />
+  <meta property="og:description" content="中国大陆与港澳 32+ 城实景旅行指南，涵盖核心出片机位、不绕路路线与本地口碑老店。" />
+  <meta property="og:url" content="https://yuyouji.app/" />
+  <meta property="og:image" content="https://yuyouji.app/assets/images/real/suzhou-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1d4e42" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,7 +20,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261225-ab5" />
+  <link rel="stylesheet" href="css/styles.css?v=20261228-p2" />
 </head>
 <body>
   <div class="app-shell is-commercial" id="appShell">
@@ -206,10 +214,33 @@
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot">
       <button type="button" class="btn-secondary btn-sm" id="clearTripBtn">清空当前城</button>
-      <button type="button" class="btn-secondary btn-sm" id="openFullPlannerBtn">完整排期与预算</button>
+      <button type="button" class="btn-secondary btn-sm" id="shareTripLinkBtn">分享链接</button>
+      <button type="button" class="btn-secondary btn-sm" id="saveTripPosterBtn">保存长图</button>
+      <button type="button" class="btn-secondary btn-sm" id="openFullPlannerBtn">排期与预算</button>
       <button type="button" class="btn-pine btn-sm" id="exportTripPdfBtn">导出 PDF</button>
     </div>
   </aside>
+
+  <!-- High-DPI Itinerary Long-Image Poster Modal -->
+  <div class="modal-overlay" id="tripPosterModal" hidden role="dialog" aria-modal="true" aria-labelledby="tripPosterTitle">
+    <div class="modal-card modal-card-poster">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h2 id="tripPosterTitle">行程长图海报</h2>
+          <p class="modal-subtitle">2x 高清渲染 · 手机长按图片可保存至相册，也可一键下载 PNG</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeTripPosterBtn" aria-label="关闭长图预览">✕</button>
+      </div>
+      <div class="modal-body poster-modal-body" id="tripPosterBody">
+        <div class="poster-loading-hint" id="tripPosterLoading">正在生成高清长图…</div>
+        <img id="tripPosterImg" class="trip-poster-img" alt="行程单高清长图" hidden />
+      </div>
+      <div class="modal-footer poster-modal-footer">
+        <button type="button" class="btn ghost" id="copyTripShareFromPosterBtn">复制分享链接</button>
+        <a class="btn primary" id="downloadTripPosterBtn" download="yuyouji-trip.png" style="text-decoration:none;text-align:center;">下载高清长图 PNG</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Place / Food Clean Detail Modal -->
   <div class="modal-overlay" id="placeDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="placeDetailTitle">
@@ -296,6 +327,16 @@
 
         <div class="api-note-box">
           <strong>提示：</strong>在线浏览过的攻略、实景图与你的个人出行笔记都会自动缓存，高铁或飞行途中也可随时离线翻阅。
+        </div>
+
+        <div class="api-provider-card" id="offlinePacksManagerCard">
+          <div class="api-provider-head">
+            <div>
+              <h3>离线城市包管理（轻量首装 · 按需缓存）</h3>
+              <p>App 首装仅内置 32 城封面与全部文字坐标，详情实景图可在城市页一键离线缓存，随时释放空间。</p>
+            </div>
+          </div>
+          <div id="offlinePacksManagerSlot" class="offline-packs-list"></div>
         </div>
       </div>
       <div class="modal-footer">
@@ -475,9 +516,9 @@
   <script src="data/bundle.js"></script>
   <script src="js/api-connectors.js"></script>
   <script src="js/globe3d.js"></script>
-  <script src="js/route-map.js"></script>
+  <script src="js/route-map.js?v=20261228-p2"></script>
   <script src="js/interactive.js"></script>
   <script src="js/subapps.js"></script>
-  <script src="js/app.js?v=20261225-ab5"></script>
+  <script src="js/app.js?v=20261228-p2"></script>
 </body>
 </html>

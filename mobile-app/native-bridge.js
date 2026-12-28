@@ -13,6 +13,7 @@
 (function () {
   const HOT_DATA_KEY = "shanhai_hot_atlas_bundle_v1";
   const HOT_VERSION_KEY = "shanhai_hot_atlas_built_at_v1";
+  const CITY_PACK_CACHE = "yuyouji-city-packs-v1";
 
   const cfg = window.SHANHAI_MOBILE_CONFIG || {
     remoteBaseUrl: "https://yuyouji.app",
@@ -69,6 +70,49 @@
       });
       obs.observe(document.body, { childList: true, subtree: true });
     });
+
+    // Slim First-Install Fallback: unbundled assets/images/real/* try offline city pack cache first,
+    // then transparently stream from https://yuyouji.app/assets/images/...
+    window.addEventListener(
+      "error",
+      (event) => {
+        const el = event.target;
+        if (!el || el.tagName !== "IMG") return;
+        const rawSrc = el.getAttribute("src") || "";
+        if (!rawSrc || /^https?:\/\//i.test(rawSrc) || /^blob:/i.test(rawSrc) || /^data:/i.test(rawSrc)) return;
+        if (!rawSrc.includes("assets/images/")) return;
+        if (el.dataset.remoteFallback === "1") return;
+        el.dataset.remoteFallback = "1";
+
+        const relPath = rawSrc.replace(/^\.?\//, "");
+        const remoteUrl = `${REMOTE_BASE}/${relPath}`;
+        if ("caches" in window) {
+          caches
+            .open(CITY_PACK_CACHE)
+            .then((cache) =>
+              cache
+                .match(remoteUrl)
+                .then((hit) => hit || cache.match(`/${relPath}`))
+                .then((hit) => hit || cache.match(rawSrc))
+            )
+            .then((hit) => {
+              if (hit) {
+                return hit.blob().then((blob) => {
+                  const objUrl = URL.createObjectURL(blob);
+                  el.src = objUrl;
+                });
+              }
+              el.src = remoteUrl;
+            })
+            .catch(() => {
+              el.src = remoteUrl;
+            });
+        } else {
+          el.src = remoteUrl;
+        }
+      },
+      true
+    );
   }
 
   // 2. 启动前优先应用已缓存的云端热更新数据包（若比随包内置版本更新）

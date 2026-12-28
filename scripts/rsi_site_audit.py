@@ -19,6 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 ROADMAP_PATH = DATA_DIR / "roadmap.json"
+CHANGELOG_PATH = DATA_DIR / "changelog.json"
 GUIDES_DIR = DATA_DIR / "guides"
 HEALTH_PATH = DATA_DIR / "rsi_health.json"
 IMG_DIRS = [ROOT / "assets" / "images" / "real", ROOT / "assets" / "images"]
@@ -33,6 +34,18 @@ ROUND2_CANDIDATE_POOL = [
     {"id": "fenghuang", "name": "凤凰古城", "region": "华中", "province": "湖南省", "mode": "single-day", "tagline": "沱江吊脚楼夜景与湘西苗寨烟雨"},
     {"id": "kaiping", "name": "开平碉楼", "region": "华南", "province": "广东省", "mode": "single-day", "tagline": "岭南稻田间的百年中西合璧侨乡城堡"},
     {"id": "wuyuan", "name": "婺源", "region": "华东", "province": "江西省", "mode": "single-day", "tagline": "晒秋篁岭、油菜花梯田与徽派古村落"},
+    {"id": "zhangzhou", "name": "漳州", "region": "华东", "province": "福建省", "mode": "single-day", "tagline": "闽南骑楼老街、东山岛海风与南靖土楼群"},
+    {"id": "weihai", "name": "威海", "region": "华北", "province": "山东省", "mode": "single-day", "tagline": "环海路悬崖灯塔、刘公岛与冬日天鹅湾"},
+    {"id": "ili", "name": "伊犁", "region": "西北", "province": "新疆维吾尔自治区", "mode": "multi-day", "tagline": "赛里木湖蓝冰与夏草、那拉提空中草原与伊宁六星街"},
+    {"id": "shaoxing", "name": "绍兴", "region": "华东", "province": "浙江省", "mode": "single-day", "tagline": "鲁迅故里乌篷船、书圣故里墨池与黄酒小镇"},
+    {"id": "jingmai-puer", "name": "景迈山与普洱", "region": "西南", "province": "云南省", "mode": "single-day", "tagline": "千年古茶林云海、糯干古寨与云南咖啡庄园"},
+    {"id": "fuzhou", "name": "福州", "region": "华东", "province": "福建省", "mode": "single-day", "tagline": "三坊七巷坊巷烟火、烟台山老洋房与闽江暮色"},
+    {"id": "beihai-weizhou", "name": "北海与涠洲岛", "region": "华南", "province": "广西壮族自治区", "mode": "multi-day", "tagline": "火山岩海蚀崖、侨港糖水夜市与百年骑楼老街"},
+    {"id": "gannan", "name": "甘南", "region": "西北", "province": "甘肃省", "mode": "multi-day", "tagline": "扎尕那石城晨雾、拉卜楞寺转经长廊与桑科草原"},
+    {"id": "enshi", "name": "恩施", "region": "华中", "province": "湖北省", "mode": "single-day", "tagline": "恩施大峡谷一炷香、屏山峡谷悬浮船与土家风味"},
+    {"id": "ningbo", "name": "宁波", "region": "华东", "province": "浙江省", "mode": "single-day", "tagline": "天一阁藏书楼、东钱湖山水与东海小海鲜"},
+    {"id": "xishuangbanna", "name": "西双版纳", "region": "西南", "province": "云南省", "mode": "multi-day", "tagline": "中科院热带植物园、傣族园澜沧江与星光夜市"},
+    {"id": "hulunbuir", "name": "呼伦贝尔", "region": "东北", "province": "内蒙古自治区", "mode": "multi-day", "tagline": "莫日格勒河九曲草原、额尔古纳湿地与满洲里边城"},
 ]
 
 
@@ -131,7 +144,11 @@ def audit_guides(roadmap: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def compute_next_recommendation(roadmap: dict[str, Any], guide_stats: dict[str, Any]) -> dict[str, Any]:
+def compute_next_recommendation(
+    roadmap: dict[str, Any],
+    guide_stats: dict[str, Any],
+    changelog: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     if guide_stats["in_progress"]:
         nxt = guide_stats["in_progress"][0]
         next_stage = int(nxt.get("currentStage", 1)) + 1
@@ -154,13 +171,15 @@ def compute_next_recommendation(roadmap: dict[str, Any], guide_stats: dict[str, 
             "detail": f"按 order 开启下一站【{nxt['name']}】（{label}）",
         }
 
-    # Round 2: alternate freshness audit vs expanding hidden gem cities
+    # Round 2: strictly alternate 1:1 between freshness audit and hidden-gem city expansion
     existing_ids = {d["id"] for d in roadmap.get("destinations", [])}
     unadded = [c for c in ROUND2_CANDIDATE_POOL if c["id"] not in existing_ids]
     oldest = guide_stats["oldest_completed"][0] if guide_stats["oldest_completed"] else None
-    even_round = (guide_stats["completed_count"] % 2 == 0)
+    latest_entry = (changelog or [{}])[0] if changelog else {}
+    latest_stage = str(latest_entry.get("stage", ""))
+    last_was_refresh = ("保鲜" in latest_stage) or ("复查" in latest_stage)
 
-    if unadded and not even_round:
+    if unadded and (last_was_refresh or not oldest):
         cand = unadded[0]
         return {
             "phase": "round2_expand",
@@ -168,7 +187,7 @@ def compute_next_recommendation(roadmap: dict[str, Any], guide_stats: dict[str, 
             "city_id": cand["id"],
             "city_name": cand["name"],
             "candidate": cand,
-            "detail": f"首轮 32 城已全部完结：建议追加宝藏小城【{cand['name']}】至 roadmap.json 并开启编写",
+            "detail": f"上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【{cand['name']}】至 roadmap.json 并开启编写（候选池余 {len(unadded)} 城）",
         }
     if oldest:
         return {
@@ -176,7 +195,7 @@ def compute_next_recommendation(roadmap: dict[str, Any], guide_stats: dict[str, 
             "action": "refresh_oldest_guide",
             "city_id": oldest["id"],
             "city_name": oldest["name"],
-            "detail": f"首轮 32 城已全部完结：优先对最早更新城市【{oldest['name']}】（上次更新 {oldest['lastUpdated']}）做门票/预约/闭店时效保鲜复查",
+            "detail": f"优先对最早更新城市【{oldest['name']}】（上次更新 {oldest['lastUpdated']}）做门票/预约/闭店时效保鲜复查",
         }
     return {
         "phase": "idle",
@@ -212,8 +231,11 @@ def main() -> int:
     ]
 
     roadmap = json.loads(ROADMAP_PATH.read_text(encoding="utf-8"))
+    changelog = json.loads(CHANGELOG_PATH.read_text(encoding="utf-8")) if CHANGELOG_PATH.is_file() else []
     guide_stats = audit_guides(roadmap)
-    next_rec = compute_next_recommendation(roadmap, guide_stats)
+    next_rec = compute_next_recommendation(roadmap, guide_stats, changelog)
+    existing_ids = {d["id"] for d in roadmap.get("destinations", [])}
+    candidate_pool_remaining = len([c for c in ROUND2_CANDIDATE_POOL if c["id"] not in existing_ids])
 
     health = {
         "schema_version": "1.0",
@@ -233,6 +255,7 @@ def main() -> int:
             "completed_count": guide_stats["completed_count"],
             "in_progress_count": guide_stats["in_progress_count"],
             "planned_count": guide_stats["planned_count"],
+            "candidate_pool_remaining": candidate_pool_remaining,
             "oldest_completed": guide_stats["oldest_completed"],
             "missing_images": guide_stats["missing_images"],
             "missing_coords": guide_stats["missing_coords"],

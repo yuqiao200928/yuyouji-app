@@ -6,20 +6,21 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261228-1942";
+const CACHE_VERSION = "shanhai-v20261228-2012";
+const CITY_PACK_CACHE = "yuyouji-city-packs-v1";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/styles.css?v=20261225-ab5",
+  "./css/styles.css?v=20261228-p2",
   "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",
   "./js/globe3d.js",
-  "./js/route-map.js",
+  "./js/route-map.js?v=20261228-p2",
   "./js/interactive.js",
   "./js/subapps.js",
-  "./js/app.js?v=20261225-ab5",
+  "./js/app.js?v=20261228-p2",
   "./data/bundle.js",
   "./assets/textures/earth-day.jpg",
   "./assets/textures/earth-night.jpg",
@@ -45,7 +46,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith("shanhai-") && k !== CACHE_VERSION)
+            .filter((k) => k.startsWith("shanhai-") && k !== CACHE_VERSION && k !== CITY_PACK_CACHE)
             .map((k) => caches.delete(k))
         )
       )
@@ -66,6 +67,7 @@ self.addEventListener("fetch", (event) => {
   const isFreshData =
     !url.pathname.includes("/vendor/") &&
     (url.pathname === "/" ||
+      url.pathname.endsWith("/") ||
       url.pathname.endsWith(".html") ||
       url.pathname.endsWith(".js") ||
       url.pathname.endsWith(".css") ||
@@ -83,24 +85,32 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+        .catch(() =>
+          caches
+            .match(req)
+            .then((cached) => cached || caches.match(req, { ignoreSearch: true }))
+            .then((cached) => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
 
-  // Stale-while-revalidate for static assets & images
+  // Stale-while-revalidate for static assets & images (preserve offline city pack hits)
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    caches
+      .match(req)
+      .then((cached) => cached || caches.match(req, { ignoreSearch: true }))
+      .then((cached) => {
+        const networkFetch = fetch(req)
+          .then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
   );
 });
