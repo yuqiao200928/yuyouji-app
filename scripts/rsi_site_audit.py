@@ -144,10 +144,67 @@ def audit_guides(roadmap: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def audit_self_optimization(roadmap: dict[str, Any]) -> dict[str, Any]:
+    duplicate_images: list[dict[str, Any]] = []
+    missing_ssg_pages: list[str] = []
+    thin_guides: list[dict[str, Any]] = []
+
+    for dest in roadmap.get("destinations", []):
+        did = dest["id"]
+        if dest.get("status") == "planned":
+            continue
+        gp = GUIDES_DIR / f"{did}.json"
+        if not gp.is_file():
+            continue
+        g = json.loads(gp.read_text(encoding="utf-8"))
+
+        if not (ROOT / "city" / did / "index.html").is_file():
+            missing_ssg_pages.append(did)
+
+        seen_imgs: dict[str, int] = {}
+        refs = (
+            [g.get("hero", {}).get("image")]
+            + [x.get("image") for x in g.get("historyAndCulture", {}).get("culturalThemes", [])]
+            + [x.get("image") for x in g.get("landmarks", {}).get("items", [])]
+            + [x.get("image") for x in g.get("foods", {}).get("items", [])]
+        )
+        for ref in refs:
+            if not ref:
+                continue
+            key = str(ref).strip()
+            seen_imgs[key] = seen_imgs.get(key, 0) + 1
+        dups = [k for k, cnt in seen_imgs.items() if cnt > 1]
+        if dups:
+            duplicate_images.append({"city_id": did, "name": g.get("name", did), "duplicates": dups})
+
+        hints: list[str] = []
+        if dest.get("status") == "completed":
+            tips_cnt = len(g.get("practicalTips", []))
+            if tips_cnt < 6:
+                hints.append(f"实用贴士仅 {tips_cnt} 条（建议扩至 >=6 条）")
+            missing_photo = [x.get("name", "") for x in g.get("landmarks", {}).get("items", []) if not x.get("photoSpot")]
+            if missing_photo:
+                hints.append(f"{len(missing_photo)} 处打卡点缺 photoSpot 机位指引")
+            missing_must = [x.get("name", "") for x in g.get("foods", {}).get("items", []) if not x.get("mustOrder")]
+            if missing_must:
+                hints.append(f"{len(missing_must)} 家老店缺 mustOrder 招牌必点")
+        if hints:
+            thin_guides.append({"city_id": did, "name": g.get("name", did), "hints": hints})
+
+    return {
+        "duplicate_images_city_count": len(duplicate_images),
+        "duplicate_images": duplicate_images[:10],
+        "missing_ssg_pages": missing_ssg_pages,
+        "thin_guides_count": len(thin_guides),
+        "thin_guides": thin_guides[:12],
+    }
+
+
 def compute_next_recommendation(
     roadmap: dict[str, Any],
     guide_stats: dict[str, Any],
     changelog: list[dict[str, Any]] | None = None,
+    self_opt: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if guide_stats["in_progress"]:
         nxt = guide_stats["in_progress"][0]
@@ -190,12 +247,22 @@ def compute_next_recommendation(
             "detail": f"上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【{cand['name']}】至 roadmap.json 并开启编写（候选池余 {len(unadded)} 城）",
         }
     if oldest:
+        opt_hints: list[str] = []
+        if self_opt:
+            for item in self_opt.get("duplicate_images", []):
+                if item["city_id"] == oldest["id"]:
+                    opt_hints.append(f"存在 {len(item['duplicates'])} 处跨栏共用图片需去重替换")
+            for item in self_opt.get("thin_guides", []):
+                if item["city_id"] == oldest["id"]:
+                    opt_hints.extend(item["hints"])
+        hint_suffix = f"；自检补强：{'、'.join(opt_hints)}" if opt_hints else ""
         return {
             "phase": "round2_refresh",
             "action": "refresh_oldest_guide",
             "city_id": oldest["id"],
             "city_name": oldest["name"],
-            "detail": f"优先对最早更新城市【{oldest['name']}】（上次更新 {oldest['lastUpdated']}）做门票/预约/闭店时效保鲜复查",
+            "optimization_hints": opt_hints,
+            "detail": f"优先对最早更新城市【{oldest['name']}】（上次更新 {oldest['lastUpdated']}）做门票/预约/闭店时效保鲜复查{hint_suffix}",
         }
     return {
         "phase": "idle",
@@ -233,12 +300,13 @@ def main() -> int:
     roadmap = json.loads(ROADMAP_PATH.read_text(encoding="utf-8"))
     changelog = json.loads(CHANGELOG_PATH.read_text(encoding="utf-8")) if CHANGELOG_PATH.is_file() else []
     guide_stats = audit_guides(roadmap)
-    next_rec = compute_next_recommendation(roadmap, guide_stats, changelog)
+    self_opt = audit_self_optimization(roadmap)
+    next_rec = compute_next_recommendation(roadmap, guide_stats, changelog, self_opt)
     existing_ids = {d["id"] for d in roadmap.get("destinations", [])}
     candidate_pool_remaining = len([c for c in ROUND2_CANDIDATE_POOL if c["id"] not in existing_ids])
 
     health = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "audited_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "images": {
             "total_jpeg_count": len(imgs_after),
@@ -260,6 +328,7 @@ def main() -> int:
             "missing_images": guide_stats["missing_images"],
             "missing_coords": guide_stats["missing_coords"],
         },
+        "self_optimization": self_opt,
         "next_evolution_recommendation": next_rec,
     }
     HEALTH_PATH.write_text(json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

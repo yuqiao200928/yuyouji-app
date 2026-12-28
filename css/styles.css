@@ -8242,3 +8242,360 @@ textarea {
     height: 136px;
   }
 }
+
+/* ==========================================================================
+   Time-Driven Auto-Rolling Homepage Modules (Zero Overflow, GPU Crossfade)
+   ========================================================================== */
+@keyframes rollingFadeIn {
+  from { opacity: 0.35; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rolling-fade {
+  animation: rollingFadeIn 0.32s ease;
+}
+
+@keyframes pulseJade {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+/* 1. Hero Dual-Layer Crossfade & Scene Control Pill */
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-layer .hero-bg-img {
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.hero-bg-layer .hero-bg-img.is-active {
+  opacity: 0.58;
+}
+
+.hero-time-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.14);
+  border: 1px solid rgba(255, 253, 248, 0.28);
+  color: #f6ead6;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.hero-scene-bar {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(13, 38, 31, 0.68);
+  border: 1px solid rgba(255, 253, 248, 0.22);
+  backdrop-filter: blur(8px);
+  max-width: calc(100% - 44px);
+}
+
+.hero-scene-link {
+  border: none;
+  background: none;
+  color: #fffdf8;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  cursor: pointer;
+  font-size: 12px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-scene-link:hover strong {
+  text-decoration: underline;
+}
+
+.hero-scene-tag {
+  background: rgba(200, 90, 50, 0.88);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.hero-scene-sub {
+  color: rgba(255, 253, 248, 0.78);
+  font-size: 11.5px;
+}
+
+.hero-scene-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hero-dot-nav {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 253, 248, 0.26);
+  background: rgba(255, 253, 248, 0.1);
+  color: #fffdf8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-dot-nav:hover {
+  background: rgba(255, 253, 248, 0.24);
+}
+
+.hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 253, 248, 0.36);
+  cursor: pointer;
+  transition: width 0.22s ease, background 0.22s ease;
+}
+
+.hero-dot.active {
+  width: 18px;
+  background: #fffdf8;
+}
+
+/* 2. Live RSI Evolution Rolling Ticker */
+.ticker-outer {
+  max-width: var(--container-max);
+  margin: 14px auto 0;
+  padding: 0 24px;
+}
+
+.home-live-ticker {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.ticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--jade-soft);
+  color: var(--jade);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.live-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jade);
+  animation: pulseJade 2s ease-in-out infinite;
+}
+
+.ticker-slot {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ticker-content {
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.ticker-city {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-text {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.ticker-date {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-log-link {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* 3. Carousel Header Controls & Page Pill */
+.carousel-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.carousel-page-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  white-space: nowrap;
+}
+
+.carousel-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-soft);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.carousel-btn:hover {
+  border-color: var(--jade);
+  color: var(--jade);
+  background: var(--jade-soft);
+}
+
+.carousel-btn.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 4. Horizontal Scroll-Snap Collections Track (8 Themes) */
+.collection-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 3);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  max-width: 100%;
+}
+
+.collection-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-carousel-track .collection-card {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1024px) {
+  .collection-carousel-track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ticker-outer {
+    padding: 0 14px;
+    margin-top: 10px;
+  }
+  .home-live-ticker {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .ticker-date,
+  .ticker-log-link {
+    display: none;
+  }
+  .hero-subframe-card {
+    padding-bottom: 84px;
+  }
+  .hero-scene-bar {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    justify-content: space-between;
+    padding: 6px 10px;
+    gap: 8px;
+    max-width: none;
+  }
+  .hero-scene-sub {
+    display: none;
+  }
+  .collection-carousel-track {
+    grid-auto-columns: 84%;
+    gap: 12px;
+  }
+  .carousel-head-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+}

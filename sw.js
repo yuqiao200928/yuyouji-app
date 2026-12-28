@@ -6,21 +6,21 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261228-2013";
+const CACHE_VERSION = "shanhai-v20261228-2033";
 const CITY_PACK_CACHE = "yuyouji-city-packs-v1";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/styles.css?v=20261228-p2",
+  "./css/styles.css?v=20261228-p3",
   "./vendor/three.min.js",
   "./js/icons.js",
   "./js/api-connectors.js",
   "./js/globe3d.js",
-  "./js/route-map.js?v=20261228-p2",
+  "./js/route-map.js?v=20261228-p3",
   "./js/interactive.js",
-  "./js/subapps.js",
-  "./js/app.js?v=20261228-p2",
+  "./js/subapps.js?v=20261228-p3",
+  "./js/app.js?v=20261228-p3",
   "./data/bundle.js",
   "./assets/textures/earth-day.jpg",
   "./assets/textures/earth-night.jpg",
