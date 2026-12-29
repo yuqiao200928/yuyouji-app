@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-29 00:47:55",
+  "audited_at": "2026-12-29 13:50:03",
   "images": {
-    "total_jpeg_count": 766,
-    "before_total_mb": 125.72,
-    "after_total_mb": 125.72,
+    "total_jpeg_count": 781,
+    "before_total_mb": 128.11,
+    "after_total_mb": 128.11,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,17 +12,12 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 33,
+    "total_planned": 34,
     "completed_count": 33,
-    "in_progress_count": 0,
+    "in_progress_count": 1,
     "planned_count": 0,
-    "candidate_pool_remaining": 17,
+    "candidate_pool_remaining": 16,
     "oldest_completed": [
-      {
-        "id": "beijing",
-        "name": "北京",
-        "lastUpdated": "2026-12-14"
-      },
       {
         "id": "yanji",
         "name": "延吉",
@@ -42,6 +37,11 @@
         "id": "quanzhou",
         "name": "泉州",
         "lastUpdated": "2026-12-16"
+      },
+      {
+        "id": "chongqing",
+        "name": "重庆",
+        "lastUpdated": "2026-12-16"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,10 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "beijing",
-    "city_name": "北京",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【北京】（上次更新 2026-12-14）做门票/预约/闭店时效保鲜复查"
+    "phase": "round1_continue",
+    "action": "advance_stage",
+    "city_id": "altay",
+    "city_name": "阿勒泰",
+    "detail": "继续推进连载中城市【阿勒泰】Stage 2/3"
   }
 }

@@ -136,7 +136,7 @@
       "currentStage": 3,
       "status": "completed",
       "tagline": "中轴线红墙琉璃瓦与胡同烟火气",
-      "lastUpdated": "2026-12-14",
+      "lastUpdated": "2026-12-29",
       "geo": {
         "lat": 39.9042,
         "lng": 116.4074,
@@ -608,6 +608,24 @@
       "geo": {
         "lat": 22.3773,
         "lng": 107.3652,
+        "currencyCode": "CNY"
+      }
+    },
+    {
+      "order": 34,
+      "id": "altay",
+      "name": "阿勒泰",
+      "region": "西北",
+      "province": "新疆维吾尔自治区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 1,
+      "status": "in-progress",
+      "tagline": "喀纳斯晨雾、禾木白桦林与北疆牧歌秘境",
+      "lastUpdated": "2026-12-29",
+      "geo": {
+        "lat": 47.8449,
+        "lng": 88.1413,
         "currencyCode": "CNY"
       }
     }
