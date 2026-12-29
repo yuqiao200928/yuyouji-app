@@ -17,16 +17,16 @@
     "东北"
   ],
   "stats": {
-    "totalPlanned": 34,
-    "unlockedCount": 34,
-    "completedCount": 34,
+    "totalPlanned": 35,
+    "unlockedCount": 35,
+    "completedCount": 35,
     "inProgressCount": 0,
     "plannedCount": 0,
-    "totalLandmarks": 322,
-    "totalFoods": 305,
-    "totalReviews": 303,
-    "totalUpdates": 83,
-    "builtAt": "2026-12-30 00:45"
+    "totalLandmarks": 330,
+    "totalFoods": 312,
+    "totalReviews": 310,
+    "totalUpdates": 84,
+    "builtAt": "2026-12-30 04:46"
   },
   "destinations": [
     {
@@ -1082,9 +1082,55 @@
       "seasonShort": "双峰黄金期，秋雪两绝",
       "landmarkCount": 10,
       "foodCount": 10
+    },
+    {
+      "order": 35,
+      "id": "tengchong",
+      "name": "腾冲",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "和顺古镇、火山地热温泉与银杏村秋色",
+      "lastUpdated": "2026-12-30",
+      "geo": {
+        "lat": 25.0284,
+        "lng": 98.4937,
+        "currencyCode": "CNY"
+      },
+      "englishName": "Tengchong",
+      "heroImage": "assets/images/real/tengchong-hero.jpg",
+      "tags": [
+        "和顺古镇 7 日游",
+        "热海大滚锅硫磺泉",
+        "火山大小空山",
+        "固东银杏村黄金秋"
+      ],
+      "daysShort": "3–4 天",
+      "budgetShort": "¥450–850 / 人",
+      "seasonShort": "全年皆宜但季节体验反差极强",
+      "landmarkCount": 8,
+      "foodCount": 7
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-30 04:45（清晨 05:00 轮次 · Round-2 第三座宝藏小城扩荒）",
+      "cityId": "tengchong",
+      "cityName": "腾冲",
+      "region": "西南",
+      "stage": "Round-2 扩荒第 3 站 · 单轮完整成篇：和顺古镇、火山热海、滇西抗战丰碑与银杏秋色全指南（20 图 0 重复）",
+      "mode": "single-day",
+      "summary": "依 `rsi_health.json` Round-2 进化路由（与凌晨 00:00 延吉保鲜复查严格 1:1 交替），从 16 城候选宝藏小城池解锁第 3 站西南 NO.35【腾冲】（`single-day` 一次性高标准成篇）：1）深度人文与历史脉络：完整梳理西汉置益州郡融入蜀身毒道、唐宋丽水城与腾冲府、明代军屯筑石头城及徐霞客赞“极边第一城”、清代“走夷方”百年翡翠商城与和顺图书馆、1944 年腾冲战役光复与国殇墓园，直至当代大瑞铁路保山高铁联运格局的 6 节点历史脉络、4 大文化符号与 4 大片区格局；2）2026 时效规则与 8 处核心打卡点：核实和顺古镇 ¥55 门票 7 日实名多次进出、滇西抗战纪念馆与国殇墓园免费须预约且逢周一闭馆、热海大滚锅 08:00–20:00（19:00 停售）及浴谷套票、火山地质公园大小空山热气球早场风停预警及联动柱状节理/黑鱼河、固东银杏村 11 月中下旬–12 月初黄金期防误闯预警、北海湿地四季反差、高黎贡山百花岭轻徒步专业向导甄别，以及和顺水碓村艾思奇故居；3）老字号美食与全坐标双线（7 店 + 10 站 + 7 贴士 + 7 口碑）：收录有芬餐馆与侨香斋【腾冲大救驾】、华严寺早市【粑肉饵丝】、村大官/龙姐古宅私房菜【炭火土锅子与大薄片】、明记 & 固东顺江原乡【火烧肉米线】、寸大妈豆粉 & 蔺大妈【稀豆粉配烧饵块与松花糕（10 点前售罄预警）】、饮马水河桥头【朝伟清真铜瓢牛肉】及 7–9 月安全定时【野生菌土鸡火锅】；编排“极边文脉泡汤线”与“北线火山湿地银杏秘境线”共 10 站全带精确 WGS-84 经纬度，并针对腾冲无高铁站（保山站 2h 换乘 / 驼峰机场大雾备降）、石板坡行李、真假温泉与翡翠城防坑输出 7 条贴士与 7 组多平台真实口碑；4）图库严格核验：从 Wikimedia Commons 定向抓取并逐张人工视觉核验 20 张独立实景摄影（剔除导览牌图与旧图日期水印），全部压缩至 `144–187 KB`（0 重复、0 水印、0 死链），并配置 11 组维基/Commons 词条与 18 组 Google/TripAdvisor 查询。下一轮 5 小时定时任务（10:00 轮次）将依 `rsi_health.json` 严格 1:1 交替进入 `round2_refresh`，对当前最早更新城市华东 NO.09【杭州】（2026-12-15）执行预约规则、场馆闭馆与老字号保鲜复查。",
+      "addedSections": [
+        "新增西南 NO.35【腾冲】至 roadmap.json 与 data/guides/tengchong.json（6 历史节点 + 4 文化符号 + 4 片区格局）",
+        "上线 8 处核心打卡点（含和顺 7 日票、抗战馆周一闭馆预约、银杏村 11 月中下–12 月初生死期、火山热气球与高黎贡山向导甄别）及 2 条 10 站全坐标路线",
+        "上线 7 家口碑美食与老店精准门牌（有芬大救驾、华严寺粑肉饵丝、古宅土锅子、明记/顺江烧肉米线、寸大妈稀豆粉、朝伟铜瓢牛肉、野生菌火锅）、7 条深度避坑贴士与 7 组多平台口碑",
+        "抓取并逐张视觉核验 20 张独立 Wikimedia Commons 实景摄影（144–187 KB、0 重复、0 水印），配置 11 组维基/Commons 词条与 18 组 Google/TripAdvisor 查询"
+      ]
+    },
     {
       "date": "2026-12-30 00:45（凌晨 00:00 轮次 · Round-2 第八站保鲜复查）",
       "cityId": "yanji",

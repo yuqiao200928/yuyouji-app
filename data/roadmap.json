@@ -628,6 +628,24 @@
         "lng": 88.1413,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 35,
+      "id": "tengchong",
+      "name": "腾冲",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "和顺古镇、火山地热温泉与银杏村秋色",
+      "lastUpdated": "2026-12-30",
+      "geo": {
+        "lat": 25.0284,
+        "lng": 98.4937,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }
