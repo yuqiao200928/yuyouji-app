@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-29 19:41:14",
+  "audited_at": "2026-12-30 00:44:47",
   "images": {
-    "total_jpeg_count": 793,
-    "before_total_mb": 130.16,
-    "after_total_mb": 130.16,
+    "total_jpeg_count": 797,
+    "before_total_mb": 130.61,
+    "after_total_mb": 130.61,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 16,
     "oldest_completed": [
-      {
-        "id": "yanji",
-        "name": "延吉",
-        "lastUpdated": "2026-12-14"
-      },
       {
         "id": "hangzhou",
         "name": "杭州",
@@ -42,6 +37,11 @@
         "id": "chongqing",
         "name": "重庆",
         "lastUpdated": "2026-12-16"
+      },
+      {
+        "id": "pingyao",
+        "name": "平遥古城",
+        "lastUpdated": "2026-12-16"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "yanji",
-    "city_name": "延吉",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【延吉】（上次更新 2026-12-14）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "tengchong",
+    "city_name": "腾冲",
+    "candidate": {
+      "id": "tengchong",
+      "name": "腾冲",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "single-day",
+      "tagline": "和顺古镇、火山地热温泉与银杏村秋色"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【腾冲】至 roadmap.json 并开启编写（候选池余 16 城）"
   }
 }
