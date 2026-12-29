@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-29 14:44:45",
+  "audited_at": "2026-12-29 19:41:14",
   "images": {
-    "total_jpeg_count": 787,
-    "before_total_mb": 129.15,
-    "after_total_mb": 129.15,
+    "total_jpeg_count": 793,
+    "before_total_mb": 130.16,
+    "after_total_mb": 130.16,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,8 +13,8 @@
   },
   "guides": {
     "total_planned": 34,
-    "completed_count": 33,
-    "in_progress_count": 1,
+    "completed_count": 34,
+    "in_progress_count": 0,
     "planned_count": 0,
     "candidate_pool_remaining": 16,
     "oldest_completed": [
@@ -55,10 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "altay",
-    "city_name": "阿勒泰",
-    "detail": "继续推进连载中城市【阿勒泰】Stage 3/3"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "yanji",
+    "city_name": "延吉",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【延吉】（上次更新 2026-12-14）做门票/预约/闭店时效保鲜复查"
   }
 }
