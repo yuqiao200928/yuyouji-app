@@ -664,6 +664,24 @@
         "lng": 109.5916,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 37,
+      "id": "kaiping",
+      "name": "开平碉楼",
+      "region": "华南",
+      "province": "广东省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "岭南稻田间的百年中西合璧侨乡城堡",
+      "lastUpdated": "2026-12-31",
+      "geo": {
+        "lat": 22.3578,
+        "lng": 112.5736,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }

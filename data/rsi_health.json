@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-30 19:38:50",
+  "audited_at": "2026-12-31 00:48:34",
   "images": {
-    "total_jpeg_count": 838,
-    "before_total_mb": 136.62,
-    "after_total_mb": 136.62,
+    "total_jpeg_count": 860,
+    "before_total_mb": 140.0,
+    "after_total_mb": 140.0,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,11 +12,11 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 36,
-    "completed_count": 36,
+    "total_planned": 37,
+    "completed_count": 37,
     "in_progress_count": 0,
     "planned_count": 0,
-    "candidate_pool_remaining": 14,
+    "candidate_pool_remaining": 13,
     "oldest_completed": [
       {
         "id": "quanzhou",
@@ -55,18 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_expand",
-    "action": "add_new_city",
-    "city_id": "kaiping",
-    "city_name": "开平碉楼",
-    "candidate": {
-      "id": "kaiping",
-      "name": "开平碉楼",
-      "region": "华南",
-      "province": "广东省",
-      "mode": "single-day",
-      "tagline": "岭南稻田间的百年中西合璧侨乡城堡"
-    },
-    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【开平碉楼】至 roadmap.json 并开启编写（候选池余 14 城）"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "quanzhou",
+    "city_name": "泉州",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【泉州】（上次更新 2026-12-16）做门票/预约/闭店时效保鲜复查"
   }
 }
