@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-30 04:45:53",
+  "audited_at": "2026-12-30 09:40:37",
   "images": {
     "total_jpeg_count": 817,
-    "before_total_mb": 133.91,
-    "after_total_mb": 133.91,
+    "before_total_mb": 133.68,
+    "after_total_mb": 133.68,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 15,
     "oldest_completed": [
-      {
-        "id": "hangzhou",
-        "name": "杭州",
-        "lastUpdated": "2026-12-15"
-      },
       {
         "id": "wuhan",
         "name": "武汉",
@@ -42,6 +37,11 @@
         "id": "pingyao",
         "name": "平遥古城",
         "lastUpdated": "2026-12-16"
+      },
+      {
+        "id": "guangzhou",
+        "name": "广州",
+        "lastUpdated": "2026-12-17"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "hangzhou",
-    "city_name": "杭州",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【杭州】（上次更新 2026-12-15）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "fenghuang",
+    "city_name": "凤凰古城",
+    "candidate": {
+      "id": "fenghuang",
+      "name": "凤凰古城",
+      "region": "华中",
+      "province": "湖南省",
+      "mode": "single-day",
+      "tagline": "沱江吊脚楼夜景与湘西苗寨烟雨"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【凤凰古城】至 roadmap.json 并开启编写（候选池余 15 城）"
   }
 }
