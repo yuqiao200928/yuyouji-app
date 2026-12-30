@@ -646,6 +646,24 @@
         "lng": 98.4937,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 36,
+      "id": "fenghuang",
+      "name": "凤凰古城",
+      "region": "华中",
+      "province": "湖南省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "沱江吊脚楼夜景与湘西苗寨烟雨",
+      "lastUpdated": "2026-12-30",
+      "geo": {
+        "lat": 27.952,
+        "lng": 109.5916,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }
