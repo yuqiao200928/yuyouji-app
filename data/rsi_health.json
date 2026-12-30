@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-30 14:45:49",
+  "audited_at": "2026-12-30 19:38:50",
   "images": {
     "total_jpeg_count": 838,
-    "before_total_mb": 136.83,
-    "after_total_mb": 136.83,
+    "before_total_mb": 136.62,
+    "after_total_mb": 136.62,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 14,
     "oldest_completed": [
-      {
-        "id": "wuhan",
-        "name": "武汉",
-        "lastUpdated": "2026-12-15"
-      },
       {
         "id": "quanzhou",
         "name": "泉州",
@@ -42,6 +37,11 @@
         "id": "guangzhou",
         "name": "广州",
         "lastUpdated": "2026-12-17"
+      },
+      {
+        "id": "dunhuang",
+        "name": "敦煌",
+        "lastUpdated": "2026-12-17"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "wuhan",
-    "city_name": "武汉",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【武汉】（上次更新 2026-12-15）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "kaiping",
+    "city_name": "开平碉楼",
+    "candidate": {
+      "id": "kaiping",
+      "name": "开平碉楼",
+      "region": "华南",
+      "province": "广东省",
+      "mode": "single-day",
+      "tagline": "岭南稻田间的百年中西合璧侨乡城堡"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【开平碉楼】至 roadmap.json 并开启编写（候选池余 14 城）"
   }
 }
