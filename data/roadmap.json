@@ -718,6 +718,24 @@
         "lng": 117.6471,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 40,
+      "id": "weihai",
+      "name": "威海",
+      "region": "华东",
+      "province": "山东省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "环海路悬崖灯塔、刘公岛与冬日天鹅湾",
+      "lastUpdated": "2027-01-01",
+      "geo": {
+        "lat": 37.5131,
+        "lng": 122.1204,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }
