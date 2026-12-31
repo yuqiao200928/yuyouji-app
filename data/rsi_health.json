@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-31 19:49:46",
+  "audited_at": "2027-01-01 00:46:02",
   "images": {
-    "total_jpeg_count": 914,
-    "before_total_mb": 147.91,
-    "after_total_mb": 147.91,
+    "total_jpeg_count": 917,
+    "before_total_mb": 148.06,
+    "after_total_mb": 148.06,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 11,
     "oldest_completed": [
-      {
-        "id": "pingyao",
-        "name": "平遥古城",
-        "lastUpdated": "2026-12-16"
-      },
       {
         "id": "guangzhou",
         "name": "广州",
@@ -42,6 +37,11 @@
         "id": "harbin",
         "name": "哈尔滨",
         "lastUpdated": "2026-12-19"
+      },
+      {
+        "id": "jingdezhen",
+        "name": "景德镇",
+        "lastUpdated": "2026-12-19"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "pingyao",
-    "city_name": "平遥古城",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【平遥古城】（上次更新 2026-12-16）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "weihai",
+    "city_name": "威海",
+    "candidate": {
+      "id": "weihai",
+      "name": "威海",
+      "region": "华北",
+      "province": "山东省",
+      "mode": "single-day",
+      "tagline": "环海路悬崖灯塔、刘公岛与冬日天鹅湾"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【威海】至 roadmap.json 并开启编写（候选池余 11 城）"
   }
 }

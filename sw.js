@@ -6,7 +6,7 @@
  * - /api/* 与外部跨域接口：直连网络，不污染离线缓存
  */
 
-const CACHE_VERSION = "shanhai-v20261231-1950";
+const CACHE_VERSION = "shanhai-v20270101-0046";
 const CITY_PACK_CACHE = "yuyouji-city-packs-v1";
 const PRECACHE_ASSETS = [
   "./",
