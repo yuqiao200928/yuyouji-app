@@ -700,6 +700,24 @@
         "lng": 117.8615,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 39,
+      "id": "zhangzhou",
+      "name": "漳州",
+      "region": "华东",
+      "province": "福建省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "闽南骑楼老街、东山岛海风与南靖土楼群",
+      "lastUpdated": "2026-12-31",
+      "geo": {
+        "lat": 24.513,
+        "lng": 117.6471,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }

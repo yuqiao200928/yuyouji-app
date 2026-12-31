@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-31 14:39:48",
+  "audited_at": "2026-12-31 19:49:46",
   "images": {
-    "total_jpeg_count": 887,
-    "before_total_mb": 143.58,
-    "after_total_mb": 143.58,
+    "total_jpeg_count": 914,
+    "before_total_mb": 147.91,
+    "after_total_mb": 147.91,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,11 +12,11 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 38,
-    "completed_count": 38,
+    "total_planned": 39,
+    "completed_count": 39,
     "in_progress_count": 0,
     "planned_count": 0,
-    "candidate_pool_remaining": 12,
+    "candidate_pool_remaining": 11,
     "oldest_completed": [
       {
         "id": "pingyao",
@@ -55,18 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_expand",
-    "action": "add_new_city",
-    "city_id": "zhangzhou",
-    "city_name": "漳州",
-    "candidate": {
-      "id": "zhangzhou",
-      "name": "漳州",
-      "region": "华东",
-      "province": "福建省",
-      "mode": "single-day",
-      "tagline": "闽南骑楼老街、东山岛海风与南靖土楼群"
-    },
-    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【漳州】至 roadmap.json 并开启编写（候选池余 12 城）"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "pingyao",
+    "city_name": "平遥古城",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【平遥古城】（上次更新 2026-12-16）做门票/预约/闭店时效保鲜复查"
   }
 }
