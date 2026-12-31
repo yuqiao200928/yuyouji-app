@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2026-12-31 04:42:51",
+  "audited_at": "2026-12-31 09:50:28",
   "images": {
-    "total_jpeg_count": 863,
-    "before_total_mb": 140.12,
-    "after_total_mb": 140.12,
+    "total_jpeg_count": 887,
+    "before_total_mb": 143.95,
+    "after_total_mb": 143.95,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,11 +12,11 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 37,
-    "completed_count": 37,
+    "total_planned": 38,
+    "completed_count": 38,
     "in_progress_count": 0,
     "planned_count": 0,
-    "candidate_pool_remaining": 13,
+    "candidate_pool_remaining": 12,
     "oldest_completed": [
       {
         "id": "chongqing",
@@ -55,18 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_expand",
-    "action": "add_new_city",
-    "city_id": "wuyuan",
-    "city_name": "婺源",
-    "candidate": {
-      "id": "wuyuan",
-      "name": "婺源",
-      "region": "华东",
-      "province": "江西省",
-      "mode": "single-day",
-      "tagline": "晒秋篁岭、油菜花梯田与徽派古村落"
-    },
-    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【婺源】至 roadmap.json 并开启编写（候选池余 13 城）"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "chongqing",
+    "city_name": "重庆",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【重庆】（上次更新 2026-12-16）做门票/预约/闭店时效保鲜复查"
   }
 }

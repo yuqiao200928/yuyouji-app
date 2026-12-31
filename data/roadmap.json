@@ -682,6 +682,24 @@
         "lng": 112.5736,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 38,
+      "id": "wuyuan",
+      "name": "婺源",
+      "region": "华东",
+      "province": "江西省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "晒秋篁岭、油菜花梯田与徽派古村落",
+      "lastUpdated": "2026-12-31",
+      "geo": {
+        "lat": 29.2484,
+        "lng": 117.8615,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }
