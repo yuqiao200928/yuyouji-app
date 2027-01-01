@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2027-01-01 04:52:42",
+  "audited_at": "2027-01-01 09:42:00",
   "images": {
-    "total_jpeg_count": 943,
-    "before_total_mb": 152.27,
-    "after_total_mb": 152.27,
+    "total_jpeg_count": 944,
+    "before_total_mb": 152.01,
+    "after_total_mb": 152.01,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 10,
     "oldest_completed": [
-      {
-        "id": "guangzhou",
-        "name": "广州",
-        "lastUpdated": "2026-12-17"
-      },
       {
         "id": "dunhuang",
         "name": "敦煌",
@@ -42,6 +37,11 @@
         "id": "jingdezhen",
         "name": "景德镇",
         "lastUpdated": "2026-12-19"
+      },
+      {
+        "id": "dali",
+        "name": "大理",
+        "lastUpdated": "2026-12-19"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "guangzhou",
-    "city_name": "广州",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【广州】（上次更新 2026-12-17）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "ili",
+    "city_name": "伊犁",
+    "candidate": {
+      "id": "ili",
+      "name": "伊犁",
+      "region": "西北",
+      "province": "新疆维吾尔自治区",
+      "mode": "multi-day",
+      "tagline": "赛里木湖蓝冰与夏草、那拉提空中草原与伊宁六星街"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【伊犁】至 roadmap.json 并开启编写（候选池余 10 城）"
   }
 }
