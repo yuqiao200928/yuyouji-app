@@ -736,6 +736,24 @@
         "lng": 122.1204,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 41,
+      "id": "ili",
+      "name": "伊犁",
+      "region": "西北",
+      "province": "新疆维吾尔自治区",
+      "mode": "multi-day",
+      "totalStages": 3,
+      "currentStage": 1,
+      "status": "in-progress",
+      "tagline": "赛里木湖蓝冰与夏草、那拉提空中草原与伊宁六星街",
+      "lastUpdated": "2027-01-01",
+      "geo": {
+        "lat": 43.9169,
+        "lng": 81.3241,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }

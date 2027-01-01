@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2027-01-01 09:42:00",
+  "audited_at": "2027-01-01 14:42:49",
   "images": {
-    "total_jpeg_count": 944,
-    "before_total_mb": 152.01,
-    "after_total_mb": 152.01,
+    "total_jpeg_count": 958,
+    "before_total_mb": 154.43,
+    "after_total_mb": 154.43,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,11 +12,11 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 40,
+    "total_planned": 41,
     "completed_count": 40,
-    "in_progress_count": 0,
+    "in_progress_count": 1,
     "planned_count": 0,
-    "candidate_pool_remaining": 10,
+    "candidate_pool_remaining": 9,
     "oldest_completed": [
       {
         "id": "dunhuang",
@@ -55,18 +55,10 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_expand",
-    "action": "add_new_city",
+    "phase": "round1_continue",
+    "action": "advance_stage",
     "city_id": "ili",
     "city_name": "伊犁",
-    "candidate": {
-      "id": "ili",
-      "name": "伊犁",
-      "region": "西北",
-      "province": "新疆维吾尔自治区",
-      "mode": "multi-day",
-      "tagline": "赛里木湖蓝冰与夏草、那拉提空中草原与伊宁六星街"
-    },
-    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【伊犁】至 roadmap.json 并开启编写（候选池余 10 城）"
+    "detail": "继续推进连载中城市【伊犁】Stage 2/3"
   }
 }
