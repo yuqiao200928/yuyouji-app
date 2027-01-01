@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2027-01-01 19:42:16",
+  "audited_at": "2027-01-02 00:43:35",
   "images": {
-    "total_jpeg_count": 963,
-    "before_total_mb": 155.23,
-    "after_total_mb": 155.23,
+    "total_jpeg_count": 969,
+    "before_total_mb": 156.29,
+    "after_total_mb": 156.29,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -13,8 +13,8 @@
   },
   "guides": {
     "total_planned": 41,
-    "completed_count": 40,
-    "in_progress_count": 1,
+    "completed_count": 41,
+    "in_progress_count": 0,
     "planned_count": 0,
     "candidate_pool_remaining": 9,
     "oldest_completed": [
@@ -55,10 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round1_continue",
-    "action": "advance_stage",
-    "city_id": "ili",
-    "city_name": "伊犁",
-    "detail": "继续推进连载中城市【伊犁】Stage 3/3"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "dunhuang",
+    "city_name": "敦煌",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【敦煌】（上次更新 2026-12-17）做门票/预约/闭店时效保鲜复查"
   }
 }

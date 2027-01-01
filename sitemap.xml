@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yuyouji.app/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://yuyouji.app/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://yuyouji.app/city/hong-kong/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://yuyouji.app/city/xian/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://yuyouji.app/city/hongcun/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -41,5 +41,5 @@
   <url><loc>https://yuyouji.app/city/wuyuan/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://yuyouji.app/city/zhangzhou/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://yuyouji.app/city/weihai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://yuyouji.app/city/ili/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://yuyouji.app/city/ili/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 </urlset>
