@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2027-01-02 09:49:36",
+  "audited_at": "2027-01-02 14:43:29",
   "images": {
     "total_jpeg_count": 994,
-    "before_total_mb": 160.52,
-    "after_total_mb": 160.52,
+    "before_total_mb": 160.45,
+    "after_total_mb": 160.45,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -18,11 +18,6 @@
     "planned_count": 0,
     "candidate_pool_remaining": 8,
     "oldest_completed": [
-      {
-        "id": "shanghai",
-        "name": "上海",
-        "lastUpdated": "2026-12-18"
-      },
       {
         "id": "harbin",
         "name": "哈尔滨",
@@ -42,6 +37,11 @@
         "id": "luoyang",
         "name": "洛阳",
         "lastUpdated": "2026-12-20"
+      },
+      {
+        "id": "suzhou",
+        "name": "苏州",
+        "lastUpdated": "2026-12-20"
       }
     ],
     "missing_images": [],
@@ -55,11 +55,18 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_refresh",
-    "action": "refresh_oldest_guide",
-    "city_id": "shanghai",
-    "city_name": "上海",
-    "optimization_hints": [],
-    "detail": "优先对最早更新城市【上海】（上次更新 2026-12-18）做门票/预约/闭店时效保鲜复查"
+    "phase": "round2_expand",
+    "action": "add_new_city",
+    "city_id": "jingmai-puer",
+    "city_name": "景迈山与普洱",
+    "candidate": {
+      "id": "jingmai-puer",
+      "name": "景迈山与普洱",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "single-day",
+      "tagline": "千年古茶林云海、糯干古寨与云南咖啡庄园"
+    },
+    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【景迈山与普洱】至 roadmap.json 并开启编写（候选池余 8 城）"
   }
 }
