@@ -772,6 +772,24 @@
         "lng": 120.5853,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 43,
+      "id": "jingmai-puer",
+      "name": "景迈山与普洱",
+      "region": "西南",
+      "province": "云南省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "千年古茶林云海、糯干古寨与云南咖啡庄园",
+      "lastUpdated": "2027-01-02",
+      "geo": {
+        "lat": 22.7778,
+        "lng": 100.9772,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }
