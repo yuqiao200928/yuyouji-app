@@ -754,6 +754,24 @@
         "lng": 81.3241,
         "currencyCode": "CNY"
       }
+    },
+    {
+      "order": 42,
+      "id": "shaoxing",
+      "name": "绍兴",
+      "region": "华东",
+      "province": "浙江省",
+      "mode": "single-day",
+      "totalStages": 1,
+      "currentStage": 1,
+      "status": "completed",
+      "tagline": "鲁迅故里乌篷船、书圣故里墨池与黄酒小镇",
+      "lastUpdated": "2027-01-02",
+      "geo": {
+        "lat": 30.0024,
+        "lng": 120.5853,
+        "currencyCode": "CNY"
+      }
     }
   ]
 }

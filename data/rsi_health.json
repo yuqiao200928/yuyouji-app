@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
-  "audited_at": "2027-01-02 04:48:17",
+  "audited_at": "2027-01-02 09:49:36",
   "images": {
-    "total_jpeg_count": 970,
-    "before_total_mb": 156.41,
-    "after_total_mb": 156.41,
+    "total_jpeg_count": 994,
+    "before_total_mb": 160.52,
+    "after_total_mb": 160.52,
     "slimmed_count": 0,
     "saved_mb": 0.0,
     "overweight_before_count": 0,
@@ -12,11 +12,11 @@
     "overweight_after": []
   },
   "guides": {
-    "total_planned": 41,
-    "completed_count": 41,
+    "total_planned": 42,
+    "completed_count": 42,
     "in_progress_count": 0,
     "planned_count": 0,
-    "candidate_pool_remaining": 9,
+    "candidate_pool_remaining": 8,
     "oldest_completed": [
       {
         "id": "shanghai",
@@ -55,18 +55,11 @@
     "thin_guides": []
   },
   "next_evolution_recommendation": {
-    "phase": "round2_expand",
-    "action": "add_new_city",
-    "city_id": "shaoxing",
-    "city_name": "绍兴",
-    "candidate": {
-      "id": "shaoxing",
-      "name": "绍兴",
-      "region": "华东",
-      "province": "浙江省",
-      "mode": "single-day",
-      "tagline": "鲁迅故里乌篷船、书圣故里墨池与黄酒小镇"
-    },
-    "detail": "上一轮已完成保鲜复查：本轮切换扩荒，追加宝藏小城【绍兴】至 roadmap.json 并开启编写（候选池余 9 城）"
+    "phase": "round2_refresh",
+    "action": "refresh_oldest_guide",
+    "city_id": "shanghai",
+    "city_name": "上海",
+    "optimization_hints": [],
+    "detail": "优先对最早更新城市【上海】（上次更新 2026-12-18）做门票/预约/闭店时效保鲜复查"
   }
 }
